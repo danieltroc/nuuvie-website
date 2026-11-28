@@ -6,7 +6,7 @@
  */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initScenes, fontsReady, type Scene } from './scenes';
+import { fontsReady } from './scenes';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,51 +83,10 @@ function initDemo() {
   );
 }
 
-/* "What's inside": small scenes that play on scroll and again on every hover, like the cards on
-   the home, About and Designer Zone pages (scenes.ts). The markup shows each end state. */
-const OUT = 'expo.out';
-const scenes: Record<string, Scene> = {
-  // 250 pairs: the Aa tiles drop in, then one real pair lights up together
-  tiles(el) {
-    const pair = $$('[data-f-pair]', el);
-    return gsap.timeline()
-      .fromTo($$('[data-f-tile]', el), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: OUT, stagger: { each: 0.03, from: 'random' } }, 0.1)
-      .fromTo(pair[0], { backgroundColor: '#ffffff', color: '#0a0a0a' }, { backgroundColor: '#0a0a0a', color: '#ffffff', duration: 0.35, ease: 'power2.out' }, 0.8)
-      .fromTo(pair[1], { backgroundColor: '#ffffff', color: '#0a0a0a' }, { backgroundColor: '#864af9', color: '#ffffff', duration: 0.35, ease: 'power2.out' }, 0.95);
-  },
-
-  // 12 chapters: the contents rows slide in, then one chapter is picked
-  chapters(el) {
-    const rows = $$('[data-row]', el);
-    const pick = el.querySelector<HTMLElement>('.is-pick');
-    const tl = gsap.timeline()
-      .fromTo(rows, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.5, ease: OUT, stagger: 0.07 }, 0.1);
-    if (pick) tl.fromTo(pick, { backgroundColor: 'rgba(255,255,255,1)', color: '#0a0a0a' }, { backgroundColor: 'rgba(134,74,249,1)', color: '#ffffff', duration: 0.35, ease: 'power2.out' }, 0.75);
-    return tl;
-  },
-
-  // Licences: every use case gets its tick, one after another
-  licence(el) {
-    return gsap.timeline()
-      .fromTo($$('li', el), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: OUT, stagger: 0.08 }, 0.1)
-      .fromTo($$('[data-check]', el), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2.5)', stagger: 0.14 }, 0.45);
-  },
-
-  // PDF + Figma: the pages fan out from a stack, then the middle pair is picked
-  album(el) {
-    const pages = $$('[data-f-page]', el);
-    return gsap.timeline()
-      .fromTo(pages[0], { xPercent: 95, yPercent: 0, rotation: 0 }, { xPercent: 0, yPercent: 5, rotation: -6, duration: 0.7, ease: 'power3.inOut' }, 0.2)
-      .fromTo(pages[2], { xPercent: -95, yPercent: 0, rotation: 0 }, { xPercent: 0, yPercent: 5, rotation: 6, duration: 0.7, ease: 'power3.inOut' }, 0.2)
-      .fromTo(pages[1], { outlineColor: 'rgba(134,74,249,0)' }, { outlineColor: 'rgba(134,74,249,1)', duration: 0.3, ease: 'power2.out' }, 1)
-      .fromTo($('[data-pick]', el), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2.5)' }, 1.1);
-  },
-};
 
 initDemo();
 fontsReady().then(() => {
   initSpecimen();
-  initScenes(scenes);
   ScrollTrigger.refresh();
 });
 

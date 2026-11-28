@@ -64,13 +64,13 @@ const raw = [
 ];
 // Real slides exported from the Figma file (node ids in the comments), shown in the album strip
 const slides = [
-  { img: sCover, cap: 'Typo Toolkit 2027 · okładka', alt: 'Okładka Typo Toolkit 2027: dwanaście krojów pisma i napis 250 par' }, // 195:173
-  { img: s011, cap: 's. 11 · Codzienne · Clash Display × Satoshi', alt: 'Slajd z parą Clash Display i Satoshi: nagłówek „Faktura poszła sama o 6:02”' }, // 256:6604
-  { img: s230, cap: 's. 230 · Mix w nagłówku · Satoshi × Instrument Serif', alt: 'Slajd z parą Satoshi i Instrument Serif: nagłówek „Robimy etykiety dla 12 browarów”' }, // 256:6646
-  { img: s162, cap: 's. 162 · Lifestyle / Moda / Beauty · Marcellus × Poppins', alt: 'Slajd z parą Marcellus i Poppins: nagłówek „Koloryzacja, wtorek 16:30”' }, // 246:5362
-  { img: s137, cap: 's. 137 · Biznes / SaaS · Sora × DM Sans', alt: 'Slajd z parą Sora i DM Sans: nagłówek „Przelew za fakturę w 11 sekund”' }, // 246:4694
-  { img: s116, cap: 's. 116 · Edytorskie · EB Garamond × Roboto', alt: 'Slajd z parą EB Garamond i Roboto: nagłówek „Ceny mieszkań rosną wolniej”' }, // 255:4535
-  { img: s225, cap: 's. 225 · Trendy 2027 · Zalando Sans Expanded × Momo Trust Sans', alt: 'Slajd z parą Zalando Sans Expanded i Momo Trust Sans: nagłówek „Regał składany bez narzędzi”' }, // 255:5513
+  { img: sCover, cap: 'Typo Toolkit 2027, okładka', alt: 'Okładka Typo Toolkit 2027: dwanaście krojów pisma i napis 250 par' }, // 195:173
+  { img: s011, cap: 'Clash Display × Satoshi, s. 11', alt: 'Slajd z parą Clash Display i Satoshi: nagłówek „Faktura poszła sama o 6:02”' }, // 256:6604
+  { img: s230, cap: 'Satoshi × Instrument Serif, s. 230', alt: 'Slajd z parą Satoshi i Instrument Serif: nagłówek „Robimy etykiety dla 12 browarów”' }, // 256:6646
+  { img: s162, cap: 'Marcellus × Poppins, s. 162', alt: 'Slajd z parą Marcellus i Poppins: nagłówek „Koloryzacja, wtorek 16:30”' }, // 246:5362
+  { img: s137, cap: 'Sora × DM Sans, s. 137', alt: 'Slajd z parą Sora i DM Sans: nagłówek „Przelew za fakturę w 11 sekund”' }, // 246:4694
+  { img: s116, cap: 'EB Garamond × Roboto, s. 116', alt: 'Slajd z parą EB Garamond i Roboto: nagłówek „Ceny mieszkań rosną wolniej”' }, // 255:4535
+  { img: s225, cap: 'Zalando Sans Expanded × Momo Trust Sans, s. 225', alt: 'Slajd z parą Zalando Sans Expanded i Momo Trust Sans: nagłówek „Regał składany bez narzędzi”' }, // 255:5513
 ];
 // Share image: the cover slide
 const og = await getImage({ src: sCover, width: 1200, format: 'jpg', quality: 82 });
@@ -106,8 +106,6 @@ const fontsUrls = [
     .map((f) => `https://api.fontshare.com/v2/css?f[]=${f}&display=swap`),
   'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Petrona:wght@400&family=Martian+Mono:wght@400&family=Instrument+Serif&family=Fraunces:opsz,wght@9..144,500&family=Rethink+Sans:wght@400&family=Sora:wght@600&family=DM+Sans:wght@400&family=Marcellus&family=Poppins:wght@400&display=swap',
 ];
-// "Aa" tiles: tiles 5 and 6 light up together as one real pair (Clash Display × Satoshi)
-const tiles = ['Gambetta', 'Telma', 'Zodiak', 'Boska', 'Fraunces', 'Clash Display', 'Satoshi', 'Instrument Serif', 'Cabinet Grotesk', 'Bricolage Grotesque', 'Switzer', 'General Sans'];
 
 const steps = [
   { t: 'Pobierz', d: '26 krojów spoza Google Fonts ma w pliku link do strony autora. Przy każdym podane są numery stron, na których jest użyty.' },
@@ -125,10 +123,26 @@ const stats = [
 // "I co? Znowu Inter?": font names set in their own typefaces, the line ends on Inter
 const lpNames = ['Gambetta', 'Zodiak', 'Fraunces', 'Clash Display', 'Instrument Serif', 'Bricolage Grotesque', 'Marcellus', 'Sora', 'General Sans', 'Satoshi', 'Petrona', 'DM Sans'];
 const benefits = [
-  { t: 'Czas', d: 'Otwierasz kategorię pasującą do projektu i wybierasz z 20 par. Szukasz pary pod SaaS? Masz całą kategorię, od strony 135.' },
-  { t: 'Poza domyślnym wyborem', d: '209 krojów w 250 parach, od codziennych po Trendy 2027. Masz z czego wybierać, gdy chcesz wyjść poza kolejny projekt z Interem.' },
-  { t: 'Pewność wyboru', d: 'Widzisz parę w prawdziwym układzie, zanim wstawisz ją do projektu: nagłówek z akapitem na polskim tekście, w konkretnym zastosowaniu, np. salon fryzjerski, kancelaria, fintech.' },
-  { t: 'Argumenty dla klienta', d: 'Przy każdej parze masz krótkie uzasadnienie, dlaczego działa, np. „Clash ma charakter i ostre detale, a Satoshi jest neutralny i bardzo czytelny”. Od tego łatwiej zacząć rozmowę z klientem.' },
+  { t: 'Czas', d: 'Przeglądasz przykłady z branży klienta, w odpowiedniej kategorii. Szukasz pary pod SaaS? Otwierasz album na stronie 135.' },
+  { t: 'Poza domyślnym wyborem', d: '209 krojów w\xa0250 parach, od codziennych po Trendy 2027. Masz z\xa0czego wybierać, gdy chcesz wyjść poza kolejny projekt z\xa0Interem.' },
+  { t: 'Pewność wyboru', d: 'Widzisz parę w\xa0gotowym układzie, zanim wstawisz ją do projektu: nagłówek z\xa0akapitem na polskim tekście, np. dla salonu fryzjerskiego, kancelarii albo fintechu.' },
+  { t: 'Argumenty dla klienta', d: 'Przy każdej parze masz krótkie uzasadnienie, dlaczego działa. Z\xa0nim szybciej pokażesz klientowi pierwsze propozycje i\xa0dostaniesz feedback.' },
+];
+// "Co z tego masz": two lanes on one time axis. Same start; by the time the first lane picks a font,
+// the second has shown proposals and got feedback. Spans are columns on a 22-column grid (rows on phones).
+const laneWithout = [
+  { t: 'Brief', span: 2 },
+  { t: 'Przewijasz listę fontów', span: 8, k: 'scroll' },
+  { t: 'Szukasz pary', span: 6, k: 'scroll' },
+  { t: 'Wybór fontu', span: 2, k: 'pick' },
+  { t: 'Propozycje', span: 4, k: 'late' },
+];
+const laneWith = [
+  { t: 'Brief', span: 2 },
+  { t: 'Kategoria', span: 3, b: 0 },
+  { t: 'Przykłady', span: 3, b: 1 },
+  { t: 'Propozycje dla klienta', span: 5, b: 2, k: 'on' },
+  { t: 'Feedback', span: 5, b: 3, k: 'ink' },
 ];
 // Skill demo: the prompt typed after picking /typo-toolkit (a longer, realistic brief)
 const chatPrompt = 'Kawiarnia na Kazimierzu w Krakowie, ciepło i trochę retro. Menu A4 z cenami, profil na Instagramie i szyld nad wejściem. Klient chce tylko darmowych fontów, a menu składa sam w Canvie. Dobierz trzy pary i napisz, na co uważać w cenniku.';
@@ -156,12 +170,6 @@ const whoIcons: Record<string, string> = {
   learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.5v4c1.3 1.3 3 2 5 2s3.7-.7 5-2v-4"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
 };
-const needs = [
-  'Czytnik PDF.',
-  'Do pliku Figma: konto Figma.',
-  'Do skilla: Claude. Działa w aplikacji Claude, w przeglądarce i na komputerze.',
-  'Fonty spoza Google Fonts (26 krojów) instalujesz raz.',
-];
 const priceRows = [
   { id: '59', name: 'Premierowe', price: '59 zł', when: '30.11, 8:00 – 1.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
   { id: '69', name: 'Startowe', price: '69 zł', when: '2.12 – 7.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
@@ -212,8 +220,8 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <!-- ───── Hero ───── -->
     <section class="x-hero" data-tt-hero>
       <div class="x-wrap x-hero__text">
-        <h1 data-x-title><span class="tt-h1-name">Typo Toolkit 2027:</span> 250 par fontów gotowych do <em>projektu</em></h1>
-        <p data-x-in>Każda para na polskim tekście, w gotowym układzie i darmowa do użytku komercyjnego. Otwierasz kategorię pod projekt i wybierasz z 20 par. Do tego poradnik, plik Figma i skill do Claude.</p>
+        <h1 data-x-title><span class="tt-h1-name">Typo Toolkit 2027:</span> 250 par fontów gotowych do <em>użycia</em></h1>
+        <p data-x-in>Każda para starannie dobrana, w gotowym układzie. Oszczędzasz czas na żmudnym szukaniu. Dostajesz też poradnik, plik Figma i skill do Claude.</p>
         <div data-x-in><Offer phase={phase} buyHref={buyHref} /></div>
       </div>
 
@@ -246,59 +254,24 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <p class="tt-loop__names" aria-hidden="true" data-fade>{lpNames.map((f) => <span style={`font-family:'${f}'`}>{f}</span>)}<b>Inter.</b></p>
       <div class="tt-loop__text" data-fade>
         <p>Przewijasz listę fontów. Coś pasuje do nagłówka, więc szukasz mu pary i zaczynasz od nowa. Po godzinie bierzesz to, co zawsze: Inter.</p>
-        <p>Znam to z własnych projektów. W ankiecie na Instagramie prawie połowa projektantów odpowiedziała, że problemem jest wszystko po trochu. Tak powstał Typo Toolkit 2027.</p>
+        <p>W ankiecie na Instagramie przyznaliście, że problemów z doborem fontów do projektu jest naprawdę sporo. Ten Typo Toolkit jest dla Was!</p>
       </div>
     </section>
 
-    <!-- ───── What is inside ───── -->
-    <section class="x-wrap x-sec" id="srodek">
+    <!-- ───── What is inside: a plain list, title on the left, text on the right ───── -->
+    <section class="x-wrap x-sec tt-in" id="srodek">
       <header class="x-head">
-        <h2 data-split="lines">Co jest w środku</h2>
+        <h2 data-split="lines">Co jest w środku</h2>
         <p data-fade>Album PDF (285 stron) z 250 parami i poradnikiem, plik Figma z tymi samymi parami i skill do Claude, który zna cały album.</p>
       </header>
-      <div class="x-bento f-bento">
-        <article class="x-card x-feat" data-fade>
-          <div class="x-feat__gfx" data-scene="tiles" aria-hidden="true">
-            <div class="f-tiles">{tiles.map((f, i) => <span class:list={[i === 5 && 'is-ink', i === 6 && 'is-accent']} style={`font-family:'${f}'`} data-f-tile data-f-pair={i === 5 || i === 6 ? '' : undefined}>Aa</span>)}</div>
-          </div>
-          <div class="x-feat__text"><h3>250 par w 12 kategoriach</h3><p>Od codziennych, przez Biznes i SaaS, po Lifestyle i trendy na 2027. Każda para na osobnym slajdzie, w prawdziwym zastosowaniu, na polskim tekście: nazwy i grubości, krótkie „dlaczego działa”, licencja i link do pobrania.</p></div>
-        </article>
-        <article class="x-card x-feat" data-fade>
-          <div class="x-feat__gfx" data-scene="chapters" aria-hidden="true">
-            <ol class="f-toc-mini">
-              {['Jak łączyć dwa kroje', 'Na co uważać', 'Hierarchia treści', 'Typografia do projektu', 'Licencje w praktyce'].map((c, i) => (
-                <li data-row class:list={[i === 2 && 'is-pick']}><i>{String(i + 1).padStart(2, '0')}</i><span>{c}</span><b></b></li>
-              ))}
-            </ol>
-          </div>
-          <div class="x-feat__text"><h3>Poradnik</h3><p>Moje praktyki pracy z typografią: jak łączyć dwa kroje i na co uważać, jak budować hierarchię treści, jak dobrać typografię do projektu. Jest na końcu albumu, obok par, na których pokazuję przykłady.</p></div>
-        </article>
-        <article class="x-card x-feat" data-fade>
-          <div class="x-feat__gfx" data-scene="album" aria-hidden="true">
-            <div class="f-album">
-              {pairs.slice(0, 3).map((p, i) => (
-                <div class:list={['f-page', i === 1 && 'is-pick']} data-f-page>
-                  <b style={`font-family:'${p.h}';font-weight:${p.hw}`}>Aa</b>
-                  <span style={`font-family:'${p.b}'`}>{p.h}<br />× {p.b}</span>
-                  {i === 1 && <em data-pick>Do projektu</em>}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div class="x-feat__text"><h3>Plik Figma</h3><p>Wszystkie 250 par gotowych do skopiowania do projektu. Fonty z Google Fonts (82% użyć) działają w Figmie od razu, pozostałe 26 krojów instalujesz raz.</p></div>
-        </article>
-        <article class="x-card x-feat" data-fade>
-          <div class="x-feat__gfx" data-scene="licence" aria-hidden="true">
-            <ul class="f-checks tt-chat">
-              <li><span>„Kawiarnia, ciepło i trochę retro, menu drukowane”</span></li>
-              <li><span>Zilla Slab × Inter · s. 173</span><i data-check>✓</i></li>
-              <li><span>Young Serif × Instrument Sans · s. 22</span><i data-check>✓</i></li>
-              <li><span>Rubik Mono One × Fraunces · s. 44</span><i data-check>✓</i></li>
-            </ul>
-          </div>
-          <div class="x-feat__text"><h3>Skill do Claude</h3><p>Opisujesz klienta jednym zdaniem i dostajesz trzy pary z albumu z numerami stron. Działa w aplikacji Claude, w przeglądarce i na komputerze. <a href="#skill">Co jeszcze potrafi ↓</a></p></div>
-        </article>
-      </div>
+
+      <ul class="tt-inA">
+          <li><div><h3>250 par w 12 kategoriach</h3><span>Album PDF</span></div><p set:html={'Od codziennych, przez Biznes i\xa0SaaS, po trendy na 2027. Każda para na osobnym slajdzie z\xa0przykładem na polskim tekście: nazwy i\xa0grubości, krótkie „dlaczego działa”, licencja i\xa0link do pobrania.'} /></li>
+          <li><div><h3>Poradnik</h3><span>Na końcu albumu</span></div><p set:html={'Moje praktyki pracy z\xa0typografią: jak łączyć dwa kroje, na co uważać, jak budować hierarchię treści i\xa0dobrać typografię do projektu. Przykłady pokazuję na parach z\xa0albumu.'} /></li>
+          <li><div><h3>Plik Figma</h3><span>Figma</span></div><p set:html={'Wszystkie 250 par gotowych do skopiowania do projektu. 190 z\xa0nich działa od razu, bo to fonty z\xa0Google Fonts. Pozostałe 26 krojów instalujesz raz.'} /></li>
+          <li><div><h3>Skill do Claude</h3><span>Claude</span></div><p set:html={'Opisujesz klienta jednym zdaniem i\xa0dostajesz trzy pary z\xa0albumu z\xa0numerami stron. <a\xa0href="#skill">Co jeszcze potrafi</a>'} /></li>
+      </ul>
+
     </section>
 
     <!-- ───── Skill ───── -->
@@ -335,40 +308,24 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <p class="tt-skill__price" data-fade>W cenie zestawu do 7.12. Od 8.12 dodajesz go przy zakupie za 29 zł (razem 108 zł). Działa w aplikacji Claude, w przeglądarce i na komputerze.</p>
     </section>
 
-    <!-- ───── What you get: cards with a small picture of each benefit ───── -->
+    <!-- ───── What you get: two lanes on one time axis, the four benefits under the second lane ───── -->
     <section class="x-wrap x-sec tt-ben">
       <header class="x-head tt-ben__head">
-        <h2 data-split="lines">Co z tego masz</h2>
+        <h2 data-split="lines">Czy Typo Toolkit w czymś Ci pomoże?</h2>
+        <p data-fade>Zaczynasz od briefu od klienta. Zobacz, gdzie możesz być w chwili, gdy zwykle dopiero wybierasz font.</p>
       </header>
 
-
-      <div class="tt-benB">
-        <article class="x-card" data-fade>
-          <div class="tt-benB__gfx tt-benB__cats" aria-hidden="true">
-            <span>Codzienne · 20 par</span><span class="is-on">Biznes / SaaS · 20 par <b>s. 135</b></span><span>Edytorskie · 20 par</span>
-          </div>
-          <h3>{benefits[0].t}</h3><p>{benefits[0].d}</p>
-        </article>
-        <article class="x-card" data-fade>
-          <div class="tt-benB__gfx tt-benB__fonts" aria-hidden="true">
-            <s>Inter</s>
-            <span style="font-family:'Fraunces'">Fraunces</span><span style="font-family:'Clash Display';font-weight:600">Clash Display</span><span style="font-family:'Instrument Serif'">Instrument Serif</span><span style="font-family:'Bricolage Grotesque';font-weight:600">Bricolage</span>
-          </div>
-          <h3>{benefits[1].t}</h3><p>{benefits[1].d}</p>
-        </article>
-        <article class="x-card" data-fade>
-          <div class="tt-benB__gfx tt-benB__slide" aria-hidden="true">
-            <Image src={s162} alt="" widths={[480, 720, 960, 1280]} sizes="(min-width: 800px) 24rem, 90vw" quality={80} loading="lazy" />
-          </div>
-          <h3>{benefits[2].t}</h3><p>{benefits[2].d}</p>
-        </article>
-        <article class="x-card" data-fade>
-          <div class="tt-benB__gfx tt-benB__quote" aria-hidden="true">
-            <p><span style="font-family:'Clash Display';font-weight:600">Clash</span> ma charakter i ostre detale, a <span style="font-family:'Satoshi'">Satoshi</span> jest neutralny i bardzo czytelny.</p>
-            <small>s. 11 · dlaczego działa</small>
-          </div>
-          <h3>{benefits[3].t}</h3><p>{benefits[3].d}</p>
-        </article>
+      <div class="tt-benA">
+        <div class="tt-tl" aria-label="Oś czasu: ten sam brief, z Typo Toolkit pierwsze propozycje i feedback od klienta są gotowe w chwili, gdy bez niego dopiero wybierasz font">
+          <p class="tt-tl__lab">Bez Typo Toolkit</p>
+          <ol class="tt-tl__lane is-without">{laneWithout.map((s) => <li class:list={[s.k && `is-${s.k}`]} style={`--span: ${s.span}`}>{s.t}</li>)}</ol>
+          <p class="tt-tl__lab is-with">Z Typo Toolkit 2027</p>
+          <ol class="tt-tl__lane is-with">{laneWith.map((s) => <li class:list={[s.k && `is-${s.k}`]} style={`--span: ${s.span}`}>{s.t}</li>)}</ol>
+          <span class="tt-tl__mark" aria-hidden="true"><em>Ten sam moment</em></span>
+        </div>
+        <ul class="tt-benA__list">
+          {benefits.map((b, i) => <li><span class="tt-benA__key" aria-hidden="true">{laneWith[i + 1].t}</span><h3>{b.t}</h3><p>{b.d}</p></li>)}
+        </ul>
       </div>
 
 
@@ -380,13 +337,13 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <!-- ───── Preview ───── -->
     <section data-band="gray" class="x-wrap x-sec tt-band" id="pary">
       <header class="x-head">
-        <h2 data-split="lines">Zobacz, jak wygląda środek.</h2>
-        <p data-fade>Wybierz kategorię i zobacz prawdziwy slajd z albumu. Każda para ma swój: przykład w konkretnym zastosowaniu, kroje z grubościami, „dlaczego działa” i link do pobrania.</p>
+        <h2 data-split="lines">Zobacz, co znajdziesz w środku</h2>
+        <p data-fade>To prawdziwe kategorie i slajdy z albumu. W każdej parze: przykład w konkretnym zastosowaniu, kroje z grubościami, wysokością linii i odstępami liter, wyjaśnienie „dlaczego działa” i link do pobrania fontów, jeśli trzeba je pobrać.</p>
       </header>
-      <div class="tt-gal" data-fade data-tt-gal data-gal={JSON.stringify(galSlides.map((g) => ({ cat: g.cat.name, info: `${g.cat.count} par · od strony ${g.cat.page}`, pair: g.pair, page: g.page, n: g.n })))}>
+      <div class="tt-gal" data-fade data-tt-gal data-gal={JSON.stringify(galSlides.map((g) => ({ cat: g.cat.name, info: `${g.cat.count} par, od strony ${g.cat.page}`, pair: g.pair, page: g.page, n: g.n })))}>
         <div class="tt-gal__tabs" role="tablist" aria-label="Kategorie w albumie">
-          <p class="tt-gal__tabs-head" aria-hidden="true"><span>Kategoria</span><span>Pary · strona</span></p>
-          {galSlides.map((g, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-gal-tab={i}><i>{g.n}</i><span>{g.cat.name}</span><small>{g.cat.count} par · s. {g.cat.page}</small></button>)}
+          <p class="tt-gal__tabs-head" aria-hidden="true"><span>Kategoria</span><span>Pary, strona</span></p>
+          {galSlides.map((g, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-gal-tab={i}><i>{g.n}</i><span>{g.cat.name}</span><small>{g.cat.count} par, s. {g.cat.page}</small></button>)}
         </div>
         <div class="tt-gal__view">
           <ul class="tt-gal__track" data-gal-track tabindex="0" aria-label="Slajdy z albumu, po jednym z każdej kategorii">
@@ -398,7 +355,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
           </ul>
         </div>
         <div class="tt-gal__meta" aria-live="polite">
-          <p><b data-gal-cat>{galSlides[0].cat.name}</b><span data-gal-info>{galSlides[0].cat.count} par · od strony {galSlides[0].cat.page}</span></p>
+          <p><b data-gal-cat>{galSlides[0].cat.name}</b><span data-gal-info>{galSlides[0].cat.count} par, od strony {galSlides[0].cat.page}</span></p>
           <p class="tt-gal__pair"><span data-gal-pair>{galSlides[0].pair}</span><span data-gal-page>s. {galSlides[0].page}</span></p>
           <div class="tt-gal__ctrl"><button type="button" class="tt-gal__nav is-prev" data-gal-prev aria-label="Poprzednia kategoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><p class="tt-gal__count"><b data-gal-n>01</b> / 12</p><button type="button" class="tt-gal__nav is-next" data-gal-next aria-label="Następna kategoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         </div>
@@ -418,8 +375,8 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <!-- ───── Who it is for: pick yourself, see your categories ───── -->
     <section class="x-wrap x-sec tt-who2">
       <header class="x-head tt-who2__head">
-        <h2 data-split="lines">Dla kogo to jest</h2>
-        <p data-fade>Wybierz siebie i od razu zobacz kategorie, od których warto zacząć.</p>
+        <h2 data-split="lines">Gdzie się sprawdzi?</h2>
+        <p data-fade>Zobacz, do czego możesz wykorzystać Typo Toolkit 2027.</p>
       </header>
 
       <div class="tt-whoC" data-tt-who-pick>
@@ -433,7 +390,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
               {a.cats.map((c) => (
                 <button type="button" class="tt-whoC__card" data-gal-go={c}>
                   <Image src={galSlides[c].img} alt="" widths={[480, 800, 1200, 1600, 2400, 3200]} sizes={a.cats.length === 1 ? '(min-width: 1200px) 76rem, 94vw' : a.cats.length === 2 ? '(min-width: 900px) 38rem, 94vw' : '(min-width: 900px) 25rem, 94vw'} quality={78} loading="lazy" />
-                  <span><b>{galSlides[c].cat.name}</b><small>{galSlides[c].cat.count} par · od s. {galSlides[c].cat.page}</small></span>
+                  <span><b>{galSlides[c].cat.name}</b><small>{galSlides[c].cat.count} par, od s. {galSlides[c].cat.page}</small></span>
                 </button>
               ))}
             </div>
@@ -441,16 +398,10 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
         ))}
       </div>
 
-      <!-- Shared: what you need, what is not included -->
-      <div class="tt-who2__facts" data-fade>
-        <div>
-          <h3>Czego potrzebujesz</h3>
-          <ul class="tt-who2__needs">{needs.map((n) => <li>{n}</li>)}</ul>
-        </div>
-        <div>
-          <h3>Czego tu nie ma</h3>
-          <p>To nie kurs typografii od zera. Nie dostajesz plików fontów (przy każdej parze jest link do pobrania u autora) ani nauki projektowania własnych krojów.</p>
-        </div>
+      <!-- What is not included: a dark band, heading on the left, the text large on the right -->
+      <div class="tt-not tt-notC">
+        <h3>Zanim kupisz:<br />czego tu nie ma</h3>
+        <p>To nie kurs typografii od zera. Nie dostajesz plików fontów (przy każdej parze jest link do pobrania u autora) ani nauki projektowania własnych krojów.</p>
       </div>
     </section>
 
@@ -556,11 +507,13 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     </section>
   </main>
 
-  <!-- Sticky bar: after the hero leaves the screen, hidden at the final CTA -->
+  <!-- Sticky bar: a dark box the width of the content; shows after the hero, hides at the final CTA -->
   <div class="tt-bar" data-tt-bar aria-hidden="true">
-    <div class="x-wrap tt-bar__in">
-      <span data-tt-bar-text>{phase.bar}</span>
-      <a class="x-btn x-btn--sm" href={buyHref} data-tt-buy tabindex="-1"><span class="x-btn__label"><span>Kup</span><span aria-hidden="true">Kup</span></span></a>
+    <div class="x-wrap">
+      <div class="tt-bar__box">
+        <p><b>Typo Toolkit 2027</b><span data-tt-bar-text>{phase.bar}</span></p>
+        <a class="x-btn x-btn--sm" href={buyHref} data-tt-buy tabindex="-1"><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span></a>
+      </div>
     </div>
   </div>
 

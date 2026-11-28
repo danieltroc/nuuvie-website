@@ -32,9 +32,9 @@ const SKILL_IN = 'Skill do Claude w cenie zestawu';
 // No "coming soon" state: the page goes public at LAUNCH already in the first window (59 zł).
 // Before that it is only the workers.dev preview, which shows the first window too.
 export const PHASES: Phase[] = [
-  { id: '59', until: '2026-12-02T00:00:00+01:00', price: 59, label: 'Cena premierowa', untilText: 'do 1.12, 23:59', next: 'Od 2.12: 69 zł', bar: 'Typo Toolkit 2027 · 59 zł · do 1.12', badge: SKILL_IN },
-  { id: '69', until: '2026-12-08T00:00:00+01:00', price: 69, label: 'Cena startowa', untilText: 'do 7.12, 23:59', next: 'Od 8.12: 79 zł', bar: 'Typo Toolkit 2027 · 69 zł · do 7.12', badge: SKILL_IN },
-  { id: '79', until: null, price: 79, label: 'Cena regularna', untilText: 'od 8.12', next: null, bar: 'Typo Toolkit 2027 · 79 zł', badge: 'Skill do Claude: +29 zł przy zakupie zestawu (razem 108 zł)' },
+  { id: '59', until: '2026-12-02T00:00:00+01:00', price: 59, label: 'Cena premierowa', untilText: 'do 1.12, 23:59', next: 'Od 2.12: 69 zł', bar: '59 zł do 1.12', badge: SKILL_IN },
+  { id: '69', until: '2026-12-08T00:00:00+01:00', price: 69, label: 'Cena startowa', untilText: 'do 7.12, 23:59', next: 'Od 8.12: 79 zł', bar: '69 zł do 7.12', badge: SKILL_IN },
+  { id: '79', until: null, price: 79, label: 'Cena regularna', untilText: 'od 8.12', next: null, bar: '79 zł', badge: 'Skill do Claude: +29 zł przy zakupie zestawu (razem 108 zł)' },
 ];
 
 export const phaseAt = (now: number) => PHASES.find((p) => !p.until || now < Date.parse(p.until)) ?? PHASES[PHASES.length - 1];
