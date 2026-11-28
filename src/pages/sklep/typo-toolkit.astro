@@ -171,14 +171,14 @@ const whoIcons: Record<string, string> = {
   spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
 };
 const priceRows = [
-  { id: '59', name: 'Premierowe', price: '59 zł', when: '30.11, 8:00 – 1.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
-  { id: '69', name: 'Startowe', price: '69 zł', when: '2.12 – 7.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
-  { id: '79', name: 'Regularne', price: '79 zł', when: 'od 8.12', what: '250 par, poradnik, plik Figma. Skill do Claude: +29 zł przy zakupie zestawu (razem 108 zł)' },
+  { id: '59', name: 'Premiera', price: '59 zł', when: '30.11, 8:00 – 1.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
+  { id: '69', name: 'Start', price: '69 zł', when: '2.12 – 7.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
+  { id: '79', name: 'Cena regularna', price: '79 zł', when: 'od 8.12', what: '250 par, poradnik, plik Figma. Skill do Claude: +29 zł przy zakupie zestawu (razem 108 zł)' },
 ];
 const priceWin = [
-  { id: '59', name: 'Premierowe', price: 59, when: '30.11 – 1.12', until: 'do 1.12, 23:59' },
-  { id: '69', name: 'Startowe', price: 69, when: '2.12 – 7.12', until: 'do 7.12, 23:59' },
-  { id: '79', name: 'Regularne', price: 79, when: 'od 8.12', until: 'cena stała' },
+  { id: '59', name: 'Premiera', price: 59, when: '30.11 – 1.12', until: 'do 1.12, 23:59' },
+  { id: '69', name: 'Start', price: 69, when: '2.12 – 7.12', until: 'do 7.12, 23:59' },
+  { id: '79', name: 'Cena regularna', price: 79, when: 'od 8.12', until: 'cena stała' },
 ];
 const faq = [
   { q: 'Dlaczego nie wziąć darmowych par z internetu?', a: 'Możesz. Tutaj 250 par jest już wybranych i pokazanych na polskim tekście w gotowym układzie, z opisem „dlaczego działa” i linkiem do pobrania. Płacisz za godziny, które oszczędzasz na szukaniu i porównywaniu.' },
@@ -501,7 +501,8 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <!-- ───── Final CTA ───── -->
     <section class="x-wrap x-final" id="kup" data-tt-final>
       <div class="x-final__in f-buy">
-        <h2 data-split="lines">250 par, poradnik, plik Figma i skill do Claude</h2>
+        <h2 data-split="lines">Oszczędzaj czas, wnieś świeżość do swoich projektów</h2>
+        <p data-fade>250 par, blisko 300 stron, plik Figma, poradnik i skill do Claude. Wszystko, co pomoże Ci wynieść Twoje projekty na wyższy poziom.</p>
         <div data-fade><Offer phase={phase} buyHref={buyHref} dark /></div>
       </div>
     </section>

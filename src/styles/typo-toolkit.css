@@ -548,3 +548,4 @@
 @media (min-width: 900px) { .tt-notC { grid-template-columns: 1fr 2.2fr; align-items: start; } }
 .tt-notC h3 { color: rgb(255 255 255 / 0.6); line-height: 1.4; }
 .tt-notC p { font-family: var(--font-head); font-size: clamp(1.5rem, 1rem + 1.8vw, 2.5rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; text-wrap: pretty; }
+.tt .x-final__in > p { max-width: 54ch; margin-inline: auto; }
