@@ -567,4 +567,3 @@
 .tt-stC__steps i { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--ink); color: #fff; font-style: normal; font-size: 0.875rem; }
 .tt-stC__steps h3 { padding-top: 0.45rem; font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.015em; }
 .tt-stC__steps p { margin-top: 0.3rem; color: var(--muted); line-height: 1.5; }
-
