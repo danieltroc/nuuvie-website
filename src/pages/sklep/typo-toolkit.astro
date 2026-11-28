@@ -11,6 +11,7 @@ import Mark from '../../components/Mark.astro';
 import Offer from '../../components/typo-toolkit/Offer.astro';
 import { Image, getImage } from 'astro:assets';
 import sCover from '../../assets/typo-toolkit/s-cover.png';
+import danielPhoto from '../../assets/typo-toolkit/daniel.jpg';
 import s011 from '../../assets/typo-toolkit/s-011.png';
 import s230 from '../../assets/typo-toolkit/s-230.png';
 import s162 from '../../assets/typo-toolkit/s-162.png';
@@ -121,14 +122,8 @@ const stats = [
   { n: 12, suf: '', t: 'kategorii', d: 'pod typ projektu, po 20 par' },
   { n: 285, suf: '', t: 'stron albumu', d: 'pary, poradnik i instrukcja skilla w jednym PDF-ie' },
 ];
-// "I co? Znowu Inter?": a font picker that scrolls, picks a heading font, hunts for a pair
-// and ends on Inter. The order matters: the script picks the heading at index 7 and ends on Inter.
-const pickFonts = ['Gambetta', 'Telma', 'Zodiak', 'Boska', 'Fraunces', 'Clash Display', 'Cabinet Grotesk', 'Instrument Serif', 'Bricolage Grotesque', 'Marcellus', 'Sora', 'Switzer', 'General Sans', 'Satoshi', 'Petrona', 'Poppins', 'DM Sans', 'Inter'];
-const loopSteps = [
-  'Przewijasz listę fontów: następny, następny, następny.',
-  'Coś pasuje do nagłówka. Teraz szukasz mu pary i wszystko zaczyna się od nowa.',
-  'Mija godzina. Bierzesz to, co zawsze: Inter.',
-];
+// "I co? Znowu Inter?": font names set in their own typefaces, the line ends on Inter
+const lpNames = ['Gambetta', 'Zodiak', 'Fraunces', 'Clash Display', 'Instrument Serif', 'Bricolage Grotesque', 'Marcellus', 'Sora', 'General Sans', 'Satoshi', 'Petrona', 'DM Sans'];
 const benefits = [
   { t: 'Czas', d: 'Otwierasz kategorię pasującą do projektu i wybierasz z 20 par. Szukasz pary pod SaaS? Masz całą kategorię, od strony 135.' },
   { t: 'Poza domyślnym wyborem', d: '209 krojów w 250 parach, od codziennych po Trendy 2027. Masz z czego wybierać, gdy chcesz wyjść poza kolejny projekt z Interem.' },
@@ -245,37 +240,13 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <ul class="tt-nums">{stats.map((s) => <li data-fade><b><span data-tt-count-to={s.n}>{s.n}</span>{s.suf}</b><strong>{s.t}</strong><span>{s.d}</span></li>)}</ul>
     </section>
 
-    <!-- ───── Problem: "I co? Znowu Inter?" ───── -->
-    <section class="x-wrap x-sec tt-loop" data-tt-loop>
-      <header class="x-head">
-        <h2 data-split="lines">I co? Znowu Inter?</h2>
-      </header>
-      <div class="tt-loop__stage" data-fade>
-        <div class="x-win tt-pick" aria-hidden="true">
-          <div class="x-win__bar">
-            <span class="x-dots"><i></i><i></i><i></i></span>
-            <span class="x-win__title">Wybierz font</span>
-            <span class="tt-pick__clock" data-loop-clock>0:00</span>
-          </div>
-          <div class="tt-pick__body">
-            <div class="tt-pick__listwrap"><ul class="tt-pick__list" data-loop-list>{pickFonts.map((f) => <li style={`font-family:'${f}'`}>{f}</li>)}</ul></div>
-            <div class="tt-pick__preview" data-loop-preview>
-              <div class="tt-pick__slots">
-                <span>Nagłówek <b data-loop-slot="h">…</b></span>
-                <span>Tekst <b data-loop-slot="b">?</b></span>
-              </div>
-              <p class="tt-pick__h" data-loop-h>Nowa marka, nowy start</p>
-              <p class="tt-pick__b" data-loop-b>Akapit, który ktoś musi przeczytać do końca. Zażółć gęślą jaźń.</p>
-              <div class="tt-pick__keys"><kbd data-loop-key>↓</kbd><span data-loop-count>×0</span></div>
-              <em class="tt-pick__stamp" data-loop-stamp>Znowu Inter.</em>
-            </div>
-          </div>
-        </div>
-        <ol class="tt-loop__steps">{loopSteps.map((s, i) => <li data-loop-step={i}><i>{i + 1}</i><p>{s}</p></li>)}</ol>
-      </div>
-      <div class="tt-story" data-fade>
-        <p>Znam to z własnych projektów. Dlatego zacząłem „Pary fontów”. Zapytałem projektantów w ankiecie na Instagramie, z czym mają największy problem. Prawie połowa odpowiedziała: wszystko po trochu. Więc dokończyłem projekt i tak powstał Typo Toolkit 2027.</p>
-        <p><b>Typo Toolkit 2027 to dopracowane, kompletne narzędzie do pracy z typografią.</b> Dostajesz gotowe pary, poradnik i plik, z którego od razu pracujesz.</p>
+    <!-- ───── Problem: "I co? Znowu Inter?" Font names in their own typefaces, ending on Inter ───── -->
+    <section data-band="sand" class="x-wrap x-sec tt-band tt-loop">
+      <h2 data-split="lines">I co? Znowu Inter?</h2>
+      <p class="tt-loop__names" aria-hidden="true" data-fade>{lpNames.map((f) => <span style={`font-family:'${f}'`}>{f}</span>)}<b>Inter.</b></p>
+      <div class="tt-loop__text" data-fade>
+        <p>Przewijasz listę fontów. Coś pasuje do nagłówka, więc szukasz mu pary i zaczynasz od nowa. Po godzinie bierzesz to, co zawsze: Inter.</p>
+        <p>Znam to z własnych projektów. W ankiecie na Instagramie prawie połowa projektantów odpowiedziała, że problemem jest wszystko po trochu. Tak powstał Typo Toolkit 2027.</p>
       </div>
     </section>
 
@@ -331,7 +302,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     </section>
 
     <!-- ───── Skill ───── -->
-    <section class="x-wrap x-sec tt-skill" id="skill" data-chat-prompt={chatPrompt}>
+    <section data-band="lilac" class="x-wrap x-sec tt-band tt-skill" id="skill" data-chat-prompt={chatPrompt}>
       <header class="x-head">
         <h2 data-split="lines">Skill do Claude zna cały album</h2>
         <p data-fade>Opisujesz klienta jednym zdaniem, a skill odpowiada parami z albumu, z numerem strony przy każdej.</p>
@@ -407,7 +378,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     </section>
 
     <!-- ───── Preview ───── -->
-    <section class="x-wrap x-sec" id="pary">
+    <section data-band="gray" class="x-wrap x-sec tt-band" id="pary">
       <header class="x-head">
         <h2 data-split="lines">Zobacz, jak wygląda środek.</h2>
         <p data-fade>Wybierz kategorię i zobacz prawdziwy slajd z albumu. Każda para ma swój: przykład w konkretnym zastosowaniu, kroje z grubościami, „dlaczego działa” i link do pobrania.</p>
@@ -484,7 +455,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     </section>
 
     <!-- ───── Getting started: most pairs work right away, three steps for the rest ───── -->
-    <section class="x-wrap x-sec tt-st">
+    <section data-band="sand" class="x-wrap x-sec tt-band tt-st">
       <header class="x-head tt-st__head">
         <h2 data-split="lines">Start w trzech krokach</h2>
       </header>
@@ -501,7 +472,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       </div>
     </section>
 
-    <!-- ───── Author: dark box, quote and bio on the left, a short looping video of Daniel on the right ───── -->
+    <!-- ───── Author: dark box, quote and bio on the left, a photo of Daniel on the right ───── -->
     <section class="x-wrap x-sec">
       <div class="tt-auB" data-fade>
         <div class="tt-auB__text">
@@ -518,14 +489,14 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
           </p>
         </div>
         <figure class="tt-auB__photo">
-          <video src="/video/daniel-hello.mp4" poster="/video/daniel-hello.jpg" width="405" height="720" muted loop playsinline preload="none" aria-label="Daniel Troć macha do kamery" data-tt-video></video>
+          <Image src={danielPhoto} alt="Daniel Troć z rysikiem w dłoni" widths={[480, 800, 1200]} sizes="(min-width: 900px) 30vw, 100vw" quality={78} loading="lazy" />
           <figcaption><b>Daniel Troć</b><span>Nuuvie Studio, Lublin</span></figcaption>
         </figure>
       </div>
     </section>
 
     <!-- ───── Prices: timeline of the three windows, the current one marked ───── -->
-    <section class="x-wrap x-sec tt-pr" id="cena">
+    <section data-band="lilac" class="x-wrap x-sec tt-band tt-pr" id="cena">
       <header class="x-head">
         <h2 data-split="lines">Cena rośnie w trzech oknach.</h2>
       </header>
