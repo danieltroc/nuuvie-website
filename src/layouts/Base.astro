@@ -17,8 +17,10 @@ interface Props {
   alternate?: string;
   /** Social share image (absolute or root-relative URL) */
   image?: string;
+  /** Its size in pixels: lets Facebook / Messenger show the image already on the first share */
+  imageSize?: { width: number; height: number };
 }
-const { locale, theme = 'next', title, description, noindex = false, alternate, image } = Astro.props;
+const { locale, theme = 'next', title, description, noindex = false, alternate, image, imageSize } = Astro.props;
 const t = getDict(locale);
 const site = Astro.site ?? new URL('https://www.nuuvie.com');
 // One canonical address per page, without a trailing slash (same as the old Webflow site)
@@ -53,6 +55,9 @@ const alternates = alternate
     <meta property="og:description" content={description ?? t.meta.description} />
     <meta property="og:locale" content={locale === 'pl' ? 'pl_PL' : 'en_GB'} />
     {image && <meta property="og:image" content={new URL(image, site).href} />}
+    {image && imageSize && <meta property="og:image:width" content={String(imageSize.width)} />}
+    {image && imageSize && <meta property="og:image:height" content={String(imageSize.height)} />}
+    {image && <meta property="og:image:alt" content={title ?? t.meta.title} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {/* Meta (Facebook/Instagram) domain verification for the Nuuvie business portfolio */}
