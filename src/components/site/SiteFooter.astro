@@ -3,7 +3,7 @@ import Mark from '../Mark.astro';
 import { getDict, socials, type Locale } from '../../i18n';
 import { blogPath } from '../../lib/sanity';
 import { homeHref } from '../../lib/pages';
-import { PATH as TT_PATH, isLive } from '../../lib/typo-toolkit';
+import { PATH as TT_PATH } from '../../lib/typo-toolkit';
 interface Props { language: Locale }
 const { language } = Astro.props;
 const t = getDict(language);
@@ -11,7 +11,9 @@ const pl = language === 'pl';
 const en = pl ? '' : '/en';
 const year = new Date().getFullYear();
 // Polish only; on nuuvie.com the page opens on 30.11, so the link appears with the first build after that
-const showToolkit = pl && (import.meta.env.DEV || isLive(Date.now()));
+// Typo Toolkit stays out of the site navigation for now (linked only from our own materials).
+// To show it in the footer again: pl && isLive(Date.now())
+const showToolkit = false as boolean;
 ---
 <footer class="x-foot">
   <div class="x-wrap x-foot__grid x-foot__grid--5">

@@ -5,7 +5,8 @@
  */
 export const PATH = '/sklep/typo-toolkit';
 /** Sale opens: 30.11.2026, 8:00 */
-export const LAUNCH = '2026-11-30T08:00:00+01:00';
+// Opened early on 29.11 evening (linked only from our own materials, not from the site navigation).
+export const LAUNCH = '2026-11-29T21:00:00+01:00';
 
 /** Checkout on easy.tools. Empty = the buy buttons point to the price section. */
 export const CHECKOUT = 'https://cart.easy.tools/checkout/nuuvie-studio/typo-toolkit-2027?lang=pl';
