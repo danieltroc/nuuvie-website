@@ -25,12 +25,11 @@ Odhaczaj `[x]`. Link do koszyka: `https://cart.easy.tools/checkout/nuuvie-studio
 
 ### Koszyk i zgody (Warunki, pkt 7)
 
-- [ ] Pole akceptacji, niezaznaczone: „Zapoznałem(-am) się z Regulaminem, Warunkami Produktu i Polityką Prywatności i je akceptuję.” z linkami do:
-  - `https://www.nuuvie.com/legal/regulamin`
-  - `https://www.nuuvie.com/legal/warunki-typo-toolkit-2027`
-  - `https://www.nuuvie.com/legal/polityka-prywatnosci`
-- [ ] Osobne pole dla treści cyfrowych, niezaznaczone: „Wyrażam zgodę na natychmiastowe dostarczenie treści cyfrowych i przyjmuję do wiadomości utratę prawa do odstąpienia od umowy.”
-- [ ] Przycisk zamówienia: „Zamówienie z obowiązkiem zapłaty” (albo inny napis jasno mówiący o płatności) i końcowa kwota brutto.
+- [ ] Dwa pola w koszyku, oba niezaznaczone. „Dodatkowa zgoda” i „Opcjonalna zgoda” zostają **wyłączone** (Warunki, pkt 7.1).
+- [ ] Pole Easycart z regulaminami: w ustawieniach sklepu „regulamin dostawcy” → `https://www.nuuvie.com/legal/regulamin`, „polityka dostawcy” → `https://www.nuuvie.com/legal/polityka-prywatnosci`.
+- [ ] Na końcu opisu produktu: „Zakup na zasadach Regulaminu i Warunków korzystania z produktu: nuuvie.com/legal/warunki-typo-toolkit-2027” (link widoczny w koszyku przed zamówieniem).
+- [x] „Zgoda na treści cyfrowe” (wymagana, niezaznaczona): „Wyrażam zgodę na natychmiastowe dostarczenie treści cyfrowych i przyjmuję do wiadomości utratę prawa do odstąpienia od umowy.”
+- [x] Przycisk „Płacę [kwota]” (Warunki, pkt 7.3). Kwota musi się zgadzać z wariantem: na zrzucie było 39 zł.
 - [ ] **Wyłączyć odznakę „Zwrot bez pytań w ciągu 14 dni”**: przeczy Warunkom (pkt 7.4) i FAQ.
 - [ ] Zgoda marketingowa (jeśli włączona) osobno, niezaznaczona, niezależna od zakupu.
 - [ ] Dane sprzedawcy: NUUVIE STUDIO – DANIEL TROĆ, NIP 5372250061, hej@nuuvie.com. Faktury / paragony włączone.
@@ -74,6 +73,8 @@ Typo Toolkit 2027 to dopracowane, kompletne narzędzie do pracy z typografią. O
 Wszystkie fonty są darmowe do użytku komercyjnego i mają polskie znaki. Licencja i link do pobrania są przy każdym foncie. Plików fontów nie ma w zestawie, pobierasz je u autorów.
 
 Pliki dostajesz e-mailem zaraz po płatności.
+
+Zakup na zasadach Regulaminu i Warunków korzystania z produktu: nuuvie.com/legal/warunki-typo-toolkit-2027
 
 ## Warianty ceny
 
