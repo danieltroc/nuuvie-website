@@ -147,16 +147,12 @@ const laneWith = [
 // Skill demo: the prompt typed after picking /typo-toolkit (a longer, realistic brief)
 const chatPrompt = 'Kawiarnia na Kazimierzu w Krakowie, ciepło i trochę retro. Menu A4 z cenami, profil na Instagramie i szyld nad wejściem. Klient chce tylko darmowych fontów, a menu składa sam w Canvie. Dobierz trzy pary i napisz, na co uważać w cenniku.';
 const skillCan = [
-  { t: 'Zna cały album', d: 'Wszystkie 250 par. Przy każdej propozycji podaje numer strony.' },
-  { t: 'Trzy pary pod klienta', d: 'Opisujesz klienta jednym zdaniem i dostajesz parę bezpieczną, z charakterem i odważną, każdą z uzasadnieniem. Gdy w branży nie ma odważnej, mówi to wprost.' },
-  { t: 'Ograniczenia klienta', d: 'Tylko Google Fonts, darmowa Canva, drukarnia, tabele z kwotami. Pisze, z których par zrezygnował i dlaczego.' },
-  { t: 'Szczegóły każdego kroju', d: 'Cyfry w cennikach, brak kursywy, same wersaliki („zł” → „ZŁ”).' },
-  { t: 'Zamiennik płatnego kroju', d: 'Np. dla Circulara znajduje darmowe kroje i uczciwie opisuje różnice.' },
-  { t: 'Szkielet typograficzny', d: 'Rozmiary na telefon i desktop, gotowy kod (Next.js, Tailwind) i tokeny do pobrania.' },
-  { t: 'Licencje i wdrożenie', d: 'Co wolno z każdym fontem i jak wdrożyć fonty bez wysyłania danych do Google.' },
-  { t: 'Włącza się sam', d: 'Wywołujesz go „/typo-toolkit”, ale przy rozmowie o fontach włącza się sam.' },
-  { t: 'Podgląd dla klienta', d: 'Strona z trzema propozycjami, tekstami pod branżę klienta i menu z cenami. Otwierasz ją w przeglądarce i wysyłasz.' },
-  { t: 'Style w Figmie', d: 'Z łącznikiem Figma tworzy style tekstu od razu w Twoim pliku, osobno na desktop i telefon.' },
+  { t: 'Zna cały album', d: 'Wszystkie 250 par. Propozycje wyszuka błyskawicznie i\xa0poda Ci numer strony.' },
+  { t: 'Zna ograniczenia', d: 'Potrzebujesz tylko Google Fonts, masz darmową Canvę, szukasz czegoś pod druk albo do tabel z\xa0kwotami? Da Ci znać, z\xa0których par zrezygnował i\xa0dlaczego.' },
+  { t: 'Zna szczegóły każdego kroju', d: 'Cyfry w\xa0cennikach, brak kursywy, same wersaliki („zł” → „ZŁ”).' },
+  { t: 'Szkielet typograficzny', d: 'Zrobi Ci rozmiary na telefon i\xa0desktop, gotowy kod (Next.js, Tailwind) i\xa0tokeny do pobrania.' },
+  { t: 'Licencje i\xa0wdrożenie', d: 'Ma wiedzę, co wolno z\xa0każdym fontem i\xa0jak wdrożyć fonty bez wysyłania danych do Google.' },
+  { t: 'Style w\xa0Figmie', d: 'Z\xa0łącznikiem Figma MCP tworzy style tekstu od razu w\xa0Twoim pliku w\xa0Figmie, osobno na desktop i\xa0mobile.' },
 ];
 const audience = [
   { who: 'projektujesz produkty cyfrowe', where: 'Biznes / SaaS i Techniczne / Developerskie', n: 40, cats: [6, 8], icon: 'screen', short: 'Produkty cyfrowe' },
@@ -267,8 +263,8 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <ul class="tt-inA">
           <li><div><h3>250 par w 12 kategoriach</h3><span>Album PDF</span></div><p set:html={'Od codziennych, przez Biznes i\xa0SaaS, po trendy na 2027. Każda para na osobnym slajdzie z\xa0przykładem na polskim tekście. Dostajesz nazwy i\xa0grubości, krótkie „dlaczego działa”, licencję i\xa0link do pobrania.'} /></li>
           <li><div><h3>Poradnik</h3><span>Na końcu albumu</span></div><p set:html={'Moje praktyki pracy z\xa0typografią. Dowiesz się, jak łączyć dwa kroje, na co uważać, jak budować hierarchię treści i\xa0dobrać typografię do projektu. Przykłady pokazuję na parach z\xa0albumu.'} /></li>
-          <li><div><h3>Plik Figma</h3><span>Figma</span></div><p set:html={'Wszystkie 250 par gotowych do skopiowania do projektu. 190 z\xa0nich działa od razu, bo to fonty z\xa0Google Fonts. Pozostałe 26 krojów instalujesz raz.'} /></li>
-          <li><div><h3>Skill do Claude</h3><span>Claude</span></div><p set:html={'Opisujesz klienta jednym zdaniem i\xa0dostajesz trzy pary z\xa0albumu z\xa0numerami stron. <a\xa0href="#skill">Co jeszcze potrafi</a>'} /></li>
+          <li><div><h3>Plik Figma</h3><span>Dodawany oddzielnie</span></div><p set:html={'Wszystkie 250 par gotowych do skopiowania do projektu. 190 z\xa0nich działa od razu, bo to fonty z\xa0Google Fonts. Pozostałe 26 krojów instalujesz raz.'} /></li>
+          <li><div><h3>Skill do Claude</h3><span>Spakowany w .zip</span></div><p set:html={'Opisujesz klienta jednym zdaniem i\xa0dostajesz trzy pary z\xa0albumu z\xa0numerami stron. <a\xa0href="#skill">Co jeszcze potrafi</a>'} /></li>
       </ul>
 
     </section>
@@ -277,7 +273,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <section data-band="lilac" class="x-wrap x-sec tt-band tt-skill" id="skill" data-chat-prompt={chatPrompt}>
       <header class="x-head">
         <h2 data-split="lines">Skill do Claude zna cały album</h2>
-        <p data-fade>Opisujesz klienta jednym zdaniem, a skill odpowiada parami z albumu, z numerem strony przy każdej.</p>
+        <p data-fade>Sprawdź, w czym może Ci pomóc.</p>
       </header>
       <div class="tt-skill__grid">
         <div class="tt-chatwin" data-fade data-tt-chat role="img" aria-label="Przykład: w nowym czacie Claude wpisujesz /typo-toolkit i opisujesz klienta">
