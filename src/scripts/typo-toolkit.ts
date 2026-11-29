@@ -261,18 +261,6 @@ function initGallery() {
   });
 }
 
-/* "Dla kogo", variant C: pick who you are, see your categories */
-function initWhoPick() {
-  const root = $('[data-tt-who-pick]');
-  if (!root) return;
-  const tabs = $$('[data-who-tab]', root);
-  const panels = $$('[data-who-panel]', root);
-  tabs.forEach((t, k) => t.addEventListener('click', () => {
-    tabs.forEach((x, j) => x.setAttribute('aria-selected', String(j === k)));
-    panels.forEach((p, j) => (p.hidden = j !== k));
-  }));
-}
-
 /* Big numbers count up once, when they scroll into view */
 function initCounts() {
   const els = $$('[data-tt-count-to]');
@@ -313,4 +301,3 @@ initCounts();
 initDeck();
 initChat();
 initGallery();
-initWhoPick();

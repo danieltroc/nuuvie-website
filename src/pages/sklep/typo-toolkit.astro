@@ -123,9 +123,9 @@ const stats = [
 // "I co? Znowu Inter?": font names set in their own typefaces, the line ends on Inter
 const lpNames = ['Gambetta', 'Zodiak', 'Fraunces', 'Clash Display', 'Instrument Serif', 'Bricolage Grotesque', 'Marcellus', 'Sora', 'General Sans', 'Satoshi', 'Petrona', 'DM Sans'];
 const benefits = [
-  { t: 'Czas', d: 'Przeglądasz przykłady z branży klienta, w odpowiedniej kategorii. Szukasz pary pod SaaS? Otwierasz album na stronie 135.' },
-  { t: 'Poza domyślnym wyborem', d: '209 krojów w\xa0250 parach, od codziennych po Trendy 2027. Masz z\xa0czego wybierać, gdy chcesz wyjść poza kolejny projekt z\xa0Interem.' },
-  { t: 'Pewność wyboru', d: 'Widzisz parę w\xa0gotowym układzie, zanim wstawisz ją do projektu. Dostajesz nagłówek z\xa0akapitem na polskim tekście, np. dla salonu fryzjerskiego, kancelarii albo fintechu.' },
+  { t: 'Oszczędzasz czas', d: 'Przeglądasz przykłady od razu z\xa0branży klienta. Szukasz pary pod SaaS? Otwierasz album na stronie 135.' },
+  { t: 'Wybierz coś innego', d: '209 krojów w\xa0250 parach, od codziennych po Trendy 2027. Masz z\xa0czego wybierać, gdy chcesz wyjść poza kolejny projekt z\xa0Interem.' },
+  { t: 'Łatwiejszy wybór', d: 'Widzisz parę w\xa0gotowym układzie, zanim wstawisz ją do projektu. Dostajesz nagłówek z\xa0akapitem na polskim tekście, np. dla salonu fryzjerskiego, kancelarii albo fintechu.' },
   { t: 'Argumenty dla klienta', d: 'Przy każdej parze masz krótkie uzasadnienie, dlaczego działa. Z\xa0nim szybciej pokażesz klientowi pierwsze propozycje i\xa0dostaniesz feedback.' },
 ];
 // "Co z tego masz": two lanes on one time axis. Same start; by the time the first lane picks a font,
@@ -323,7 +323,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
           <span class="tt-tl__mark" aria-hidden="true"><em>Ten sam moment</em></span>
         </div>
         <ul class="tt-benA__list">
-          {benefits.map((b, i) => <li><span class="tt-benA__key" aria-hidden="true">{laneWith[i + 1].t}</span><h3>{b.t}</h3><p>{b.d}</p></li>)}
+          {benefits.map((b) => <li><h3>{b.t}</h3><p>{b.d}</p></li>)}
         </ul>
       </div>
 
@@ -378,24 +378,19 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
         <p data-fade>Zobacz, do czego możesz wykorzystać Typo Toolkit 2027.</p>
       </header>
 
-      <div class="tt-whoC" data-tt-who-pick>
-        <div class="tt-whoC__seg" role="tablist" aria-label="Kim jesteś?">
-          {audience.map((a, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-who-tab={i}><span set:html={whoIcons[a.icon]} />{a.short}</button>)}
-        </div>
-        {audience.map((a, i) => (
-          <div class="tt-whoC__panel" data-who-panel={i} hidden={i !== 0}>
-            <p class="tt-whoC__lead"><b>{a.n} par</b> w {a.cats.length === 1 ? 'kategorii' : 'kategoriach'}:</p>
-            <div class="tt-whoC__cards">
-              {a.cats.map((c) => (
-                <button type="button" class="tt-whoC__card" data-gal-go={c}>
-                  <Image src={galSlides[c].img} alt="" widths={[480, 800, 1200, 1600, 2400, 3200]} sizes={a.cats.length === 1 ? '(min-width: 1200px) 76rem, 94vw' : a.cats.length === 2 ? '(min-width: 900px) 38rem, 94vw' : '(min-width: 900px) 25rem, 94vw'} quality={78} loading="lazy" />
-                  <span><b>{galSlides[c].cat.name}</b><small>{galSlides[c].cat.count} par, od s. {galSlides[c].cat.page}</small></span>
-                </button>
-              ))}
-            </div>
-          </div>
+      <!-- Four use cases: icon, name, number of pairs and the categories (each opens its slide in the gallery) -->
+      <ul class="tt-whoD">
+        {audience.map((a) => (
+          <li data-fade>
+            <span class="tt-whoD__icon" aria-hidden="true" set:html={whoIcons[a.icon]} />
+            <h3>{a.short}</h3>
+            <p><b>{a.n} par</b> w {a.cats.length === 1 ? 'kategorii' : 'kategoriach'}:</p>
+            <ul>
+              {a.cats.map((c) => <li><button type="button" data-gal-go={c}><span>{galSlides[c].cat.name}</span><small>{galSlides[c].cat.count} par, od s.{'\xa0'}{galSlides[c].cat.page}</small></button></li>)}
+            </ul>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <!-- What is not included: a dark band, heading on the left, the text large on the right -->
       <div class="tt-not tt-notC">
