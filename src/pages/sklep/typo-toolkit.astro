@@ -125,7 +125,7 @@ const lpNames = ['Gambetta', 'Zodiak', 'Fraunces', 'Clash Display', 'Instrument 
 const benefits = [
   { t: 'Czas', d: 'Przeglądasz przykłady z branży klienta, w odpowiedniej kategorii. Szukasz pary pod SaaS? Otwierasz album na stronie 135.' },
   { t: 'Poza domyślnym wyborem', d: '209 krojów w\xa0250 parach, od codziennych po Trendy 2027. Masz z\xa0czego wybierać, gdy chcesz wyjść poza kolejny projekt z\xa0Interem.' },
-  { t: 'Pewność wyboru', d: 'Widzisz parę w\xa0gotowym układzie, zanim wstawisz ją do projektu: nagłówek z\xa0akapitem na polskim tekście, np. dla salonu fryzjerskiego, kancelarii albo fintechu.' },
+  { t: 'Pewność wyboru', d: 'Widzisz parę w\xa0gotowym układzie, zanim wstawisz ją do projektu. Dostajesz nagłówek z\xa0akapitem na polskim tekście, np. dla salonu fryzjerskiego, kancelarii albo fintechu.' },
   { t: 'Argumenty dla klienta', d: 'Przy każdej parze masz krótkie uzasadnienie, dlaczego działa. Z\xa0nim szybciej pokażesz klientowi pierwsze propozycje i\xa0dostaniesz feedback.' },
 ];
 // "Co z tego masz": two lanes on one time axis. Same start; by the time the first lane picks a font,
@@ -181,7 +181,6 @@ const priceWin = [
   { id: '79', name: 'Cena regularna', price: 79, when: 'od 8.12', until: 'cena stała' },
 ];
 const faq = [
-  { q: 'Dlaczego nie wziąć darmowych par z internetu?', a: 'Możesz. Tutaj 250 par jest już wybranych i pokazanych na polskim tekście w gotowym układzie, z opisem „dlaczego działa” i linkiem do pobrania. Płacisz za godziny, które oszczędzasz na szukaniu i porównywaniu.' },
   { q: 'Dlaczego cena rośnie?', a: 'Najniższa cena jest dla osób, które kupią w tygodniu premiery. Cena rośnie w trzech oknach, tylko w górę, a terminy z tabeli są stałe.' },
   { q: 'Czy mogę użyć tych par w projektach klientów?', a: 'Tak. Wszystkie fonty są darmowe do użytku komercyjnego, licencja jest podana przy każdym foncie. PDF-a, pliku Figma i skilla nie rozsyłasz ani nie sprzedajesz dalej.' },
   { q: 'Czy mogę pokazać pary klientowi lub wysłać mu PDF?', a: 'Pokaż pojedyncze slajdy na ekranie w prezentacji i wybierzcie razem. Całego PDF-a nie przesyłaj.' },
@@ -194,7 +193,7 @@ const faq = [
   { q: 'Czy mogę zwrócić zakup?', a: 'Treść cyfrowa jest dostarczana od razu. Po wyrażeniu zgody na natychmiastowe dostarczenie nie przysługuje prawo odstąpienia. Jeśli plik nie działa lub jest niezgodny z opisem, napisz, reklamację rozpatrzę w 14 dni.' },
 ];
 const nav = [
-  { href: '#srodek', label: 'Co w środku' },
+  { href: '#srodek', label: 'Co w środku?' },
   { href: '#cena', label: 'Cena' },
   { href: '#faq', label: 'FAQ' },
 ];
@@ -220,7 +219,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <!-- ───── Hero ───── -->
     <section class="x-hero" data-tt-hero>
       <div class="x-wrap x-hero__text">
-        <h1 data-x-title><span class="tt-h1-name">Typo Toolkit 2027:</span> 250 par fontów gotowych do <em>użycia</em></h1>
+        <h1 data-x-title><span class="tt-h1-name">Typo Toolkit 2027</span> 250 par fontów gotowych do <em>użycia</em></h1>
         <p data-x-in>Każda para starannie dobrana, w gotowym układzie. Oszczędzasz czas na żmudnym szukaniu. Dostajesz też poradnik, plik Figma i skill do Claude.</p>
         <div data-x-in><Offer phase={phase} buyHref={buyHref} /></div>
       </div>
@@ -253,7 +252,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <h2 data-split="lines">I co? Znowu Inter?</h2>
       <p class="tt-loop__names" aria-hidden="true" data-fade>{lpNames.map((f) => <span style={`font-family:'${f}'`}>{f}</span>)}<b>Inter.</b></p>
       <div class="tt-loop__text" data-fade>
-        <p>Przewijasz listę fontów. Coś pasuje do nagłówka, więc szukasz mu pary i zaczynasz od nowa. Po godzinie bierzesz to, co zawsze: Inter.</p>
+        <p>Przewijasz listę fontów. Coś pasuje do nagłówka, więc szukasz mu pary i zaczynasz od nowa. Po godzinie bierzesz to, co zawsze – Inter.</p>
         <p>W ankiecie na Instagramie przyznaliście, że problemów z doborem fontów do projektu jest naprawdę sporo. Ten Typo Toolkit jest dla Was!</p>
       </div>
     </section>
@@ -266,8 +265,8 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       </header>
 
       <ul class="tt-inA">
-          <li><div><h3>250 par w 12 kategoriach</h3><span>Album PDF</span></div><p set:html={'Od codziennych, przez Biznes i\xa0SaaS, po trendy na 2027. Każda para na osobnym slajdzie z\xa0przykładem na polskim tekście: nazwy i\xa0grubości, krótkie „dlaczego działa”, licencja i\xa0link do pobrania.'} /></li>
-          <li><div><h3>Poradnik</h3><span>Na końcu albumu</span></div><p set:html={'Moje praktyki pracy z\xa0typografią: jak łączyć dwa kroje, na co uważać, jak budować hierarchię treści i\xa0dobrać typografię do projektu. Przykłady pokazuję na parach z\xa0albumu.'} /></li>
+          <li><div><h3>250 par w 12 kategoriach</h3><span>Album PDF</span></div><p set:html={'Od codziennych, przez Biznes i\xa0SaaS, po trendy na 2027. Każda para na osobnym slajdzie z\xa0przykładem na polskim tekście. Dostajesz nazwy i\xa0grubości, krótkie „dlaczego działa”, licencję i\xa0link do pobrania.'} /></li>
+          <li><div><h3>Poradnik</h3><span>Na końcu albumu</span></div><p set:html={'Moje praktyki pracy z\xa0typografią. Dowiesz się, jak łączyć dwa kroje, na co uważać, jak budować hierarchię treści i\xa0dobrać typografię do projektu. Przykłady pokazuję na parach z\xa0albumu.'} /></li>
           <li><div><h3>Plik Figma</h3><span>Figma</span></div><p set:html={'Wszystkie 250 par gotowych do skopiowania do projektu. 190 z\xa0nich działa od razu, bo to fonty z\xa0Google Fonts. Pozostałe 26 krojów instalujesz raz.'} /></li>
           <li><div><h3>Skill do Claude</h3><span>Claude</span></div><p set:html={'Opisujesz klienta jednym zdaniem i\xa0dostajesz trzy pary z\xa0albumu z\xa0numerami stron. <a\xa0href="#skill">Co jeszcze potrafi</a>'} /></li>
       </ul>
@@ -338,7 +337,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <section data-band="gray" class="x-wrap x-sec tt-band" id="pary">
       <header class="x-head">
         <h2 data-split="lines">Zobacz, co znajdziesz w środku</h2>
-        <p data-fade>To prawdziwe kategorie i slajdy z albumu. W każdej parze: przykład w konkretnym zastosowaniu, kroje z grubościami, wysokością linii i odstępami liter, wyjaśnienie „dlaczego działa” i link do pobrania fontów, jeśli trzeba je pobrać.</p>
+        <p data-fade>To prawdziwe kategorie i slajdy z albumu. W każdej parze dostajesz przykład w konkretnym zastosowaniu, kroje z grubościami, wysokością linii i odstępami liter, wyjaśnienie „dlaczego działa” i link do pobrania fontów, jeśli trzeba je pobrać.</p>
       </header>
       <div class="tt-gal" data-fade data-tt-gal data-gal={JSON.stringify(galSlides.map((g) => ({ cat: g.cat.name, info: `${g.cat.count} par, od strony ${g.cat.page}`, pair: g.pair, page: g.page, n: g.n })))}>
         <div class="tt-gal__tabs" role="tablist" aria-label="Kategorie w albumie">
@@ -415,7 +414,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
         <div class="tt-stC__big" data-fade>
           <p><b>190</b> z 250 par</p>
           <h3>działa w Figmie od razu</h3>
-          <p class="tt-stC__sub">To pary w całości z Google Fonts. Dla pozostałych 60 instalujesz 26 krojów spoza Google Fonts, raz:</p>
+          <p class="tt-stC__sub">To pary w całości z Google Fonts. Dla pozostałych 60 instalujesz 26 krojów spoza Google Fonts:</p>
         </div>
         <ol class="tt-stC__steps" data-fade>
           {steps.map((st, i) => <li><i>{i + 1}</i><div><h3>{st.t}</h3><p>{st.d}</p></div></li>)}

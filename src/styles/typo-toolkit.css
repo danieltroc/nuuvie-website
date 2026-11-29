@@ -512,7 +512,7 @@
 .tt-tl__lane li { grid-column: span var(--span); display: flex; align-items: center; min-height: 3.25rem; padding: 0.5rem 0.75rem; border-radius: 0.6rem; font-size: 0.875rem; line-height: 1.2; background: #ececee; color: var(--muted); overflow: hidden; }
 .tt-tl__lane.is-without li.is-scroll { background: repeating-linear-gradient(135deg, #ececee 0 10px, #e2e2e5 10px 20px); }
 .tt-tl__lane.is-without li.is-pick { background: #d9d9dd; color: var(--ink); }
-.tt-tl__lane.is-without li.is-late { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: #a3a3a8; }
+.tt-tl__lane.is-without li.is-late { background: #ece5ff; color: #4b2a99; }
 .tt-tl__lane.is-with li { background: #ece5ff; color: #4b2a99; }
 .tt-tl__lane.is-with li.is-on { background: var(--accent); color: #fff; }
 .tt-tl__lane.is-with li.is-ink { background: var(--ink); color: #fff; }
