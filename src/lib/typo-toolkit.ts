@@ -8,7 +8,7 @@ export const PATH = '/sklep/typo-toolkit';
 export const LAUNCH = '2026-11-30T08:00:00+01:00';
 
 /** Checkout on easy.tools. Empty = the buy buttons point to the price section. */
-export const CHECKOUT = '';
+export const CHECKOUT = 'https://cart.easy.tools/checkout/nuuvie-studio/typo-toolkit-2027';
 /** Free sample: 5 pairs, 9 pages (public/sklep/typo-toolkit/). The Worker hides it before LAUNCH too. */
 export const SAMPLE = '/sklep/typo-toolkit/typo-toolkit-2027-probka.pdf';
 

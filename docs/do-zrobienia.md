@@ -75,6 +75,8 @@ Pomysł odłożony 17.11.2026, do decyzji, gdy strona będzie już online.
 
 ## 6. Fonty (premiera ok. 30.11.2026)
 
+**Aktualna lista przed premierą Typo Toolkit 2027:** [`docs/typo-toolkit-start.md`](typo-toolkit-start.md).
+
 - [ ] **Typo Toolkit 2027: dopracować pytania (FAQ).** Lista do edycji: [`docs/typo-toolkit-pytania.md`](typo-toolkit-pytania.md). Po zmianach przenieść na stronę (lista `faq` w `src/pages/sklep/typo-toolkit.astro`).
 
 Strona `/fonty` do premiery jest **podglądem**: działa pod <https://nuuvie-website.daniel-troc.workers.dev/fonty> (i lokalnie), ale na `nuuvie.com` zwraca 404 i nie trafia do Google (`noindex`, poza sitemapą). Link w stopce widać tylko lokalnie.
