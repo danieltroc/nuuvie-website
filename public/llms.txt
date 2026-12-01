@@ -1,0 +1,42 @@
+# Nuuvie Studio
+
+> Nuuvie Studio to studio projektowe z Lublina prowadzone przez Daniela Trocia: projektowanie UX/UI produktów cyfrowych, branding i identyfikacja wizualna, strony internetowe. 15 lat doświadczenia, klienci z 11 krajów, praca 1:1. Strona po polsku (główna) i po angielsku (/en).
+
+Kontakt: hej@nuuvie.com, formularz na https://www.nuuvie.com/kontakt
+
+## Usługi
+
+- [Strona główna](https://www.nuuvie.com/): logo i branding, strony, aplikacje i UX/UI design, grafika, strategia i audyty, wsparcie zespołów na poziomie Senior Designera
+- [O Nuuvie](https://www.nuuvie.com/o-nuuvie): kim jest Daniel Troć i jak pracuje studio
+- [Prace](https://www.nuuvie.com/work): wybrane projekty, m.in. Tedee, Netwise, Old Craft Barbershop
+- [Strefa Designera](https://www.nuuvie.com/strefa-designera): konsultacje dla projektantów (portfolio review, plan rozwoju, feedback projektowy, Q&A), 90 minut na Google Meet
+- [Kontakt](https://www.nuuvie.com/kontakt)
+
+## Sklep
+
+- [Typo Toolkit 2027](https://www.nuuvie.com/sklep/typo-toolkit): 250 par darmowych fontów do użytku komercyjnego, z polskimi znakami, w 12 kategoriach (od codziennych, przez Biznes i SaaS, po Trendy 2027). Album PDF (285 stron) z przykładem każdej pary na polskim tekście, poradnik łączenia krojów, plik Figma z tymi samymi parami i skill do Claude, który dobiera pary pod klienta. 190 par działa od razu z Google Fonts. Dla projektantów stron, marek i aplikacji.
+- [Darmowa próbka PDF](https://www.nuuvie.com/sklep/typo-toolkit/typo-toolkit-2027-probka.pdf)
+- [Warunki korzystania z Typo Toolkit 2027](https://www.nuuvie.com/legal/warunki-typo-toolkit-2027)
+
+## Blog
+
+- [Blog](https://www.nuuvie.com/blog): artykuły o UX/UI, brandingu i stronach internetowych
+- [Ile kosztuje strona internetowa w 2026 roku?](https://www.nuuvie.com/blog-posts/ile-kosztuje-strona-internetowa-w-2026-roku)
+- [Jak wybrać UX/UI designera?](https://www.nuuvie.com/blog-posts/jak-wybrac-ux-ui-designera)
+- [Audyt UX strony internetowej: zrób to sam lub zleć profesjonalistom](https://www.nuuvie.com/blog-posts/audyt-ux-strony-internetowej-zrob-to-sam-lub-zlec-profesjonalistom)
+- [Dlaczego słaby brand kosztuje Cię więcej, niż myślisz?](https://www.nuuvie.com/blog-posts/dlaczego-slaby-brand-kosztuje-cie-wiecej-niz-myslisz)
+- [Human touch w designie](https://www.nuuvie.com/blog-posts/human-touch-w-designie-dlaczego-marki-w-2026-roku-uciekaja-od-perfekcji)
+- [Rebranding identyfikacji wizualnej: case study Old Craft Barbershop Lublin](https://www.nuuvie.com/blog-posts/rebranding-identyfikacji-wizualnej-case-study-old-craft-barbershop-lublin)
+
+## English
+
+- [Home](https://www.nuuvie.com/en): Nuuvie Studio, UX/UI design, branding and websites by Daniel Troć, Lublin, Poland
+- [About](https://www.nuuvie.com/en/o-nuuvie)
+- [Work](https://www.nuuvie.com/en/work)
+- [Designer Zone](https://www.nuuvie.com/en/strefa-designera): 1:1 consultations for designers
+- [Contact](https://www.nuuvie.com/en/kontakt)
+
+## Optional
+
+- [Regulamin](https://www.nuuvie.com/legal/regulamin)
+- [Polityka prywatności](https://www.nuuvie.com/legal/polityka-prywatnosci)

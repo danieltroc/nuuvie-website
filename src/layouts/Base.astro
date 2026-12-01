@@ -5,6 +5,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { type Locale, getDict } from '../i18n';
 import CookieConsent from '../components/site/CookieConsent.astro';
+import { siteGraph, toJsonLd } from '../lib/schema';
 interface Props {
   locale: Locale;
   /** Design tokens set; the site currently uses only "next" (styles/next.css). */
@@ -19,8 +20,10 @@ interface Props {
   image?: string;
   /** Its size in pixels: lets Facebook / Messenger show the image already on the first share */
   imageSize?: { width: number; height: number };
+  /** Extra schema.org items for this page (product, FAQ, article); joined with the studio and Daniel */
+  schema?: Record<string, unknown>[];
 }
-const { locale, theme = 'next', title, description, noindex = false, alternate, image, imageSize } = Astro.props;
+const { locale, theme = 'next', title, description, noindex = false, alternate, image, imageSize, schema = [] } = Astro.props;
 const t = getDict(locale);
 const site = Astro.site ?? new URL('https://www.nuuvie.com');
 // One canonical address per page, without a trailing slash (same as the old Webflow site)
@@ -31,6 +34,8 @@ const canonical = new URL(path, site);
 const alternates = alternate
   ? { [locale]: canonical.href, [locale === 'pl' ? 'en' : 'pl']: new URL(alternate.replace(/\/$/, '') || '/', site).href }
   : null;
+// Structured data: who runs the site (every page) plus what this page is about
+const jsonLd = toJsonLd({ '@context': 'https://schema.org', '@graph': [...siteGraph(locale, t.meta.description), ...schema] });
 ---
 <!doctype html>
 <html lang={locale} class="no-js" data-theme={theme}>
@@ -60,6 +65,7 @@ const alternates = alternate
     {image && <meta property="og:image:alt" content={title ?? t.meta.title} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {!noindex && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     {/* Meta (Facebook/Instagram) domain verification for the Nuuvie business portfolio */}
     <meta name="facebook-domain-verification" content="vvr2d97x0lywo1yp1e46bjl5yx36n5" />
     {/* Umami (cookie-free), the same site as on the old Webflow site so the stats carry on.

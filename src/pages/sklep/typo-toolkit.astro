@@ -9,6 +9,7 @@ import '../../styles/typo-toolkit.css';
 import Base from '../../layouts/Base.astro';
 import Mark from '../../components/Mark.astro';
 import Offer from '../../components/typo-toolkit/Offer.astro';
+import { SITE, ORG_ID, PERSON_ID } from '../../lib/schema';
 import { Image, getImage } from 'astro:assets';
 import sCover from '../../assets/typo-toolkit/s-cover.png';
 import danielPhoto from '../../assets/typo-toolkit/daniel.jpg';
@@ -25,7 +26,7 @@ import s094 from '../../assets/typo-toolkit/s-094.png';
 import s193 from '../../assets/typo-toolkit/s-193.png';
 import s260 from '../../assets/typo-toolkit/s-260.png';
 import { getDict, socials } from '../../i18n';
-import { CHECKOUT, SAMPLE, PHASES, phaseAt } from '../../lib/typo-toolkit';
+import { CHECKOUT, SAMPLE, PHASES, PATH, phaseAt } from '../../lib/typo-toolkit';
 
 const t = getDict('pl');
 const year = new Date().getFullYear();
@@ -194,6 +195,39 @@ const faq = [
   { q: 'Kiedy i jak dostanę pliki?', a: 'Po zaksięgowaniu płatności dostajesz e-mail z linkiem do pobrania (PDF ok. 66 MB) i dostępem do pliku Figma.' },
   { q: 'Czy mogę zwrócić zakup?', a: 'Treść cyfrowa jest dostarczana od razu. Po wyrażeniu zgody na natychmiastowe dostarczenie nie przysługuje prawo odstąpienia. Jeśli plik nie działa lub jest niezgodny z opisem, napisz, reklamację rozpatrzę w 14 dni.' },
 ];
+// Structured data: the product with every price window (each offer says when it is valid, so the
+// data stays right after midnight without a rebuild) and the FAQ
+const pageUrl = `${SITE}${PATH}`;
+const SALES_START = '2026-11-30T08:00:00+01:00';
+const offer = (name: string, price: number, from: string, to: string | null) => ({
+  '@type': 'Offer', name, price: price.toFixed(2), priceCurrency: 'PLN', availability: 'https://schema.org/InStock',
+  url: pageUrl, validFrom: from, ...(to ? { validThrough: to } : {}), seller: { '@id': ORG_ID },
+});
+const schema = [
+  {
+    '@type': 'Product',
+    '@id': `${pageUrl}#product`,
+    name: 'Typo Toolkit 2027',
+    description: '250 par darmowych fontów do użytku komercyjnego, z polskimi znakami, w 12 kategoriach. Album PDF (285 stron) z przykładem każdej pary na polskim tekście, poradnik łączenia krojów, plik Figma z tymi samymi parami i skill do Claude, który dobiera pary pod klienta.',
+    image: new URL(og.src, SITE).href,
+    url: pageUrl,
+    category: 'Typografia / materiały dla projektantów',
+    brand: { '@id': ORG_ID },
+    author: { '@id': PERSON_ID },
+    inLanguage: 'pl',
+    offers: [
+      offer('Premiera: zestaw + skill do Claude', 59, SALES_START, PHASES[0].until),
+      offer('Start: zestaw + skill do Claude', 69, PHASES[0].until!, PHASES[1].until),
+      offer('Zestaw', 79, PHASES[1].until!, null),
+      offer('Zestaw + skill do Claude', 108, PHASES[1].until!, null),
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
 const nav = [
   { href: '#srodek', label: 'Co w środku?' },
   { href: '#cena', label: 'Cena' },
@@ -201,7 +235,7 @@ const nav = [
 ];
 const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5" /></svg>';
 ---
-<Base locale="pl" image={og.src} imageSize={{ width: Number(og.attributes.width), height: Number(og.attributes.height) }} title="Typo Toolkit 2027: 250 par fontów i plik Figma | Nuuvie" description="250 par fontów dla projektantów, każda na polskim tekście w gotowym układzie. Do tego poradnik, plik Figma i skill do Claude.">
+<Base locale="pl" schema={schema} image={og.src} imageSize={{ width: Number(og.attributes.width), height: Number(og.attributes.height) }} title="Typo Toolkit 2027: 250 par fontów i plik Figma | Nuuvie" description="250 par fontów dla projektantów, każda na polskim tekście w gotowym układzie. Do tego poradnik, plik Figma i skill do Claude.">
   <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link slot="head" rel="preconnect" href="https://api.fontshare.com" crossorigin />
   {fontsUrls.map((href) => <link slot="head" rel="stylesheet" href={href} />)}

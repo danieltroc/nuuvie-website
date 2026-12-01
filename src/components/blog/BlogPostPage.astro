@@ -12,6 +12,7 @@ import BlogCard from './BlogCard.astro';
 import { formatDate, getDict, type Locale } from '../../i18n';
 import { getPosts, postPath, blogPath, type Post } from '../../lib/sanity';
 import { headingsOf, readingMinutes } from '../../lib/text';
+import { ORG_ID, PERSON_ID } from '../../lib/schema';
 interface Props { post: Post }
 const { post } = Astro.props;
 const language: Locale = post.language;
@@ -25,8 +26,22 @@ const url = new URL(postPath(language, post.slug), Astro.site ?? 'https://www.nu
 const components = { type: { image: PostImage }, block: { h2: PostHeading, h3: PostHeading } };
 // The same page in the other language (language switch + hreflang)
 const alternate = translation ? postPath(translation.language, translation.slug) : undefined;
+// Structured data: the post, written by Daniel, published by the studio
+const schema = post.sample ? [] : [{
+  '@type': 'BlogPosting',
+  '@id': `${url}#post`,
+  headline: post.title,
+  description: post.seoDescription ?? post.excerpt,
+  datePublished: post.publishedAt,
+  inLanguage: language,
+  url,
+  mainEntityOfPage: url,
+  ...(post.image ? { image: post.image } : {}),
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': ORG_ID },
+}];
 ---
-<Base locale={language} alternate={alternate} title={`${post.seoTitle ?? post.title} – Nuuvie`} description={post.seoDescription ?? post.excerpt}>
+<Base locale={language} alternate={alternate} schema={schema} title={`${post.seoTitle ?? post.title} – Nuuvie`} description={post.seoDescription ?? post.excerpt}>
   <div class="b-progress" aria-hidden="true"><i data-b-progress></i></div>
   <SiteNav language={language} alternate={alternate} />
   <main id="top" class="x b">
