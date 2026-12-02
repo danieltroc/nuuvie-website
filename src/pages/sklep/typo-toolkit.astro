@@ -246,7 +246,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <a class="x-brand" href="/" aria-label="Nuuvie Studio"><Mark id="mark-tt-nav" /><span>Nuuvie</span></a>
       <nav aria-label="Menu">{nav.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
       <div class="x-nav__right">
-        <a class="x-btn x-btn--sm" href={buyHref} data-tt-buy><span class="x-btn__label"><span>Kup Typo Toolkit</span><span aria-hidden="true">Kup Typo Toolkit</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
+        <a class="x-btn x-btn--sm" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="menu"><span class="x-btn__label"><span>Kup Typo Toolkit</span><span aria-hidden="true">Kup Typo Toolkit</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
       </div>
     </div>
   </header>
@@ -257,7 +257,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <div class="x-wrap x-hero__text">
         <h1 data-x-title><span class="tt-h1-name">Typo Toolkit 2027</span> 250 par fontów gotowych do <em>użycia</em></h1>
         <p data-x-in>Każda para starannie dobrana, w gotowym układzie. Oszczędzasz czas na żmudnym szukaniu. Dostajesz też poradnik, plik Figma i skill do Claude.</p>
-        <div data-x-in><Offer phase={phase} buyHref={buyHref} /></div>
+        <div data-x-in><Offer phase={phase} buyHref={buyHref} place="hero" /></div>
       </div>
 
       <div class="x-wrap x-stage" data-x-stage>
@@ -383,7 +383,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
 
 
       <div class="tt-after" data-fade>
-        <a class="x-btn" href={buyHref} data-tt-buy><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
+        <a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="korzysci"><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
       </div>
     </section>
 
@@ -420,7 +420,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
           <p>5 par z zestawu w PDF-ie (9 stron, 1,9 MB). Pobierasz od razu, e-mail nie jest potrzebny.</p>
         </div>
         {SAMPLE
-          ? <a class="x-btn x-btn--ghost" href={SAMPLE} download><span class="x-btn__label"><span>Pobierz darmową próbkę</span><span aria-hidden="true">Pobierz darmową próbkę</span></span></a>
+          ? <a class="x-btn x-btn--ghost" href={SAMPLE} download data-umami-event="Pobierz próbkę"><span class="x-btn__label"><span>Pobierz darmową próbkę</span><span aria-hidden="true">Pobierz darmową próbkę</span></span></a>
           : <span class="tt-soon">Próbka pojawi się w dniu premiery</span>}
       </div>
     </section>
@@ -513,7 +513,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
           ))}
         </ol>
         <div class="tt-prA__panel">
-          <div class="tt-prA__buy"><p class="tt-prA__lead">Zestaw: 250 par, poradnik i plik Figma. <span data-tt-badge>{phase.badge}</span></p><div class="tt-prCount" data-tt-count hidden={!phase.until}><span>Do zmiany ceny</span><span class="tt-deal__clock" role="timer" aria-live="off">{[['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']].map(([k, l]) => <span><b data-tt-cd={k}>00</b><small>{l}</small></span>)}</span></div><a class="x-btn" href={buyHref} data-tt-buy><span class="x-btn__label"><span>Kup teraz za <span data-tt-buy-price>{phase.price} zł</span></span><span aria-hidden="true">Kup teraz za <span data-tt-buy-price>{phase.price} zł</span></span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a></div>
+          <div class="tt-prA__buy"><p class="tt-prA__lead">Zestaw: 250 par, poradnik i plik Figma. <span data-tt-badge>{phase.badge}</span></p><div class="tt-prCount" data-tt-count hidden={!phase.until}><span>Do zmiany ceny</span><span class="tt-deal__clock" role="timer" aria-live="off">{[['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']].map(([k, l]) => <span><b data-tt-cd={k}>00</b><small>{l}</small></span>)}</span></div><a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="cena"><span class="x-btn__label"><span>Kup teraz za <span data-tt-buy-price>{phase.price} zł</span></span><span aria-hidden="true">Kup teraz za <span data-tt-buy-price>{phase.price} zł</span></span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a></div>
           <ul class="tt-price-notes">
         <li>Ceny brutto. Cena zmienia się punktualnie o północy w podanym terminie i tylko w górę.</li>
         <li>Skill do Claude jest dostępny tylko razem z zestawem: w cenie do 7.12, od 8.12 za 29 zł przy zakupie (razem 108 zł).</li>
@@ -551,7 +551,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <div class="x-final__in f-buy">
         <h2 data-split="lines">Oszczędzaj czas, wnieś świeżość do swoich projektów</h2>
         <p data-fade>250 par, blisko 300 stron, plik Figma, poradnik i skill do Claude. Wszystko, co pomoże Ci wynieść Twoje projekty na wyższy poziom.</p>
-        <div data-fade><Offer phase={phase} buyHref={buyHref} dark /></div>
+        <div data-fade><Offer phase={phase} buyHref={buyHref} dark place="koniec" /></div>
       </div>
     </section>
   </main>
@@ -561,7 +561,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <div class="x-wrap">
       <div class="tt-bar__box">
         <p><b>Typo Toolkit 2027</b><span data-tt-bar-text>{phase.bar}</span></p>
-        <a class="x-btn x-btn--sm" href={buyHref} data-tt-buy tabindex="-1"><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span></a>
+        <a class="x-btn x-btn--sm" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="pasek" tabindex="-1"><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span></a>
       </div>
     </div>
   </div>

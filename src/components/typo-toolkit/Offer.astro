@@ -3,15 +3,16 @@
 // price, the window it belongs to, the countdown to the next price and what is included.
 // The script (scripts/typo-toolkit.ts) keeps every [data-tt-*] field in step with the clock.
 import type { Phase } from '../../lib/typo-toolkit';
-interface Props { phase: Phase; buyHref: string; dark?: boolean }
-const { phase, buyHref, dark = false } = Astro.props;
+/** place: where the offer sits on the page, sent to Umami with the click (hero / koniec) */
+interface Props { phase: Phase; buyHref: string; dark?: boolean; place: string }
+const { phase, buyHref, dark = false, place } = Astro.props;
 const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5" /></svg>';
 const units = [['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']];
 ---
 <div class:list={['tt-buy', dark && 'tt-buy--dark']}>
   <div class="x-actions tt-buy__actions">
-    <a class="x-btn" href={buyHref} data-tt-buy><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
-    <a class="x-btn x-btn--ghost" href="#probka"><span class="x-btn__label"><span>Zobacz próbkę</span><span aria-hidden="true">Zobacz próbkę</span></span></a>
+    <a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce={place}><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
+    <a class="x-btn x-btn--ghost" href="#probka" data-umami-event="Zobacz próbkę" data-umami-event-miejsce={place}><span class="x-btn__label"><span>Zobacz próbkę</span><span aria-hidden="true">Zobacz próbkę</span></span></a>
   </div>
 
   <div class="tt-deal">
