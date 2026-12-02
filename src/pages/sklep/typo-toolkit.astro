@@ -127,6 +127,7 @@ const lpNames = ['Gambetta', 'Zodiak', 'Fraunces', 'Clash Display', 'Instrument 
 const reviews = [
   { q: ['Daniel pokazuje, że fonty to coś więcej, niż tekst. To element designu, który dobrze zaopiekowany robi robotę i\xa0zwiększa czytelność, co nadal ma niebagatelne znaczenie w\xa0internetach. Nie ulega wątpliwości, że Daniel to ten typ od typo. Sprawdź to!'] },
   { q: ['Bardzo przydatny poradnik, jeśli chodzi o\xa0profesjonalne zestawianie fontów. Super, że od razu można wykorzystać je w\xa0projekcie, bo ich dobór jest bardzo trafny. Ich zróżnicowanie pozwoli Ci je wkomponować w\xa0każdy projekt. Są czytelne, kontrastowe, ale zarazem estetyczne. Bardzo fajnie się ze sobą komponują.', 'Cieszę się, że jest wzmianka o\xa0polskim języku. Jest to dość istotne, bo jak Daniel zauważył, niektóre znaki w\xa0naszym języku wymagają dedykowanego podejścia. Cieszę się, że są od razu linki do pobrania tych fontów.', 'Dla mnie top! Czekamy z\xa0niecierpliwością na pełną paczkę.'] },
+  { q: ['Kupione! 😍 bardzo pobieżnie na razie zerknęłam, ale już mi się podoba i\xa0wygląda na to, że znacznie ułatwi mi pracę, szczególnie, że wybór fontów zawsze zajmował mi za dużo czasu 🥵'] },
   { q: ['Kupione. Dzięki za ten produkt 🙏'] }
 ];
 const benefits = [
@@ -293,7 +294,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
         {reviews.map((r, i) => (
           <li data-fade>
             <div class="tt-revC__shot">
-              <span class={`tt-ava tt-ava--sm tt-ava--${i % 3}`} aria-hidden="true"></span>
+              <span class={`tt-ava tt-ava--sm tt-ava--${i % 4}`} aria-hidden="true"></span>
               <blockquote class="tt-revC__msg"><span class="sr-only">Wiadomość na Instagramie: </span>{r.q.map((p) => <p>{p}</p>)}<span class="tt-revC__heart" aria-hidden="true">❤️</span></blockquote>
             </div>
           </li>

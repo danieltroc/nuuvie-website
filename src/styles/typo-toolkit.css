@@ -549,8 +549,11 @@
 
 /* ───── Reviews: the messages as they look in the app: dark screenshots, slightly tilted ───── */
 .tt-rev blockquote { margin: 0; }
-.tt-revC { display: grid; gap: clamp(1rem, 2vw, 1.5rem); align-items: start; }
-@media (min-width: 900px) { .tt-revC { grid-template-columns: 1fr 1.35fr 0.85fr; padding-top: 1rem; } .tt-revC > li:nth-child(1) { rotate: -1.5deg; margin-top: 1.5rem; } .tt-revC > li:nth-child(3) { rotate: 1.5deg; margin-top: 3rem; } }
+/* Masonry via CSS columns: 1 column on phones, 2 from 700px, 3 from 1100px. Each card keeps its own height. */
+.tt-revC { columns: 1; column-gap: clamp(1rem, 2vw, 1.5rem); }
+.tt-revC > li { break-inside: avoid; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+@media (min-width: 700px) { .tt-revC { columns: 2; padding-top: 1rem; } .tt-revC > li:nth-child(odd) { rotate: -1.2deg; } .tt-revC > li:nth-child(even) { rotate: 1.2deg; } }
+@media (min-width: 1100px) { .tt-revC { columns: 3; } }
 .tt-revC__shot { display: flex; align-items: flex-end; gap: 0.6rem; padding: 1.5rem 1.25rem 2.25rem; border-radius: 1.25rem; background: #0f1115; box-shadow: 0 30px 60px -30px rgb(10 10 10 / 0.6); }
 .tt-revC__msg { position: relative; display: grid; gap: 0.75em; padding: 0.8rem 1.05rem; border-radius: 1.35rem; background: #26282d; color: #f1f1f1; font-size: 0.9375rem; line-height: 1.5; }
 .tt-revC__heart { position: absolute; left: 0.6rem; bottom: -1rem; display: grid; place-items: center; width: 1.85rem; height: 1.45rem; border-radius: 99px; background: #26282d; box-shadow: 0 0 0 2.5px #0f1115; font-size: 0.75rem; line-height: 1; }
@@ -561,4 +564,5 @@
 .tt-ava--0::before { background: radial-gradient(circle at 50% 42%, #f0c3a6 0 20%, transparent 32%), radial-gradient(circle at 50% 18%, #5a3a2a 0 26%, transparent 38%), linear-gradient(170deg, #c9a58f, #4b5563 70%); }
 .tt-ava--1::before { background: radial-gradient(circle at 50% 44%, #e7b493 0 20%, transparent 32%), radial-gradient(circle at 50% 22%, #2b2b2b 0 22%, transparent 34%), linear-gradient(170deg, #9fb4c4, #2f4858 70%); }
 .tt-ava--2::before { background: radial-gradient(circle at 50% 44%, #d9a07f 0 20%, transparent 32%), radial-gradient(circle at 50% 20%, #8a6a4a 0 22%, transparent 34%), linear-gradient(170deg, #b9a3d6, #4a3b63 70%); }
+.tt-ava--3::before { background: radial-gradient(circle at 50% 44%, #f2c9ad 0 20%, transparent 32%), radial-gradient(circle at 50% 20%, #c9a46a 0 24%, transparent 36%), linear-gradient(170deg, #e3b8b0, #6b4a4a 70%); }
 .tt-ava--sm { width: 1.75rem; height: 1.75rem; }
