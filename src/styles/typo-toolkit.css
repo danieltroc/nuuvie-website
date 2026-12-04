@@ -406,7 +406,7 @@
 
 /* A: timeline */
 .tt-prA { gap: clamp(1.5rem, 3vw, 2.5rem); }
-.tt-prA__line { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 1.75rem; }
+.tt-prA__line { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding-top: 1.75rem; }
 .tt-prA__line::before { content: ''; position: absolute; left: 0.5rem; right: 0; top: 0.45rem; height: 2px; background: var(--line); }
 .tt-prA__line li { position: relative; display: grid; gap: 0.25rem; align-content: start; opacity: 0.45; transition: opacity 300ms; }
 .tt-prA__line li.is-now, .tt-prA__line li.is-now ~ li { opacity: 1; }

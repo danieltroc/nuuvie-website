@@ -176,17 +176,15 @@ const whoIcons: Record<string, string> = {
   spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
 };
 const priceRows = [
-  { id: '59', name: 'Premiera', price: '59 zł', when: '30.11, 8:00 – 1.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
   { id: '69', name: 'Start', price: '69 zł', when: '2.12 – 7.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
   { id: '79', name: 'Cena regularna', price: '79 zł', when: 'od 8.12', what: '250 par, poradnik, plik Figma. Skill do Claude: +29 zł przy zakupie zestawu (razem 108 zł)' },
 ];
 const priceWin = [
-  { id: '59', name: 'Premiera', price: 59, when: '30.11 – 1.12', until: 'do 1.12, 23:59' },
   { id: '69', name: 'Start', price: 69, when: '2.12 – 7.12', until: 'do 7.12, 23:59' },
   { id: '79', name: 'Cena regularna', price: 79, when: 'od 8.12', until: 'cena stała' },
 ];
 const faq = [
-  { q: 'Dlaczego cena rośnie?', a: 'Najniższa cena jest dla osób, które kupią w tygodniu premiery. Cena rośnie w trzech oknach, tylko w górę, a terminy z tabeli są stałe.' },
+  { q: 'Dlaczego cena rośnie?', a: 'Niższa cena jest dla osób, które kupią na starcie. Do 7.12 płacisz 69 zł, a skill do Claude jest w cenie zestawu. Od 8.12 zestaw kosztuje 79 zł, a skill dodajesz przy zakupie za 29 zł (razem 108 zł). Terminy są stałe, a cena zmienia się tylko w górę.' },
   { q: 'Czy mogę użyć tych par w projektach klientów?', a: 'Tak. Wszystkie fonty są darmowe do użytku komercyjnego, licencja jest podana przy każdym foncie. PDF-a, pliku Figma i skilla nie rozsyłasz ani nie sprzedajesz dalej.' },
   { q: 'Czy mogę pokazać pary klientowi lub wysłać mu PDF?', a: 'Pokaż pojedyncze slajdy na ekranie w prezentacji i wybierzcie razem. Całego PDF-a nie przesyłaj.' },
   { q: 'Czy fonty obsługują polskie znaki?', a: 'Każda para jest pokazana na polskim tekście z ą, ę, ł i ż, więc od razu widzisz, jak wyglądają.' },
@@ -200,7 +198,7 @@ const faq = [
 // Structured data: the product with every price window (each offer says when it is valid, so the
 // data stays right after midnight without a rebuild) and the FAQ
 const pageUrl = `${SITE}${PATH}`;
-const SALES_START = '2026-11-30T08:00:00+01:00';
+const START_FROM = '2026-12-02T00:00:00+01:00';
 const offer = (name: string, price: number, from: string, to: string | null) => ({
   '@type': 'Offer', name, price: price.toFixed(2), priceCurrency: 'PLN', availability: 'https://schema.org/InStock',
   url: pageUrl, validFrom: from, ...(to ? { validThrough: to } : {}), seller: { '@id': ORG_ID },
@@ -218,10 +216,9 @@ const schema = [
     author: { '@id': PERSON_ID },
     inLanguage: 'pl',
     offers: [
-      offer('Premiera: zestaw + skill do Claude', 59, SALES_START, PHASES[0].until),
-      offer('Start: zestaw + skill do Claude', 69, PHASES[0].until!, PHASES[1].until),
-      offer('Zestaw', 79, PHASES[1].until!, null),
-      offer('Zestaw + skill do Claude', 108, PHASES[1].until!, null),
+      offer('Start: zestaw + skill do Claude', 69, START_FROM, PHASES[0].until),
+      offer('Zestaw', 79, PHASES[0].until!, null),
+      offer('Zestaw + skill do Claude', 108, PHASES[0].until!, null),
     ],
   },
   {
@@ -496,10 +493,10 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       </div>
     </section>
 
-    <!-- ───── Prices: timeline of the three windows, the current one marked ───── -->
+    <!-- ───── Prices: the current window and the next one, the current one marked ───── -->
     <section data-band="lilac" class="x-wrap x-sec tt-band tt-pr" id="cena">
       <header class="x-head">
-        <h2 data-split="lines">Cena rośnie w trzech oknach.</h2>
+        <h2 data-split="lines">Cena rośnie 8 grudnia.</h2>
       </header>
 
       <div class="tt-prA" data-fade>
