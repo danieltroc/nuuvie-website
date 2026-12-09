@@ -175,30 +175,22 @@ const whoIcons: Record<string, string> = {
   learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.5v4c1.3 1.3 3 2 5 2s3.7-.7 5-2v-4"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
 };
-const priceRows = [
-  { id: '69', name: 'Start', price: '69 zł', when: '2.12 – 7.12, 23:59', what: '250 par, poradnik, plik Figma, skill do Claude' },
-  { id: '79', name: 'Cena regularna', price: '79 zł', when: 'od 8.12', what: '250 par, poradnik, plik Figma. Skill do Claude: +29 zł przy zakupie zestawu (razem 108 zł)' },
-];
-const priceWin = [
-  { id: '69', name: 'Start', price: 69, when: '2.12 – 7.12', until: 'do 7.12, 23:59' },
-  { id: '79', name: 'Cena regularna', price: 79, when: 'od 8.12', until: 'cena stała' },
-];
 const faq = [
-  { q: 'Dlaczego cena rośnie?', a: 'Niższa cena jest dla osób, które kupią na starcie. Do 7.12 płacisz 69 zł, a skill do Claude jest w cenie zestawu. Od 8.12 zestaw kosztuje 79 zł, a skill dodajesz przy zakupie za 29 zł (razem 108 zł). Terminy są stałe, a cena zmienia się tylko w górę.' },
+  { q: 'Ile kosztuje zestaw i czym różni się wersja ze skillem?', a: 'Zestaw (album PDF z\xa0250 parami, poradnik i\xa0plik Figma) kosztuje 79\xa0zł. Skill do Claude możesz dodać w\xa0koszyku za 29\xa0zł, wtedy płacisz razem 108\xa0zł. Ceny są brutto.' },
+  { q: 'Czego potrzebuję?', a: 'Czytnika PDF. Do pliku Figma konta Figma. Skill działa w aplikacji Claude, w przeglądarce i na komputerze. Fonty spoza Google Fonts (26 krojów) instalujesz raz.' },
+  { q: 'Kiedy i jak dostanę pliki?', a: 'Po zaksięgowaniu płatności dostajesz e-mail z linkiem do pobrania (PDF ok. 66 MB) i dostępem do pliku Figma.' },
+  { q: 'Czy mogę zwrócić zakup?', a: 'Jeśli plik nie działa lub jest niezgodny z\xa0opisem, napisz, a\xa0reklamację rozpatrzę w\xa014 dni. Treść cyfrowa jest dostarczana od razu. Po wyrażeniu zgody na natychmiastowe dostarczenie nie przysługuje prawo odstąpienia.' },
   { q: 'Czy mogę użyć tych par w projektach klientów?', a: 'Tak. Wszystkie fonty są darmowe do użytku komercyjnego, licencja jest podana przy każdym foncie. PDF-a, pliku Figma i skilla nie rozsyłasz ani nie sprzedajesz dalej.' },
   { q: 'Czy mogę pokazać pary klientowi lub wysłać mu PDF?', a: 'Pokaż pojedyncze slajdy na ekranie w prezentacji i wybierzcie razem. Całego PDF-a nie przesyłaj.' },
   { q: 'Czy fonty obsługują polskie znaki?', a: 'Każda para jest pokazana na polskim tekście z ą, ę, ł i ż, więc od razu widzisz, jak wyglądają.' },
-  { q: 'Czego potrzebuję?', a: 'Czytnika PDF. Do pliku Figma konta Figma. Skill działa w aplikacji Claude, w przeglądarce i na komputerze. Fonty spoza Google Fonts (26 krojów) instalujesz raz.' },
-  { q: 'Czym jest skill i czy muszę go mieć?', a: 'To plik ZIP, który wgrywasz do Claude: w menu bocznym Plugins → Add → Upload plugin i wybierasz typo-toolkit-skill.zip. Skill potrzebuje przełącznika „Create and edit files” (Settings → Capabilities), który zwykle jest już włączony. Opisujesz projekt, a skill proponuje trzy pary z albumu z numerami stron i uzasadnieniem, a na wybranej parze buduje szkielet typograficzny z kodem i tokenami. Do PDF-a i Figmy nie jest potrzebny. W cenie zestawu do 7.12, od 8.12 dodasz go przy zakupie za 29 zł (razem 108 zł).' },
-  { q: 'Dlaczego skill nie jest sprzedawany osobno?', a: 'Skill korzysta z par i opisów z zestawu, dlatego dostępny jest tylko razem z nim. Od 8.12 dodajesz go w chwili zakupu zestawu, razem 108 zł. Później dokupić go nie można.' },
-  { q: 'Czy mogę pracować w Figmie z agentem AI?', a: 'Tak, przez Figma MCP, ale limity odczytu zależą od planu Figma i od tego, gdzie leży plik. Na darmowym planie to tylko kilka lub kilkanaście odczytów miesięcznie.' },
-  { q: 'Kiedy i jak dostanę pliki?', a: 'Po zaksięgowaniu płatności dostajesz e-mail z linkiem do pobrania (PDF ok. 66 MB) i dostępem do pliku Figma.' },
-  { q: 'Czy mogę zwrócić zakup?', a: 'Treść cyfrowa jest dostarczana od razu. Po wyrażeniu zgody na natychmiastowe dostarczenie nie przysługuje prawo odstąpienia. Jeśli plik nie działa lub jest niezgodny z opisem, napisz, reklamację rozpatrzę w 14 dni.' },
+  { q: 'Czym jest skill i czy muszę go mieć?', a: 'To plik ZIP, który wgrywasz do Claude: w menu bocznym Plugins → Add → Upload plugin i wybierasz typo-toolkit-skill.zip. Skill potrzebuje przełącznika „Create and edit files” (Settings → Capabilities), który zwykle jest już włączony. Opisujesz projekt, a skill proponuje trzy pary z albumu z numerami stron i uzasadnieniem, a na wybranej parze buduje szkielet typograficzny z kodem i tokenami. Do PDF-a i Figmy nie jest potrzebny. Skill jest opcjonalny: dodajesz go w\xa0koszyku za 29\xa0zł (razem 108\xa0zł).' },
+  { q: 'Dlaczego skill nie jest sprzedawany osobno?', a: 'Skill korzysta z par i opisów z zestawu, dlatego dostępny jest tylko razem z nim. Dodajesz go w\xa0koszyku w\xa0chwili zakupu zestawu (razem 108\xa0zł). Później dokupić go nie można.' },
+  { q: 'Czy mogę pracować w Figmie z agentem AI?', a: 'Tak, przez Figma MCP, ale limity odczytu zależą od planu Figma i od tego, gdzie leży plik. Na darmowym planie to tylko kilka lub kilkanaście odczytów miesięcznie.' }
 ];
 // Structured data: the product with every price window (each offer says when it is valid, so the
 // data stays right after midnight without a rebuild) and the FAQ
 const pageUrl = `${SITE}${PATH}`;
-const START_FROM = '2026-12-02T00:00:00+01:00';
+const REGULAR_FROM = '2026-12-08T00:00:00+01:00';
 const offer = (name: string, price: number, from: string, to: string | null) => ({
   '@type': 'Offer', name, price: price.toFixed(2), priceCurrency: 'PLN', availability: 'https://schema.org/InStock',
   url: pageUrl, validFrom: from, ...(to ? { validThrough: to } : {}), seller: { '@id': ORG_ID },
@@ -208,7 +200,7 @@ const schema = [
     '@type': 'Product',
     '@id': `${pageUrl}#product`,
     name: 'Typo Toolkit 2027',
-    description: '250 par darmowych fontów do użytku komercyjnego, z polskimi znakami, w 12 kategoriach. Album PDF (285 stron) z przykładem każdej pary na polskim tekście, poradnik łączenia krojów, plik Figma z tymi samymi parami i skill do Claude, który dobiera pary pod klienta.',
+    description: '250 par darmowych fontów do użytku komercyjnego, z polskimi znakami, w 12 kategoriach. Album PDF (285 stron) z przykładem każdej pary na polskim tekście, poradnik łączenia krojów, plik Figma z tymi samymi parami. Opcjonalnie skill do Claude, który dobiera pary pod klienta (+29 zł).',
     image: new URL(og.src, SITE).href,
     url: pageUrl,
     category: 'Typografia / materiały dla projektantów',
@@ -216,9 +208,8 @@ const schema = [
     author: { '@id': PERSON_ID },
     inLanguage: 'pl',
     offers: [
-      offer('Start: zestaw + skill do Claude', 69, START_FROM, PHASES[0].until),
-      offer('Zestaw', 79, PHASES[0].until!, null),
-      offer('Zestaw + skill do Claude', 108, PHASES[0].until!, null),
+      offer('Zestaw', 79, REGULAR_FROM, null),
+      offer('Zestaw + skill do Claude', 108, REGULAR_FROM, null),
     ],
   },
   {
@@ -234,7 +225,7 @@ const nav = [
 ];
 const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5" /></svg>';
 ---
-<Base locale="pl" schema={schema} image={og.src} imageSize={{ width: Number(og.attributes.width), height: Number(og.attributes.height) }} title="Typo Toolkit 2027: 250 par fontów i plik Figma | Nuuvie" description="250 par fontów dla projektantów, każda na polskim tekście w gotowym układzie. Do tego poradnik, plik Figma i skill do Claude.">
+<Base locale="pl" schema={schema} image={og.src} imageSize={{ width: Number(og.attributes.width), height: Number(og.attributes.height) }} title="Typo Toolkit 2027: 250 par fontów i plik Figma | Nuuvie" description="250 par fontów dla projektantów, każda na polskim tekście w gotowym układzie. Do tego poradnik i plik Figma. Skill do Claude opcjonalnie za 29 zł.">
   <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link slot="head" rel="preconnect" href="https://api.fontshare.com" crossorigin />
   {fontsUrls.map((href) => <link slot="head" rel="stylesheet" href={href} />)}
@@ -255,7 +246,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <section class="x-hero" data-tt-hero>
       <div class="x-wrap x-hero__text">
         <h1 data-x-title><span class="tt-h1-name">Typo Toolkit 2027</span> 250 par fontów gotowych do <em>użycia</em></h1>
-        <p data-x-in>Każda para starannie dobrana, w gotowym układzie. Oszczędzasz czas na żmudnym szukaniu. Dostajesz też poradnik, plik Figma i skill do Claude.</p>
+        <p data-x-in>Każda para starannie dobrana, w gotowym układzie, na polskim tekście. Oszczędzasz czas na żmudnym szukaniu. Dostajesz album PDF, poradnik i plik Figma. Skill do Claude dodasz w koszyku za 29 zł.</p>
         <div data-x-in><Offer phase={phase} buyHref={buyHref} place="hero" /></div>
       </div>
 
@@ -282,6 +273,16 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       <ul class="tt-nums">{stats.map((s) => <li data-fade><b><span data-tt-count-to={s.n}>{s.n}</span>{s.suf}</b><strong>{s.t}</strong><span>{s.d}</span></li>)}</ul>
     </section>
 
+    <!-- ───── Problem: "I co? Znowu Inter?" Font names in their own typefaces, ending on Inter ───── -->
+    <section data-band="sand" class="x-wrap x-sec tt-band tt-loop">
+      <h2 data-split="lines">I co? Znowu Inter?</h2>
+      <p class="tt-loop__names" aria-hidden="true" data-fade>{lpNames.map((f) => <span style={`font-family:'${f}'`}>{f}</span>)}<b>Inter.</b></p>
+      <div class="tt-loop__text" data-fade>
+        <p>Przewijasz listę fontów. Coś pasuje do nagłówka, więc szukasz mu pary i zaczynasz od nowa. Po godzinie bierzesz to, co zawsze – Inter.</p>
+        <p>W ankiecie na Instagramie przyznaliście, że problemów z doborem fontów do projektu jest naprawdę sporo. Ten Typo Toolkit jest dla Was!</p>
+      </div>
+    </section>
+
     <!-- ───── Reviews: real Instagram messages as dark screenshots, slightly tilted; avatars blurred ───── -->
     <section class="x-wrap x-sec tt-rev" aria-labelledby="tt-rev-h">
       <header class="x-head">
@@ -300,28 +301,18 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       </ul>
     </section>
 
-    <!-- ───── Problem: "I co? Znowu Inter?" Font names in their own typefaces, ending on Inter ───── -->
-    <section data-band="sand" class="x-wrap x-sec tt-band tt-loop">
-      <h2 data-split="lines">I co? Znowu Inter?</h2>
-      <p class="tt-loop__names" aria-hidden="true" data-fade>{lpNames.map((f) => <span style={`font-family:'${f}'`}>{f}</span>)}<b>Inter.</b></p>
-      <div class="tt-loop__text" data-fade>
-        <p>Przewijasz listę fontów. Coś pasuje do nagłówka, więc szukasz mu pary i zaczynasz od nowa. Po godzinie bierzesz to, co zawsze – Inter.</p>
-        <p>W ankiecie na Instagramie przyznaliście, że problemów z doborem fontów do projektu jest naprawdę sporo. Ten Typo Toolkit jest dla Was!</p>
-      </div>
-    </section>
-
     <!-- ───── What is inside: a plain list, title on the left, text on the right ───── -->
     <section class="x-wrap x-sec tt-in" id="srodek">
       <header class="x-head">
         <h2 data-split="lines">Co jest w środku</h2>
-        <p data-fade>Album PDF (285 stron) z 250 parami i poradnikiem, plik Figma z tymi samymi parami i skill do Claude, który zna cały album.</p>
+        <p data-fade>Album PDF (285 stron) z 250 parami i poradnikiem oraz plik Figma z tymi samymi parami. Opcjonalnie skill do Claude, który zna cały album (+29 zł w koszyku).</p>
       </header>
 
       <ul class="tt-inA">
           <li><div><h3>250 par w 12 kategoriach</h3><span>Album PDF</span></div><p set:html={'Od codziennych, przez Biznes i\xa0SaaS, po trendy na 2027. Każda para na osobnym slajdzie z\xa0przykładem na polskim tekście. Dostajesz nazwy i\xa0grubości, krótkie „dlaczego działa”, licencję i\xa0link do pobrania.'} /></li>
           <li><div><h3>Poradnik</h3><span>Na końcu albumu</span></div><p set:html={'Moje praktyki pracy z\xa0typografią. Dowiesz się, jak łączyć dwa kroje, na co uważać, jak budować hierarchię treści i\xa0dobrać typografię do projektu. Przykłady pokazuję na parach z\xa0albumu.'} /></li>
           <li><div><h3>Plik Figma</h3><span>Dodawany oddzielnie</span></div><p set:html={'Wszystkie 250 par gotowych do skopiowania do projektu. 190 z\xa0nich działa od razu, bo to fonty z\xa0Google Fonts. Pozostałe 26 krojów instalujesz raz.'} /></li>
-          <li><div><h3>Skill do Claude</h3><span>Spakowany w .zip</span></div><p set:html={'Opisujesz klienta jednym zdaniem i\xa0dostajesz trzy pary z\xa0albumu z\xa0numerami stron. <a\xa0href="#skill">Co jeszcze potrafi</a>'} /></li>
+          <li><div><h3>Skill do Claude</h3><span>Opcjonalnie, +29 zł. Plik .zip</span></div><p set:html={'Opisujesz klienta jednym zdaniem i\xa0dostajesz trzy pary z\xa0albumu z\xa0numerami stron. Dodajesz go w\xa0koszyku za 29\xa0zł.'} /></li>
       </ul>
 
     </section>
@@ -357,7 +348,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
           ))}
         </div>
       </div>
-      <p class="tt-skill__price" data-fade>W cenie zestawu do 7.12. Od 8.12 dodajesz go przy zakupie za 29 zł (razem 108 zł). Działa w aplikacji Claude, w przeglądarce i na komputerze.</p>
+      <p class="tt-skill__price" data-fade>Skill dodajesz w koszyku za 29 zł (razem 108 zł). Działa w aplikacji Claude, w przeglądarce i na komputerze.</p>
     </section>
 
     <!-- ───── What you get: two lanes on one time axis, the four benefits under the second lane ───── -->
@@ -382,7 +373,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
 
 
       <div class="tt-after" data-fade>
-        <a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="korzysci"><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
+        <a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="korzysci"><span class="x-btn__label"><span>Kup teraz za {phase.price} zł</span><span aria-hidden="true">Kup teraz za {phase.price} zł</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
       </div>
     </section>
 
@@ -415,12 +406,12 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
 
       <div class="x-card tt-sample" id="probka" data-fade>
         <div>
-          <h3>Darmowa próbka</h3>
+          <h3>Darmowy fragment</h3>
           <p>5 par z zestawu w PDF-ie (9 stron, 1,9 MB). Pobierasz od razu, e-mail nie jest potrzebny.</p>
         </div>
         {SAMPLE
-          ? <a class="x-btn x-btn--ghost" href={SAMPLE} download data-umami-event="Pobierz próbkę"><span class="x-btn__label"><span>Pobierz darmową próbkę</span><span aria-hidden="true">Pobierz darmową próbkę</span></span></a>
-          : <span class="tt-soon">Próbka pojawi się w dniu premiery</span>}
+          ? <a class="x-btn x-btn--ghost" href={SAMPLE} download data-umami-event="Pobierz próbkę"><span class="x-btn__label"><span>Pobierz darmowy fragment</span><span aria-hidden="true">Pobierz darmowy fragment</span></span></a>
+          : <span class="tt-soon">Fragment pojawi się w dniu premiery</span>}
       </div>
     </section>
 
@@ -493,31 +484,29 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       </div>
     </section>
 
-    <!-- ───── Prices: the current window and the next one, the current one marked ───── -->
+    <!-- ───── Price: one price for the set, the buy panel and the notes ───── -->
     <section data-band="lilac" class="x-wrap x-sec tt-band tt-pr" id="cena">
       <header class="x-head">
-        <h2 data-split="lines">Cena rośnie 8 grudnia.</h2>
+        <h2 data-split="lines">Cena zestawu</h2>
       </header>
 
       <div class="tt-prA" data-fade>
-        <ol class="tt-prA__line">
-          {priceWin.map((w) => (
-            <li class:list={[w.id === phase.id && 'is-now']} data-tt-row={w.id}>
-              <i class="tt-prA__dot"></i>
-              <p class="tt-prA__when">{w.when}</p>
-              <p class="tt-prA__price">{w.price} zł</p>
-              <p class="tt-prA__name">{w.name}<em>Teraz</em></p>
-              <p class="tt-prA__skill">{w.id === '79' ? 'Skill +29 zł (razem 108 zł)' : 'Skill do Claude w cenie'}</p>
-            </li>
-          ))}
-        </ol>
+        <div class="tt-prA__one">
+          <p class="tt-prA__price" data-tt-price>{phase.price} zł</p>
+          <p class="tt-prA__name">Cena zestawu</p>
+          <p class="tt-prA__skill">Skill do Claude: +29 zł w koszyku (razem 108 zł)</p>
+        </div>
         <div class="tt-prA__panel">
-          <div class="tt-prA__buy"><p class="tt-prA__lead">Zestaw: 250 par, poradnik i plik Figma. <span data-tt-badge>{phase.badge}</span></p><div class="tt-prCount" data-tt-count hidden={!phase.until}><span>Do zmiany ceny</span><span class="tt-deal__clock" role="timer" aria-live="off">{[['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']].map(([k, l]) => <span><b data-tt-cd={k}>00</b><small>{l}</small></span>)}</span></div><a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="cena"><span class="x-btn__label"><span>Kup teraz za <span data-tt-buy-price>{phase.price} zł</span></span><span aria-hidden="true">Kup teraz za <span data-tt-buy-price>{phase.price} zł</span></span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a></div>
+          <div class="tt-prA__buy">
+            <p class="tt-prA__lead">Zestaw: album PDF z 250 parami, poradnik i plik Figma. <span>Skill do Claude dodasz w koszyku za 29 zł (razem 108 zł).</span></p>
+            <a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="cena"><span class="x-btn__label"><span>Kup teraz za <span data-tt-buy-price>{phase.price} zł</span></span><span aria-hidden="true">Kup teraz za <span data-tt-buy-price>{phase.price} zł</span></span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
+            <p class="tt-prA__hint">Skill do Claude dodasz w koszyku.</p>
+          </div>
           <ul class="tt-price-notes">
-        <li>Ceny brutto. Cena zmienia się punktualnie o północy w podanym terminie i tylko w górę.</li>
-        <li>Skill do Claude jest dostępny tylko razem z zestawem: w cenie do 7.12, od 8.12 za 29 zł przy zakupie (razem 108 zł).</li>
-        <li>Jeśli plik nie otworzy się lub nie będzie działał, napisz na <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>. Pomogę go uruchomić albo rozpatrzę reklamację zgodnie z regulaminem.</li>
-      </ul>
+            <li>Ceny brutto.</li>
+            <li>Skill do Claude jest dostępny tylko razem z zestawem. Dodajesz go w koszyku za 29 zł (razem 108 zł).</li>
+            <li>Jeśli plik nie otworzy się lub nie będzie działał, napisz na <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>. Pomogę go uruchomić albo rozpatrzę reklamację zgodnie z regulaminem.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -548,8 +537,8 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
     <!-- ───── Final CTA ───── -->
     <section class="x-wrap x-final" id="kup" data-tt-final>
       <div class="x-final__in f-buy">
-        <h2 data-split="lines">Oszczędzaj czas, wnieś świeżość do swoich projektów</h2>
-        <p data-fade>250 par, blisko 300 stron, plik Figma, poradnik i skill do Claude. Wszystko, co pomoże Ci wynieść Twoje projekty na wyższy poziom.</p>
+        <h2 data-split="lines">Koniec z Interem po godzinie szukania</h2>
+        <p data-fade>250 par na blisko 300 stronach, poradnik i plik Figma. Skill do Claude dodasz w koszyku za 29 zł.</p>
         <div data-fade><Offer phase={phase} buyHref={buyHref} dark place="koniec" /></div>
       </div>
     </section>

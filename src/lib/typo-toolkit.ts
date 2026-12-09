@@ -14,7 +14,7 @@ export const CHECKOUT = 'https://cart.easy.tools/checkout/nuuvie-studio/typo-too
 export const SAMPLE = '/sklep/typo-toolkit/typo-toolkit-2027-probka.pdf';
 
 export type Phase = {
-  id: '69' | '79';
+  id: '79';
   /** When this window ends (exclusive); null = open-ended */
   until: string | null;
   price: number;
@@ -29,11 +29,9 @@ export type Phase = {
   badge: string | null;
 };
 
-const SKILL_IN = 'Skill do Claude w cenie zestawu';
-// The launch window (59 zł, 30.11–1.12) is over and no longer shown anywhere on the page.
+// The launch windows (59 zł to 1.12, 69 zł to 7.12) are over; since 8.12 there is one regular price.
 export const PHASES: Phase[] = [
-  { id: '69', until: '2026-12-08T00:00:00+01:00', price: 69, label: 'Cena startowa', untilText: 'do 7.12, 23:59', next: 'Od 8.12: zestaw 79\xa0zł + skill do Claude 29\xa0zł\xa0=\xa0108\xa0zł', bar: '69 zł do 7.12', badge: SKILL_IN },
-  { id: '79', until: null, price: 79, label: 'Cena regularna', untilText: 'od 8.12', next: null, bar: '79 zł', badge: 'Skill do Claude: +29 zł przy zakupie zestawu (razem 108 zł)' },
+  { id: '79', until: null, price: 79, label: 'Cena zestawu', untilText: null, next: null, bar: '79 zł', badge: 'Skill do Claude: +29 zł w koszyku (razem 108 zł)' },
 ];
 
 export const phaseAt = (now: number) => PHASES.find((p) => !p.until || now < Date.parse(p.until)) ?? PHASES[PHASES.length - 1];

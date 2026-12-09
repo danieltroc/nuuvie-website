@@ -11,8 +11,8 @@ const units = [['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']];
 ---
 <div class:list={['tt-buy', dark && 'tt-buy--dark']}>
   <div class="x-actions tt-buy__actions">
-    <a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce={place}><span class="x-btn__label"><span>Kup teraz</span><span aria-hidden="true">Kup teraz</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
-    <a class="x-btn x-btn--ghost" href="#probka" data-umami-event="Zobacz próbkę" data-umami-event-miejsce={place}><span class="x-btn__label"><span>Zobacz próbkę</span><span aria-hidden="true">Zobacz próbkę</span></span></a>
+    <a class="x-btn" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce={place}><span class="x-btn__label"><span>Kup teraz za {phase.price} zł</span><span aria-hidden="true">Kup teraz za {phase.price} zł</span></span><span class="x-btn__icon" aria-hidden="true" set:html={arrow + arrow} /></a>
+    <a class="x-btn x-btn--ghost" href="#probka" data-umami-event="Zobacz próbkę" data-umami-event-miejsce={place}><span class="x-btn__label"><span>Zobacz darmowy fragment</span><span aria-hidden="true">Zobacz darmowy fragment</span></span></a>
   </div>
 
   <div class="tt-deal">
@@ -32,5 +32,5 @@ const units = [['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']];
       <span data-tt-next hidden={!phase.next}>{phase.next}</span>
     </div>
   </div>
-  <p class="tt-trust">Ceny brutto. Cały zestaw dostajesz e-mailem zaraz po płatności.</p>
+  <p class="tt-trust">Ceny brutto. Pliki dostajesz e-mailem zaraz po płatności.</p>
 </div>

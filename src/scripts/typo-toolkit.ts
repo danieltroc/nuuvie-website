@@ -91,7 +91,7 @@ fontsReady().then(() => {
 });
 
 /* ───── Price windows: the price, countdown, badge and buy buttons follow the clock ─────
-   Windows and the launch time live in src/lib/typo-toolkit.ts. ?stan=59|69|79 previews one. */
+   Windows and the launch time live in src/lib/typo-toolkit.ts. ?stan=79 previews one. */
 import { PHASES, CHECKOUT, phaseAt, type Phase } from '../lib/typo-toolkit';
 
 function initPrices() {
