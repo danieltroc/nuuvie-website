@@ -3,9 +3,11 @@
 // price, the window it belongs to, the countdown to the next price and what is included.
 // The script (scripts/typo-toolkit.ts) keeps every [data-tt-*] field in step with the clock.
 import type { Phase } from '../../lib/typo-toolkit';
-/** place: where the offer sits on the page, sent to Umami with the click (hero / koniec) */
-interface Props { phase: Phase; buyHref: string; dark?: boolean; place: string }
-const { phase, buyHref, dark = false, place } = Astro.props;
+/** place: where the offer sits on the page, sent to Umami with the click (hero / koniec).
+ *  skill: false keeps the card about the 79 zł set only (the hero: the skill is explained further down). */
+interface Props { phase: Phase; buyHref: string; dark?: boolean; place: string; skill?: boolean }
+const { phase, buyHref, dark = false, place, skill = true } = Astro.props;
+const perPair = Math.ceil((phase.price / 250) * 100); // 79 zł / 250 pairs = 31.6 gr, so "under 32 gr"
 const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5" /></svg>';
 const units = [['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']];
 ---
@@ -18,8 +20,9 @@ const units = [['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']];
   <div class="tt-deal">
     <div class="tt-deal__price"><b data-tt-price>{phase.price} zł</b></div>
     <div class="tt-deal__window">
-      <strong data-tt-label>{phase.label}</strong>
-      <span data-tt-until>{phase.untilText}</span>
+      {skill
+        ? <><strong data-tt-label>{phase.label}</strong><span data-tt-until>{phase.untilText}</span></>
+        : <><strong>Cały zestaw</strong><span>Album PDF, poradnik i plik Figma</span></>}
     </div>
     <div class="tt-deal__count" data-tt-count hidden={!phase.until}>
       <span class="tt-deal__count-label">Do zmiany ceny</span>
@@ -28,9 +31,11 @@ const units = [['d', 'dni'], ['h', 'godz.'], ['m', 'min'], ['s', 'sek.']];
       </span>
     </div>
     <div class="tt-deal__foot">
-      <span class="tt-deal__badge" data-tt-badge hidden={!phase.badge}>{phase.badge}</span>
+      {skill
+        ? <span class="tt-deal__badge" data-tt-badge hidden={!phase.badge}>{phase.badge}</span>
+        : <span class="tt-deal__badge">Niecałe {perPair} gr za jedną parę fontów</span>}
       <span data-tt-next hidden={!phase.next}>{phase.next}</span>
     </div>
   </div>
-  <p class="tt-trust">Ceny brutto. Pliki dostajesz e-mailem zaraz po płatności.</p>
+  <p class="tt-trust">{skill ? 'Ceny brutto.' : 'Płacisz raz, cena brutto.'} Pliki dostajesz e-mailem zaraz po płatności.</p>
 </div>
