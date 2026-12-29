@@ -1,0 +1,226 @@
+---
+// Designer Zone (PL "/strefa-designera", EN "/en/strefa-designera") in the F look. Text comes from the CMS
+// (designerZonePage-pl / -en); only the facts row, the alt texts and a few small labels are written here.
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import { nb } from './mark';
+import { getPage } from '../../lib/pages';
+import { designerZoneContent } from '../../content/pages/designer-zone';
+import type { Locale } from '../../i18n';
+import './f.css';
+interface Props { language: Locale; alternate?: string }
+const { language, alternate } = Astro.props;
+const pl = language === 'pl';
+const c = await getPage('designerZonePage', language, designerZoneContent[language]);
+const buy = c.links?.buyHref ?? designerZoneContent.pl.links.buyHref;
+const intro = c.links?.introHref ?? designerZoneContent.pl.links.introHref;
+const email = c.links?.email ?? 'hej@nuuvie.com';
+const paras = (t = '') => t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
+// Language fixes in the Polish CMS text (no capital "Klient" mid-sentence, missing commas, a comma splice)
+const fix = (t = '') => nb(t
+  .replace(/(\s)Klient(ami|ów|om|ach)?\b/g, '$1klient$2')
+  .replace('każdemu kto', 'każdemu, kto')
+  .replace('skraca drogę, teraz już wiem', 'skraca drogę. Teraz już wiem')
+  .replace(/(\d)-(\p{L})/gu, '$1\u2011$2'));
+const plans = c.pricing.plans ?? [];
+const paid = plans[0];
+// The buy button names the price in the facts row, so the label drops its "· 249 zł" tail
+const buyLabel = (c.hero.buyLabel ?? '').split('·')[0].trim();
+const T = pl
+  ? { photo: 'Daniel Troć przy pracy w studiu', worked: 'Projektowałem między innymi dla', chat: 'Napisz na', or: 'albo', insta: 'na\u00a0Instagramie',
+      facts: [[paid?.price ?? '249 zł', paid?.oldPrice ? `zamiast ${paid.oldPrice}` : 'za spotkanie'], ['90 minut', 'na Google Meet'], ['Termin', 'dopasowany do Ciebie'], ['Program', 'ułożony pod Twój cel']] }
+  : { photo: 'Daniel Troć at work in the studio', worked: 'I have designed for, among others', chat: 'Write to', or: 'or', insta: 'on Instagram',
+      facts: [[paid?.price ?? '249 PLN', paid?.oldPrice ? `instead of ${paid.oldPrice}` : 'per session'], ['90 minutes', 'on Google Meet'], ['A time', 'that suits you'], ['A programme', 'built around your goal']] };
+const brands = ['maersk', 'jabra', 'polpharma', 'tedee'];
+---
+<div class="vf vf--zs" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+  <FBar language={language} alternate={alternate} />
+
+  <section class="zs-hero wrap">
+    <div class="zs-hero__text">
+      <h1>{fix(c.hero.title)}</h1>
+      <p>{fix(c.hero.text)}</p>
+      <div class="acts">
+        <a class="btn" href={buy}>{nb(buyLabel)}</a>
+        <a class="link" href={intro}>{c.hero.introLabel}</a>
+      </div>
+    </div>
+    <figure class="zs-hero__pic"><img src="/img/strefa/daniel-desk.jpg" alt={T.photo} width="904" height="1200" /></figure>
+    <ul class="ab-facts zs-facts">{T.facts.map(([b, t]) => <li><b>{b}</b><span>{nb(t)}</span></li>)}</ul>
+  </section>
+
+  <section class="zs-q wrap" aria-labelledby="zs-q-h">
+    <h2 id="zs-q-h">{fix(c.problem.title)}</h2>
+    <ul class="zs-q__list">{(c.problem.questions ?? []).map((q) => <li>{fix(q)}</li>)}</ul>
+  </section>
+
+  <section class="zs-sec wrap" id="co-otrzymasz" aria-labelledby="zs-get-h">
+    <div class="zs-head"><h2 id="zs-get-h">{fix(c.gets.title)}</h2><p>{fix(c.gets.text)}</p></div>
+    <ul class="ab-cells zs-cells--4">
+      {(c.gets.items ?? []).map((g, i) => <li><span class="ab-n">{n2(i)}</span><h3>{fix(g.title)}</h3><p>{fix(g.body)}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="zs-pair wrap">
+    <div class="zs-box">
+      <h2>{fix(c.intro.title)}</h2>
+      <p>{fix(c.intro.text)}</p>
+      <div class="acts"><a class="btn" href={intro}>{nb(c.intro.ctaLabel)}</a></div>
+    </div>
+    <div class="zs-not">
+      <h3>{fix(c.notFor.title)}</h3>
+      <p>{fix(c.notFor.text)}</p>
+    </div>
+  </section>
+
+  <section class="tq tq--siatka zs-sec wrap" aria-labelledby="zs-op-h">
+    <h2 class="tq__h" id="zs-op-h">{fix(c.opinions.title)}</h2>
+    <ul class="tq__grid">
+      {(c.opinions.items ?? []).map((o) => (
+        <li><figure>
+          <blockquote class="tq__txt"><span class="tq__open" aria-hidden="true">„</span>{fix(o.text)}”</blockquote>
+          <figcaption><b>{o.name}</b><span>{pl ? 'wiadomość na Instagramie' : 'a message on Instagram'}</span></figcaption>
+        </figure></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ab-story zs-sec wrap" aria-labelledby="zs-ab-h">
+    <div class="ab-story__head"><h2 id="zs-ab-h">{fix(c.about.title)}</h2></div>
+    <div>
+      <div class="ab-story__text">{paras(c.about.text).map((p) => <p>{fix(p)}</p>)}</div>
+      <p class="zs-brands__h">{T.worked}</p>
+      <ul class="zs-brands">{brands.map((b) => <li><img src={`/img/logos/${b}.svg`} alt={b[0].toUpperCase() + b.slice(1)} width="150" height="100" loading="lazy" /></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="zs-sec wrap" id="formy" aria-labelledby="zs-fo-h">
+    <div class="zs-head"><h2 id="zs-fo-h">{fix(c.forms.title)}</h2><p>{fix(c.forms.text)}</p></div>
+    <ol class="ab-rows">
+      {(c.forms.items ?? []).map((f, i) => <li><span class="ab-n">{n2(i)}</span><h3>{fix(f.title)}</h3><p>{fix(f.body)}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="zs-sec wrap" id="cennik" aria-labelledby="zs-pr-h">
+    <div class="zs-head"><h2 id="zs-pr-h">{fix(c.pricing.title)}</h2><p>{fix(c.pricing.text)}</p></div>
+    <ul class="zs-plans">
+      {plans.map((p, i) => (
+        <li class:list={['zs-plan', { 'zs-plan--main': i === 0 }]}>
+          <p class="zs-plan__for">{fix(p.audience)}</p>
+          <h3>{fix(p.title)}</h3>
+          <p>{fix(p.text)}</p>
+          <p class="zs-plan__val"><b>{p.price}</b>{p.oldPrice && <s>{p.oldPrice}</s>}</p>
+          <div class="acts"><a class:list={[i === 0 ? 'btn' : 'btn btn2']} href={p.ctaHref}>{nb(p.ctaLabel)}</a></div>
+        </li>
+      ))}
+    </ul>
+    <p class="zs-alt">{fix((c.pricing.note ?? '').split('?')[0] + '?')} {T.chat} <a href={`mailto:${email}?subject=Mentoring%20%2F%20Konsultacja`}>{email}</a> {T.or} <a href="https://www.instagram.com/nuuvie.studio" target="_blank" rel="noopener">{T.insta}</a>.</p>
+  </section>
+
+  <section class="zs-sec zs-faq wrap" id="faq" aria-labelledby="zs-faq-h">
+    <h2 id="zs-faq-h">{fix(c.faq.title)}</h2>
+    <div class="sv__acc">
+      {(c.faq.items ?? []).map((f) => <details><summary>{fix(f.question)}</summary><p>{fix(f.answer)}</p></details>)}
+    </div>
+  </section>
+
+  <FStopka language={language} />
+</div>
+
+<style is:global>
+  /* Shares the About page's parts (ab-facts, ab-cells, ab-rows, ab-story); those rules live in FAbout.astro,
+     so the ones used here are repeated under .vf--zs to keep this page self-contained */
+  .vf--zs .zs-hero { margin-top: 0; padding-top: clamp(48px, 7vw, 112px); display: grid; gap: clamp(32px, 4vw, 56px); }
+  .vf--zs .zs-hero__text { display: grid; gap: 28px; align-content: end; }
+  .vf--zs .zs-hero h1 { font-size: clamp(2.5rem, 1rem + 4.6vw, 6.5rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 13ch; overflow-wrap: break-word; min-width: 0; }
+  .vf--zs .zs-hero__text p { color: var(--f-muted); font-size: 1.125rem; max-width: 30rem; }
+  .vf--zs .zs-hero__pic { margin: 0; border-radius: var(--f-r); overflow: hidden; background: var(--f-box); aspect-ratio: 1; }
+  .vf--zs .zs-hero__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  .vf--zs .ab-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding-top: 20px; border-top: 1px solid var(--f-line); }
+  .vf--zs .ab-facts li { display: grid; gap: 2px; align-content: start; }
+  .vf--zs .ab-facts b { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); font-weight: 450; letter-spacing: -0.02em; line-height: 1.1; }
+  .vf--zs .ab-facts span { font-size: 0.875rem; color: var(--f-muted); }
+  @media (min-width: 60rem) {
+    .vf--zs .zs-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 96px); }
+    .vf--zs .ab-facts { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  /* The questions every junior asks, set large on the lines */
+  .vf--zs .zs-q { display: grid; gap: clamp(28px, 3vw, 48px); }
+  .vf--zs .zs-q__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--f-line); }
+  .vf--zs .zs-q__list li { padding: clamp(16px, 1.8vw, 28px) 0; border-bottom: 1px solid var(--f-line); font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.5rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; }
+  .vf--zs .zs-q__list li:nth-child(even) { color: var(--f-muted); }
+
+  .vf--zs .zs-sec { display: grid; gap: clamp(28px, 3.4vw, 56px); }
+  .vf--zs .zs-head { display: grid; gap: 12px; }
+  .vf--zs .zs-head p { color: var(--f-muted); font-size: 1.125rem; max-width: 34rem; }
+
+  .vf--zs .ab-n { font-size: 0.875rem; color: var(--f-muted); font-variant-numeric: tabular-nums; }
+  .vf--zs .ab-cells { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--f-line); border-left: 1px solid var(--f-line); }
+  .vf--zs .ab-cells li { display: grid; grid-template-rows: auto auto 1fr; gap: 14px; align-content: start; padding: clamp(24px, 2.6vw, 40px); border-right: 1px solid var(--f-line); border-bottom: 1px solid var(--f-line); transition: background-color 250ms ease-out; }
+  .vf--zs .ab-cells h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); letter-spacing: -0.025em; line-height: 1.1; margin-top: clamp(32px, 4vw, 72px); }
+  .vf--zs .ab-cells p { color: var(--f-muted); font-size: 1.0625rem; max-width: 26rem; }
+  @media (hover: hover) { .vf--zs .ab-cells li:hover { background-color: var(--f-box); } }
+  @media (min-width: 40rem) { .vf--zs .ab-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vf--zs .ab-cells li { min-height: clamp(14rem, 20vw, 20rem); } }
+  @media (min-width: 75rem) { .vf--zs .zs-cells--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 39.99rem) { .vf--zs .ab-cells h3 { margin-top: 20px; } }
+
+  /* Free intro in a grey box; who it is not for beside it, quieter */
+  .vf--zs .zs-pair { display: grid; gap: 16px; }
+  .vf--zs .zs-box { display: grid; gap: 20px; align-content: start; padding: clamp(28px, 4vw, 64px); background: var(--f-box); border-radius: var(--f-r); }
+  .vf--zs .zs-box h2 { max-width: 18ch; }
+  .vf--zs .zs-box p { color: var(--f-muted); font-size: 1.0625rem; max-width: 36rem; }
+  .vf--zs .zs-not { display: grid; gap: 14px; align-content: end; padding: clamp(28px, 4vw, 64px); border: 1px solid var(--f-line); border-radius: var(--f-r); }
+  .vf--zs .zs-not h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); letter-spacing: -0.025em; line-height: 1.1; }
+  .vf--zs .zs-not p { color: var(--f-muted); font-size: 1.0625rem; max-width: 26rem; }
+  @media (min-width: 60rem) { .vf--zs .zs-pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+  /* About: the story set large, the brands underneath */
+  .vf--zs .ab-story { grid-template-columns: minmax(0, 1fr); }
+  .vf--zs .ab-story__head { align-content: start; }
+  .vf--zs .ab-story__head h2 { max-width: 16ch; }
+  .vf--zs .ab-story__text { display: grid; gap: 1.2em; align-content: start; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem); line-height: 1.4; letter-spacing: -0.01em; max-width: 36rem; }
+  .vf--zs .ab-story__text p + p { color: var(--f-muted); }
+  .vf--zs .zs-brands__h { margin-top: clamp(32px, 4vw, 56px); font-size: 0.875rem; color: var(--f-muted); }
+  .vf--zs .zs-brands { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--f-line); border-left: 1px solid var(--f-line); max-width: 40rem; }
+  .vf--zs .zs-brands li { display: grid; place-items: center; height: 88px; border-right: 1px solid var(--f-line); border-bottom: 1px solid var(--f-line); }
+  .vf--zs .zs-brands img { width: 8.5rem; height: auto; filter: invert(1); opacity: 0.7; }
+  @media (min-width: 40rem) { .vf--zs .zs-brands { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 60rem) { .vf--zs .ab-story { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 96px); } }
+
+  /* Ways to work together: one row each */
+  .vf--zs .ab-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--f-line); }
+  .vf--zs .ab-rows li { display: grid; gap: 8px 24px; padding: clamp(20px, 2.2vw, 32px) 0; border-bottom: 1px solid var(--f-line); }
+  .vf--zs .ab-rows h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); letter-spacing: -0.025em; line-height: 1.1; }
+  .vf--zs .ab-rows p { color: var(--f-muted); font-size: 1.0625rem; max-width: 34rem; }
+  @media (min-width: 60rem) { .vf--zs .ab-rows li { grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; } }
+
+  /* Pricing: the paid session in the grey box, the free call outlined */
+  .vf--zs .zs-plans { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .vf--zs .zs-plan { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 16px; padding: clamp(28px, 3.4vw, 56px); border: 1px solid var(--f-line); border-radius: var(--f-r); }
+  .vf--zs .zs-plan--main { background: var(--f-box); border-color: var(--f-box); }
+  .vf--zs .zs-plan__for { font-size: 0.875rem; color: var(--f-muted); }
+  .vf--zs .zs-plan h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); letter-spacing: -0.025em; line-height: 1.1; }
+  .vf--zs .zs-plan > p:not([class]) { color: var(--f-muted); font-size: 1.0625rem; max-width: 30rem; }
+  .vf--zs .zs-plan__val { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; }
+  .vf--zs .zs-plan__val b { font-size: clamp(3rem, 2rem + 3vw, 5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+  .vf--zs .zs-plan__val s { color: var(--f-muted); font-size: 1.125rem; }
+  .vf--zs .zs-alt { color: var(--f-muted); font-size: 1rem; }
+  .vf--zs .zs-alt a { color: var(--f-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .vf--zs .zs-alt a:hover { color: var(--f-accent); }
+  @media (min-width: 60rem) { .vf--zs .zs-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .vf--zs .tq__grid figure { grid-template-rows: 1fr auto; }
+
+  /* FAQ: heading on the left, the questions on the lines */
+  .vf--zs .zs-faq .sv__acc summary { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); letter-spacing: -0.015em; }
+  .vf--zs .zs-faq .sv__acc details p { max-width: 44rem; }
+  @media (min-width: 60rem) { .vf--zs .zs-faq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 96px); align-items: start; } }
+
+  @media (prefers-reduced-motion: reduce) { .vf--zs .ab-cells li { transition: none; } }
+</style>
+
+<script>
+  import './f-client.ts';
+</script>
