@@ -1,32 +1,10 @@
 ---
-// Top bar for every page. `alternate` is the same page in the other language (defaults to that language's home).
-import Mark from '../Mark.astro';
-import { getDict, type Locale } from '../../i18n';
-import { blogPath } from '../../lib/sanity';
-import { homeHref } from '../../lib/pages';
+// Top bar for every subpage, in the F look (components/f/FBar.astro), fixed over the page.
+// `alternate` is the same page in the other language (defaults to that language's home).
+import FBar from '../f/FBar.astro';
+import type { Locale } from '../../i18n';
+import '../f/f.css';
 interface Props { language: Locale; alternate?: string }
 const { language, alternate } = Astro.props;
-const t = getDict(language);
-const pl = language === 'pl';
-const en = pl ? '' : '/en';
-const links = [
-  { href: `${en}/work`, label: pl ? 'Prace' : 'Work' },
-  { href: `${en}/o-nuuvie`, label: pl ? 'O Nuuvie' : 'About' },
-  { href: `${en}/strefa-designera`, label: pl ? 'Strefa Designera' : 'Designer Zone' },
-  { href: blogPath(language), label: 'Blog' },
-  { href: `${en}/kontakt`, label: pl ? 'Kontakt' : 'Contact' },
-];
-const other: Locale = pl ? 'en' : 'pl';
 ---
-<header class="x-nav">
-  <!-- Progressive blur: strongest at the top, fading out below the bar (see .x-nav__blur) -->
-  <div class="x-nav__blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="x-wrap x-nav__in">
-    <a class="x-brand" href={homeHref(language)} aria-label="Nuuvie Studio"><Mark id="mark-site-nav" /><span>Nuuvie</span></a>
-    <nav aria-label="Menu">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
-    <div class="x-nav__right">
-      <a class="x-nav__link" href={alternate ?? homeHref(other)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
-      <a class="x-btn x-btn--sm" href={t.contact.bookHref}><span class="x-btn__label"><span>{pl ? 'Porozmawiajmy' : "Let's talk"}</span><span aria-hidden="true">{pl ? 'Porozmawiajmy' : "Let's talk"}</span></span><span class="x-btn__icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5" /></svg><svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5" /></svg></span></a>
-    </div>
-  </div>
-</header>
+<div class="vf vf--chrome" lang={language}><FBar language={language} alternate={alternate} fixed /></div>

@@ -92,3 +92,14 @@ Przed premierą:
   3. w `astro.config.mjs` usunąć `/fonty` z filtra sitemapy (i najlepiej przenieść plik do `src/pages/fonty.astro`, usuwając jego linię z `dev-only-pages`);
   4. w `src/components/site/SiteFooter.astro` usunąć warunek `import.meta.env.DEV` przy linku „Zestaw fontów”.
 - Wersja EN: na razie nie.
+
+## 7. Nowy wygląd strony (F, „Zwyczajnie”)
+
+Cała strona (PL i EN) w wyglądzie F. Zasady i teksty strony głównej: `docs/strona-glowna-uklad.md`. Wspólne części: `src/components/f/` (menu, stopka, strona główna, O Nuuvie). Podgląd przed publikacją: <https://nuuvie-dev.daniel-troc.workers.dev> (osobny Worker `nuuvie-dev`, noindex).
+
+- [ ] **Wydarzenie w Cal.com dla klientów biznesowych.** Kalendarz w stopce pokazuje `nuuvie/15-minutowa-konsultacja`, które ma opis dla designerów (mentoring, rozwój kariery). Podać link do wydarzenia dla biznesu albo zmienić opis tego.
+- [ ] **Nazwa wydarzenia w Cal.com:** „15 minutowa konsultacja” → „15-minutowa konsultacja” (z łącznikiem). Zmiana w samym Cal.com.
+- [ ] **Wideo do sekcji „O mnie” (Cytat):** wrzucić `public/video/cytat.mp4` lub `cytat.webm` (małe, okrągłe). Do tego czasu leci `daniel.mp4`.
+- [ ] **Wolny termin w wyróżnikach** („Luty 2027” / „February 2027”) wpisany ręcznie w `src/components/f/FHome.astro`: aktualizować co miesiąc albo przenieść do CMS.
+- [x] Link „Kontakt” w menu: obok jest przycisk „Porozmawiajmy” do stopki z kalendarzem (`#kontakt-razem`).
+- [x] Switzer na własnym serwerze (`public/fonts`).

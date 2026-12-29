@@ -176,3 +176,8 @@
     .z-faq details[open] p { opacity: 1; translate: 0 0; transition-delay: 80ms; }
   }
 }
+
+/* F refresh: everything starts at the left edge, like the headings */
+.z-facts { justify-content: flex-start; }
+.z-alt { text-align: left; }
+.z-faq { margin-inline: 0; }

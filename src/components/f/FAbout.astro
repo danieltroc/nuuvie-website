@@ -1,0 +1,144 @@
+---
+// About page (PL "/o-nuuvie", EN "/en/o-nuuvie") in the F look. Text comes from the CMS About page
+// (aboutPage-pl / -en); only the facts row, the buttons and the alt texts are written here.
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import { nb } from './mark';
+import { getPage } from '../../lib/pages';
+import { aboutContent } from '../../content/pages/about';
+import type { Locale } from '../../i18n';
+import './f.css';
+interface Props { language: Locale; alternate?: string }
+const { language, alternate } = Astro.props;
+const pl = language === 'pl';
+const en = pl ? '' : '/en';
+const c = await getPage('aboutPage', language, aboutContent[language]);
+const paras = (t = '') => t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+// "Klientów" mid-sentence is a typo in the Polish CMS text
+const story = paras(c.story?.text).map((p) => nb(p.replace('moich Klientów', 'moich klientów')));
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
+// Same figures as the home page facts row
+const T = pl
+  ? { cta: 'Umów bezpłatną rozmowę', see: 'Zobacz projekty', portrait: 'Daniel Troć, założyciel Nuuvie', desk: 'Daniel Troć przy biurku, w trakcie projektu',
+      facts: [['Lublin', 'siedziba studia'], ['15 lat', 'w UX/UI i brandingu'], ['11 krajów', 'z których są moi klienci'], ['2550+', 'projektów']] }
+  : { cta: 'Book a free call', see: 'See projects', portrait: 'Daniel Troć, founder of Nuuvie', desk: 'Daniel Troć at his desk, in the middle of a project',
+      facts: [['Lublin', 'where the studio is'], ['15 years', 'in UX/UI and branding'], ['11 countries', 'my clients come from'], ['2550+', 'projects']] };
+---
+<div class="vf vf--ab" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+  <FBar language={language} alternate={alternate} />
+
+  <section class="ab-hero wrap">
+    <div class="ab-hero__text">
+      <h1>{nb(c.hero.title)}</h1>
+      <p>{nb(c.hero.text)}</p>
+      <div class="acts">
+        <a class="btn" href="#kontakt-razem">{nb(T.cta)}</a>
+        <a class="link" href={`${en}/work`}>{T.see}</a>
+      </div>
+    </div>
+    <figure class="ab-hero__pic"><img src="/img/about/daniel.jpg" alt={T.portrait} width="1200" height="1200" /></figure>
+    <ul class="ab-facts">
+      {T.facts.map(([b, t]) => <li><b>{b}</b><span>{nb(t)}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="ab-story wrap" aria-labelledby="ab-story-h">
+    <div class="ab-story__head">
+      <h2 id="ab-story-h">{nb(c.story.title)}</h2>
+      <figure><img src="/img/strefa/daniel-desk.jpg" alt={T.desk} width="904" height="1200" loading="lazy" /></figure>
+    </div>
+    <div class="ab-story__text">{story.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section class="ab-why wrap" aria-labelledby="ab-why-h">
+    <h2 id="ab-why-h">{nb(c.why.title)}</h2>
+    <ul class="ab-cells">
+      {c.why.items.map((x, i) => <li><span class="ab-n">{n2(i)}</span><h3>{nb(x.title)}</h3><p>{nb(x.body)}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="ab-proc wrap" aria-labelledby="ab-proc-h">
+    <div class="ab-proc__head"><h2 id="ab-proc-h">{nb(c.process.title)}</h2><p>{nb(c.process.text)}</p></div>
+    <ol class="ab-cells ab-cells--5">
+      {c.process.steps.map((x, i) => <li><span class="ab-n">{n2(i)}</span><h3>{nb(x.title)}</h3><p>{nb(x.body)}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="ab-bel wrap" aria-labelledby="ab-bel-h">
+    <h2 id="ab-bel-h">{nb(c.principles.title)}</h2>
+    <ol class="ab-rows">
+      {c.principles.items.map((x, i) => <li><span class="ab-n">{n2(i)}</span><h3>{nb(x.title)}</h3><p>{nb(x.body)}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="st st--cytat wrap">
+    <blockquote>{nb(c.quote.text)}</blockquote>
+    <div class="st__sig">
+      <video class="st__vid" data-vid muted loop playsinline autoplay preload="metadata" poster="/video/daniel-poster.jpg" aria-hidden="true">
+        <source src="/video/cytat.webm" type="video/webm" />
+        <source src="/video/cytat.mp4" type="video/mp4" />
+      </video>
+      <span><b>Daniel Troć</b><span>Creative Director</span></span>
+      <a class="link" href={`${en}/work`}>{T.see}</a>
+    </div>
+  </section>
+
+  <FStopka language={language} />
+</div>
+
+<style is:global>
+  /* Hero: the headline and the lead on the left, Daniel's portrait on the right, the facts row underneath */
+  .vf .ab-hero { margin-top: 0; padding-top: clamp(48px, 7vw, 112px); display: grid; gap: clamp(32px, 4vw, 56px); }
+  .vf .ab-hero__text { display: grid; gap: 28px; align-content: end; }
+  .vf .ab-hero h1 { font-size: clamp(2.5rem, 1rem + 4.6vw, 6.5rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 12ch; }
+  .vf .ab-hero__text p { color: var(--f-muted); font-size: 1.125rem; max-width: 30rem; }
+  .vf .ab-hero__pic { margin: 0; border-radius: var(--f-r); overflow: hidden; background: var(--f-box); aspect-ratio: 1; }
+  .vf .ab-hero__pic img { width: 100%; height: 100%; object-fit: cover; }
+  .vf .ab-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding-top: 20px; border-top: 1px solid var(--f-line); }
+  .vf .ab-facts li { display: grid; gap: 2px; align-content: start; }
+  .vf .ab-facts b { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); font-weight: 450; letter-spacing: -0.02em; line-height: 1.1; }
+  .vf .ab-facts span { font-size: 0.875rem; color: var(--f-muted); }
+  @media (min-width: 60rem) {
+    .vf .ab-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 96px); }
+    .vf .ab-facts { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  /* My path: heading and the desk photo on the left, the story set large on the right */
+  .vf .ab-story { display: grid; gap: clamp(28px, 3vw, 48px); }
+  .vf .ab-story__head { display: grid; gap: clamp(24px, 3vw, 40px); align-content: start; }
+  .vf .ab-story__head figure { margin: 0; border-radius: var(--f-r); overflow: hidden; aspect-ratio: 3 / 4; max-width: 26rem; background: var(--f-box); }
+  .vf .ab-story__head img { width: 100%; height: 100%; object-fit: cover; }
+  .vf .ab-story__text { display: grid; gap: 1.2em; align-content: start; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem); line-height: 1.4; letter-spacing: -0.01em; max-width: 36rem; }
+  .vf .ab-story__text p + p { color: var(--f-muted); }
+  @media (min-width: 60rem) { .vf .ab-story { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 96px); } }
+
+  /* Why and the process: number on top, then every title on one line across the row; the same hairline cells as the client wall and the testimonials */
+  .vf :is(.ab-why, .ab-proc, .ab-bel) { display: grid; gap: clamp(28px, 3.4vw, 56px); }
+  .vf .ab-proc__head { display: grid; gap: 12px; }
+  .vf .ab-proc__head p { color: var(--f-muted); font-size: 1.125rem; max-width: 34rem; }
+  .vf .ab-n { font-size: 0.875rem; color: var(--f-muted); font-variant-numeric: tabular-nums; }
+  .vf .ab-cells { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--f-line); border-left: 1px solid var(--f-line); }
+  .vf .ab-cells li { display: grid; grid-template-rows: auto auto 1fr; gap: 14px; align-content: start; padding: clamp(24px, 2.6vw, 40px); border-right: 1px solid var(--f-line); border-bottom: 1px solid var(--f-line); transition: background-color 250ms ease-out; }
+  .vf .ab-cells h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); letter-spacing: -0.025em; line-height: 1.1; margin-top: clamp(32px, 4vw, 72px); }
+  .vf .ab-cells p { color: var(--f-muted); font-size: 1.0625rem; max-width: 26rem; }
+  @media (min-width: 40rem) { .vf .ab-cells li { min-height: clamp(14rem, 20vw, 20rem); } .vf .ab-cells--5 li { min-height: clamp(12rem, 17vw, 18rem); } }
+  @media (max-width: 39.99rem) { .vf .ab-cells h3 { margin-top: 20px; } }
+  .vf .ab-cells--5 h3 { font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem); }
+  .vf .ab-cells--5 p { font-size: 1rem; }
+  @media (hover: hover) { .vf .ab-cells li:hover { background-color: var(--f-box); } }
+  @media (min-width: 40rem) { .vf .ab-cells--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 60rem) { .vf .ab-cells { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vf .ab-cells--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  /* Beliefs: one row each, number, title, sentence, on the lines between them */
+  .vf .ab-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--f-line); }
+  .vf .ab-rows li { display: grid; gap: 8px 24px; padding: clamp(20px, 2.2vw, 32px) 0; border-bottom: 1px solid var(--f-line); }
+  .vf .ab-rows h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); letter-spacing: -0.025em; line-height: 1.1; }
+  .vf .ab-rows p { color: var(--f-muted); font-size: 1.0625rem; max-width: 30rem; }
+  @media (min-width: 60rem) { .vf .ab-rows li { grid-template-columns: 5rem minmax(0, 6fr) minmax(0, 5fr); align-items: baseline; } }
+
+  @media (prefers-reduced-motion: reduce) { .vf .ab-cells li { transition: none; } }
+</style>
+
+<script>
+  import './f-client.ts';
+</script>

@@ -66,15 +66,7 @@ const arrow = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10
       </div>
     </section>
 
-    <section class="x-wrap x-final">
-      <div class="x-final__in">
-        <h2 data-split="lines">{c.final}</h2>
-        <p data-fade>{c.finalText}</p>
-        <div class="x-actions" data-fade>
-          <a class="x-btn" href={t.contact.bookHref}><span class="x-btn__label"><span>{c.cta}</span><span aria-hidden="true">{c.cta}</span></span><span class="x-btn__icon" aria-hidden="true"><Fragment set:html={arrow} /><Fragment set:html={arrow} /></span></a>
-        </div>
-      </div>
-    </section>
+    {/* The closing call to talk lives in the footer now (SiteFooter, #kontakt-razem) */}
   </main>
   <SiteFooter language={language} />
   <script>

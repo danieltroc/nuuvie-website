@@ -1,0 +1,171 @@
+---
+// Home page in the F look ("Zwyczajnie", approved 29.12.2026; layout and rules in docs/strona-glowna-uklad.md).
+// Text comes from the CMS home page where it fits; the headings written for this layout live in T below.
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import { nb } from './mark';
+import { loadHome } from './home-data';
+import type { Locale } from '../../i18n';
+import './f.css';
+interface Props { language: Locale; alternate?: string }
+const { language, alternate } = Astro.props;
+const pl = language === 'pl';
+const en = pl ? '' : '/en';
+const d = await loadHome(language);
+const T = pl
+  ? {
+      h1: 'Jeśli Twoja firma się zmienia, jej wygląd powinien za nią nadążać.',
+      sub: 'Od 15 lat projektuję marki, strony i aplikacje. Każdy projekt prowadzę osobiście, od pierwszego szkicu po wdrożenie.',
+      cta: 'Umów bezpłatną rozmowę', see: 'Zobacz projekty',
+      // Availability first: update the month by hand (see docs/do-zrobienia.md)
+      facts: [['Luty 2027', 'najbliższy wolny termin na nowy projekt'], ['15', 'lat w designie'], ['11', 'krajów, z których są moi klienci'], ['2550+', 'projektów']],
+      clock: 'u mnie w Polsce',
+      work: 'Wybrane projekty', all: 'Zobacz wszystko',
+      clients: 'Projektowałem dla firm na starcie i na szczycie.', you: 'Twoje logo?',
+      quote: 'Dobry design to setki decyzji, które ktoś musi podjąć i za nie odpowiadać.', about: 'O Nuuvie',
+      svH: 'Pełen proces projektowy, od pierwszego szkicu po wdrożenie.',
+      svSub: 'Przy większych projektach dobieram sprawdzonych współpracowników. Mogę też pracować z Twoim zespołem w sprintach.',
+      tq: 'Jak się ze mną pracuje? Niech opowiedzą klienci.',
+      role: { 'Iza Chaber-Lipecka': 'Head of Marketing', 'Anna Świderska': 'Coordinator', 'Michał': 'Założyciel' } as Record<string, string>,
+      bizH: 'Masz firmę i potrzebujesz projektu?',
+      desH: 'Jesteś designerem i szukasz pracy w 2027?', desP: 'Przejrzę Twoje portfolio, dam konkretny feedback i pomogę zaplanować kolejne kroki. 90 minut, 1:1.', desGo: 'Sprawdź Strefę Designera',
+      blog: 'Notatki z pracowni',
+      short: { 'Old Craft Barbershop': { name: 'OC Barbershop', tags: ['Logo', 'Branding', 'Druk'] }, 'Netwise': { name: 'Netwise', tags: ['Strona', 'Social Media'] } } as Record<string, { name: string; tags: string[] }>,
+    }
+  : {
+      h1: 'When your business changes, its brand should keep up.',
+      sub: "I've been designing brands, websites and apps for 15 years. I lead every project myself, from the first sketch to launch.",
+      cta: 'Book a free call', see: 'See projects',
+      facts: [['February 2027', 'the next free slot for a new project'], ['15', 'years in design'], ['11', 'countries my clients come from'], ['2550+', 'projects']],
+      clock: 'my time in Poland',
+      work: 'Selected work', all: 'See all',
+      clients: "I've designed for companies at the start and at the top.", you: 'Your logo?',
+      quote: 'Good design is hundreds of decisions someone has to make and answer for.', about: 'About Nuuvie',
+      svH: 'The full design process, from the first sketch to launch.',
+      svSub: 'For larger projects I bring in trusted collaborators. I can also work with your team in sprints.',
+      tq: "What's it like to work with me? Let my clients tell you.",
+      role: { 'Iza Chaber-Lipecka': 'Head of Marketing', 'Anna Świderska': 'Coordinator', 'Michał': 'Founder' } as Record<string, string>,
+      bizH: 'Running a business and need a design?',
+      desH: 'A designer looking for work in 2027?', desP: "I'll review your portfolio, give you concrete feedback and help you plan your next steps. 90 minutes, 1:1.", desGo: 'See the Designer Zone',
+      blog: 'Notes from the studio',
+      short: { 'Old Craft Barbershop': { name: 'OC Barbershop', tags: ['Logo', 'Branding', 'Print'] }, 'Netwise': { name: 'Netwise', tags: ['Website', 'Social media'] } } as Record<string, { name: string; tags: string[] }>,
+    };
+// Optical size per logo: measured from each file's visible area, so round and flat marks read as equally big
+const OPT: Record<string, number> = {"algida": 0.99, "ams": 0.84, "heroswipe": 0.93, "jabra": 1.05, "leroymerlin": 0.89, "maersk": 1.08, "netwise": 1.29, "oldcraft": 0.88, "polpharma": 1.07, "predica": 1.01, "sii": 0.96, "tedee": 1.28, "atteli": 1.1, "halowakacje": 1.3, "habitatorium": 1.25, "sto": 0.95, "mateusztadla": 1.3};
+const opt = (l?: string) => `--s:${(l && OPT[l]) || 1}`;
+// Brand colours sampled from each project's own cover
+const BRAND: Record<string, { bg: string; fg: string }> = {
+  tedee: { bg: '#21212a', fg: '#33d0fb' },
+  oldcraft: { bg: '#0b0806', fg: '#f3eee6' },
+  netwise: { bg: '#1d3bc5', fg: '#ffffff' },
+};
+// The company behind a work or a quote, shown as its logo (the files in /img/logos)
+const logoOf = (company = '') => {
+  const c = company.toLowerCase();
+  return d.logos.find((l) => c.replace(/[^a-z]/g, '').includes(l) || l.includes(c.split(' ')[0]));
+};
+---
+<div class="vf" lang={language} data-theme="light" data-hero="duzy" data-width="pelna" data-layout="tlo" data-logos="sciana" data-omnie="cytat" data-uslugi="rozwin" data-opinie="siatka" data-sciezki="kontrast" data-blog="kolumny" data-stopka="razem" data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-znak="x" data-karty="kwadrat">
+  <FBar language={language} alternate={alternate} />
+
+  <section class="hero wrap">
+    <h1>{nb(T.h1)}</h1>
+    <div class="hero__side">
+      <p>{nb(T.sub)}</p>
+      <div class="acts">
+        <a class="btn" href="#kontakt-razem">{nb(T.cta)}</a>
+        <a class="link" href="#projekty">{T.see}</a>
+      </div>
+    </div>
+    {/* Facts under the hero, with the studio name set big behind them */}
+    <ul class="hero__facts" data-l="fakty">
+      <li class="hero__ghost" aria-hidden="true">Nuuvie</li>
+      {T.facts.map(([v, s]) => <li><b>{v}</b><span>{nb(s)}</span></li>)}
+      <li><b class="hero__clock" data-clock>--:--</b><span>{nb(T.clock)}</span></li>
+    </ul>
+  </section>
+
+  {/* Selected work: the label box, then each work on a square tile in its brand colour, the caption below */}
+  <section class="hv hv--strip" id="projekty" data-hv="duzy" aria-labelledby="strip-h">
+    <div class="strip">
+      <div class="strip__intro">
+        <h2 id="strip-h">{T.work}</h2>
+        <a class="link" href={`${en}/work`}>{T.all}</a>
+      </div>
+      {d.projects.map((w) => {
+        const b = BRAND[logoOf(w.title) ?? ''] ?? { bg: 'var(--f-ink)', fg: 'var(--f-paper)' };
+        const l = logoOf(w.title);
+        return (
+          <a class="strip__item" href={w.href} style={`--bg:${b.bg};--fg:${b.fg}`}>
+            <span class="strip__tile">{l ? <span class="strip__logo" role="img" aria-label={w.title} style={`--logo:url(/img/logos/${l}.svg);${opt(l)}`}></span> : <span class="strip__name">{w.title}</span>}</span>
+            <span class="strip__cap"><span class="strip__line"><b>{T.short[w.title]?.name ?? w.title}</b>{(T.short[w.title]?.tags ?? w.tags.slice(0, 3)).map((t) => (<><wbr /><span class="strip__pair"><span class="strip__sym" aria-hidden="true"></span><span class="strip__sr">, </span><span class="strip__tag">{t}</span></span></>))}</span></span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  {/* Client logos as a wall, the last cell invites the next client */}
+  <section class="clients" aria-labelledby="clients-h">
+    <h2 id="clients-h" class="clients__h wrap">{nb(T.clients)}</h2>
+    <ul class="lv lv--sciana wrap" data-lv="sciana">
+      {d.logos.map((l) => <li><img class="lg" src={`/img/logos/${l}.svg`} alt={l} width="150" height="100" loading="lazy" style={opt(l)} /></li>)}
+      {/* The last cell invites the next client; it leads to the footer CTA */}
+      <li class="lv__you"><a href="#kontakt-razem">{T.you}</a></li>
+    </ul>
+  </section>
+
+  <section class="st st--cytat wrap" data-st="cytat">
+    <blockquote>{nb(T.quote)}</blockquote>
+    <div class="st__sig">
+      {/* Small video of Daniel: drop the new clip in as public/video/cytat.mp4 (+ optional cytat.webm); until then the studio clip plays */}
+      <video class="st__vid" data-vid muted loop playsinline autoplay preload="metadata" poster="/video/daniel-poster.jpg" aria-hidden="true">
+        <source src="/video/cytat.webm" type="video/webm" />
+        <source src="/video/cytat.mp4" type="video/mp4" />
+      </video>
+      <span><b>Daniel Troć</b><span>Creative Director</span></span>
+      <a class="link" href={`${en}/o-nuuvie`}>{T.about}</a>
+    </div>
+  </section>
+
+  <section class="sv sv--rozwin wrap" data-sv="rozwin">
+    <div class="sv__head"><h2>{nb(T.svH)}</h2><p class="sv__team">{nb(T.svSub)}</p></div>
+    <div class="sv__acc">{d.services.map((x) => <details><summary>{x.title}</summary><p>{x.body}</p></details>)}</div>
+  </section>
+
+  <section class="tq tq--siatka wrap" data-tq="siatka">
+    <h2 class="tq__h">{nb(T.tq)}</h2>
+    <ul class="tq__grid">
+      {d.quotes.map((q) => (
+        <li><figure>
+          <div class="tq__logo">{logoOf(q.company) ? <img class="lg" src={`/img/logos/${logoOf(q.company)}.svg`} alt={q.company} width="150" height="100" loading="lazy" style={opt(logoOf(q.company))} /> : <b class="tq__co">{q.company}</b>}</div>
+          <blockquote class="tq__txt"><span class="tq__open" aria-hidden="true">„</span>{q.quote}”</blockquote>
+          <figcaption><b>{q.name}</b><span>{T.role[q.name] ?? q.company}</span></figcaption>
+        </figure></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pt pt--kontrast wrap" data-pt="kontrast">
+    <div class="pt__pair">
+      <a class="pc" href="#kontakt-razem"><h3>{nb(T.bizH)}</h3><p>{d.business}</p><span class="pc__go">{nb(T.cta)}</span></a>
+      <a class="pc" href={d.designerHref}><h3>{nb(T.desH)}</h3><p>{nb(T.desP)}</p><span class="pc__go">{nb(T.desGo)}</span></a>
+    </div>
+  </section>
+
+  <section class="bl bl--kolumny wrap" data-bl="kolumny">
+    <div class="blog__head"><h2>{nb(T.blog)}</h2><a class="link" href={d.blog.href}>{d.blog.link}</a></div>
+    <ul class="bl__cols">
+      {d.posts.map((p) => (
+        <li><a href={p.href}><figure>{p.image ? <img src={p.image} alt="" loading="lazy" /> : <span class="bl__ph" />}</figure><div class="bl__txt"><h3>{p.title}</h3><time>{p.date}</time></div></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <FStopka language={language} />
+
+</div>
+
+<script>
+  import './f-client.ts';
+</script>

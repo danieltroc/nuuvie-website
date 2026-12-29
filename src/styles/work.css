@@ -6,7 +6,7 @@
 .w-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 0; margin: clamp(2rem, 4vw, 3rem) 0 0; }
 .w-facts > div { padding: 0 1.25rem; border-left: 1px solid var(--line); }
 .w-facts > div:nth-child(odd) { padding-left: 0; border-left: 0; }
-.w-facts dt { font: 0.75rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: #a3a3a3; }
+.w-facts dt { font-size: 0.875rem; color: var(--muted); }
 .w-facts dd { margin: 0.45rem 0 0; font-size: 1rem; line-height: 1.4; font-weight: 500; max-width: 24ch; }
 @media (min-width: 900px) {
   .w-facts { grid-template-columns: repeat(4, 1fr); }
@@ -62,7 +62,7 @@
    pointer (.blog__preview, motion.ts). Hovering one row dims the others. Phones: picture inline. */
 .wk-index { padding-top: clamp(7.5rem, 13vw, 11rem); }
 .wk-index h1 { font-size: clamp(3rem, 1.5rem + 6vw, 6.5rem); line-height: 0.95; letter-spacing: -0.05em; }
-.wk-count { margin-top: 0.75rem; font: 0.75rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: #a3a3a3; }
+.wk-count { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
 .wk-cols { display: none; }
 .wk-list { display: grid; gap: 0.5rem; }
 .wk-row a { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem 1rem; align-items: center; padding: 0.75rem 0.75rem 1.25rem; border-radius: var(--radius); background: var(--paper-2); transition: opacity 240ms ease, background-color 240ms ease; -webkit-tap-highlight-color: transparent; }
@@ -74,15 +74,15 @@
 .wk-row__title em { font-style: normal; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
 .wk-row__tags { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0.3rem; padding-left: 0.5rem; }
 .wk-row__tags i { padding: 0.25rem 0.6rem; border-radius: 99px; background: #fff; font-style: normal; font-size: 0.75rem; color: var(--muted); }
-.wk-row__year { grid-column: 2; grid-row: 2; align-self: start; padding-right: 0.5rem; font: 0.8125rem var(--font-mono); color: #a3a3a3; }
+.wk-row__year { grid-column: 2; grid-row: 2; align-self: start; padding-right: 0.5rem; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .wk-row__arrow { display: none; }
 @media (min-width: 900px) {
   .wk-cols, .wk-row a { grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 18rem) 4rem 2.75rem; gap: 1.5rem; }
-  .wk-cols { display: grid; padding: 0 1.5rem 0.75rem; font: 0.75rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: #a3a3a3; }
+  .wk-cols { display: grid; padding: 0 1.5rem 0.75rem; font-size: 0.875rem; color: var(--muted); }
   .wk-cols span:first-child { grid-column: 2; }
   .wk--noyear.wk-cols, .wk--noyear .wk-row a { grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 18rem) 2.75rem; }
   .wk-row a { padding: clamp(1.5rem, 2.5vw, 2.25rem) 1.5rem; }
-  .wk-row__num { display: block; align-self: start; padding-top: 0.35rem; font: 0.8125rem var(--font-mono); color: #a3a3a3; }
+  .wk-row__num { display: block; align-self: start; padding-top: 0.35rem; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .wk-row__img { display: none; }
   .wk-row__title, .wk-row__tags { padding-left: 0; grid-column: auto; }
   .wk-row__title em { max-width: 44ch; }

@@ -1,0 +1,51 @@
+---
+// Footer in the F look, on every page: the call to talk with the Cal.com calendar, then the site links.
+// #kontakt-razem is where every "talk to me" button on the site scrolls to.
+import { getDict, socials, type Locale } from '../../i18n';
+import { blogPath } from '../../lib/sanity';
+import { homeHref } from '../../lib/pages';
+import { MARK, nb } from './mark';
+interface Props { language: Locale }
+const { language } = Astro.props;
+const pl = language === 'pl';
+const en = pl ? '' : '/en';
+const t = getDict(language);
+const email = t.contact.email;
+const book = t.contact.bookHref;
+const L = pl
+  ? { h: 'Porozmawiaj z człowiekiem.', lead: 'Wybierz wolny termin w moim kalendarzu. Porozmawiajmy o Twoim projekcie. To 15-minutowa, bezpłatna rozmowa.', mail: 'Wolisz napisać mejla?', copy: 'Skopiuj adres e-mail', brief: 'Masz brief i budżet?', form: 'Wypełnij formularz', btn: 'Sprawdź mój kalendarz', wait: 'Ładuję kalendarz…', open: 'Otwórz go w nowej karcie', pages: 'Strony', ck: 'Ustawienia cookies' }
+  : { h: 'Talk to a human.', lead: "Pick a free slot in my calendar and let's talk about your project. It's a free 15-minute call.", mail: 'Prefer email?', copy: 'Copy the email address', brief: 'Have a brief and a budget?', form: 'Fill in the form', btn: 'See my calendar', wait: 'Loading the calendar…', open: 'Open it in a new tab', pages: 'Pages', ck: 'Cookie settings' };
+const links = [
+  { href: `${en}/work`, label: pl ? 'Prace' : 'Work' },
+  { href: `${en}/o-nuuvie`, label: pl ? 'O Nuuvie' : 'About' },
+  { href: `${en}/strefa-designera`, label: pl ? 'Strefa Designera' : 'Designer Zone' },
+  { href: blogPath(language), label: 'Blog' },
+  { href: `${en}/kontakt`, label: pl ? 'Kontakt' : 'Contact' },
+];
+// Full Nuuvie logo: the mark plus the wordmark letters (from logo-nuuvie-new.svg)
+const WORDMARK = 'M76.24 40V16.96H80.656L90.672 32.32V16.96H95.088V40H90.672L80.656 24.64V40H76.24ZM105.345 40.512C103.99 40.512 102.886 40.2827 102.033 39.824C101.179 39.3653 100.513 38.784 100.033 38.08C99.5632 37.376 99.2272 36.6453 99.0245 35.888C98.8218 35.12 98.6992 34.4213 98.6565 33.792C98.6138 33.1627 98.5925 32.704 98.5925 32.416V22.72H103.009V30.88C103.009 31.2747 103.03 31.7813 103.073 32.4C103.115 33.008 103.249 33.6213 103.473 34.24C103.697 34.8587 104.059 35.376 104.561 35.792C105.073 36.208 105.793 36.416 106.721 36.416C107.094 36.416 107.494 36.3573 107.921 36.24C108.347 36.1227 108.747 35.8987 109.121 35.568C109.494 35.2267 109.798 34.7307 110.033 34.08C110.278 33.4187 110.401 32.5547 110.401 31.488L112.897 32.672C112.897 34.0373 112.619 35.3173 112.065 36.512C111.51 37.7067 110.673 38.672 109.553 39.408C108.443 40.144 107.041 40.512 105.345 40.512ZM110.945 40V34.272H110.401V22.72H114.785V40H110.945ZM125.048 40.512C123.694 40.512 122.59 40.2827 121.736 39.824C120.883 39.3653 120.216 38.784 119.736 38.08C119.267 37.376 118.931 36.6453 118.728 35.888C118.526 35.12 118.403 34.4213 118.36 33.792C118.318 33.1627 118.296 32.704 118.296 32.416V22.72H122.712V30.88C122.712 31.2747 122.734 31.7813 122.776 32.4C122.819 33.008 122.952 33.6213 123.176 34.24C123.4 34.8587 123.763 35.376 124.264 35.792C124.776 36.208 125.496 36.416 126.424 36.416C126.798 36.416 127.198 36.3573 127.624 36.24C128.051 36.1227 128.451 35.8987 128.824 35.568C129.198 35.2267 129.502 34.7307 129.736 34.08C129.982 33.4187 130.104 32.5547 130.104 31.488L132.6 32.672C132.6 34.0373 132.323 35.3173 131.768 36.512C131.214 37.7067 130.376 38.672 129.256 39.408C128.147 40.144 126.744 40.512 125.048 40.512ZM130.648 40V34.272H130.104V22.72H134.488V40H130.648ZM142.992 40L136.72 22.72H141.072L145.168 34.688L149.264 22.72H153.616L147.344 40H142.992ZM156.188 20.32V16.48H160.54V20.32H156.188ZM156.188 40V22.72H160.54V40H156.188ZM172.728 40.48C170.958 40.48 169.395 40.1013 168.04 39.344C166.696 38.576 165.64 37.5253 164.872 36.192C164.115 34.848 163.736 33.312 163.736 31.584C163.736 29.696 164.11 28.0533 164.856 26.656C165.603 25.2587 166.632 24.176 167.944 23.408C169.256 22.6293 170.766 22.24 172.472 22.24C174.286 22.24 175.827 22.6667 177.096 23.52C178.366 24.3733 179.304 25.5733 179.912 27.12C180.52 28.6667 180.734 30.4853 180.552 32.576H176.248V30.976C176.248 29.216 175.966 27.952 175.4 27.184C174.846 26.4053 173.934 26.016 172.664 26.016C171.182 26.016 170.088 26.4693 169.384 27.376C168.691 28.272 168.344 29.6 168.344 31.36C168.344 32.9707 168.691 34.2187 169.384 35.104C170.088 35.9787 171.118 36.416 172.472 36.416C173.326 36.416 174.056 36.2293 174.664 35.856C175.272 35.4827 175.736 34.944 176.056 34.24L180.408 35.488C179.758 37.0667 178.728 38.2933 177.32 39.168C175.923 40.0427 174.392 40.48 172.728 40.48ZM167 32.576V29.344H178.456V32.576H167Z';
+---
+<footer class="ft ft--razem">
+  <div class="wrap ft__in">
+    <div class="rz__cta" id="kontakt-razem" data-rz="kalendarz">
+      <h2 class="rz__h">{nb(L.h)}</h2>
+      <p class="rz__lead">{nb(L.lead)}</p>
+      <p class="rz__or">{nb(L.mail)} <span class="rz__mail cp"><span class="cp__addr">{email}</span><button type="button" class="cp__btn" data-copy={email} aria-label={L.copy}><svg class="cp__ic cp__ic--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="cp__ic cp__ic--ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="cp__msg" role="status" aria-live="polite"></span></span><span class="rz__br" aria-hidden="true"></span>{nb(L.brief)} <a class="link rz__form" href={`${en}/kontakt`}>{nb(L.form)}</a></p>
+      <a class="btn rz__btn" href={book}>{L.btn}</a>
+      <div class="rz__cal">
+        <div id="rz-cal" data-cal-link="nuuvie/15-minutowa-konsultacja"><p class="rz__calwait">{nb(L.wait)} <a href={book}>{L.open}</a></p></div>
+      </div>
+    </div>
+    <div class="ft__cols">
+      <div class="ft__lead"><a class="ft__logo" href={homeHref(language)} aria-label="Nuuvie Studio"><svg viewBox="0 0 188 56" aria-hidden="true"><path transform="scale(0.4628)" d={MARK} /><path d={WORDMARK} /></svg></a></div>
+      <nav aria-label={L.pages}><ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
+      <ul>{socials.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
+      <ul class="ft__muted"><li>Nuuvie Studio</li><li>NIP 5372250061</li></ul>
+    </div>
+    <div class="ft__base"><p>© {new Date().getFullYear()} Nuuvie Studio</p><ul>
+      {t.footer.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {/* opens the cookie banner again (CookieConsent.astro shows it when the pixel is on) */}
+      <li data-ck-open hidden><button type="button" class="ft__ck">{L.ck}</button></li>
+    </ul></div>
+  </div>
+</footer>

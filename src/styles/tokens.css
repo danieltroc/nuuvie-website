@@ -1,7 +1,12 @@
 /* Nuuvie design tokens — the whole system lives here.
    Change a value in this file and it changes everywhere. */
 
-/* Bricolage Grotesque (headlines) and Inter (text) are self-hosted from npm, see Base.astro */
+/* Switzer by the Indian Type Foundry (from Fontshare, ITF Free Font License: free for commercial use,
+   https://fontshare.com/terms), self-hosted in public/fonts. Weights 400 text, 500 headings, 600 emphasis.
+   Polish letters are in the files; a non-breaking hyphen (U+2011) and arrows fall back to Inter. */
+@font-face { font-family: 'Switzer'; src: url('/fonts/Switzer-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Switzer'; src: url('/fonts/Switzer-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Switzer'; src: url('/fonts/Switzer-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face {
   font-family: 'Roboto Mono';
   src: url('/fonts/RobotoMono-VF.woff2') format('woff2');
@@ -26,10 +31,11 @@
   --grad: linear-gradient(90deg, #864af9 0%, #f0386b 70%, #882e47 100%);
 
   /* Type */
-  --font-sans: 'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-head: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', var(--font-sans);
-  --head-weight: 600;
-  --head-track: -0.04em;
+  /* F look: Switzer for everything (Base.astro loads it), Inter as the fallback */
+  --font-sans: 'Switzer', 'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-head: var(--font-sans);
+  --head-weight: 500;
+  --head-track: -0.03em;
   --font-mono: 'Roboto Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --fs-mono: 0.75rem;

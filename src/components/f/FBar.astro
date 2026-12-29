@@ -1,0 +1,58 @@
+---
+// Top bar in the F look ("Zwyczajnie", see docs/strona-glowna-uklad.md), used by every page.
+// "fixed" keeps it over the page (subpages leave room for it); the home page uses it in the flow.
+import { getDict, type Locale } from '../../i18n';
+import { blogPath } from '../../lib/sanity';
+import { homeHref } from '../../lib/pages';
+import { MARK } from './mark';
+interface Props { language: Locale; alternate?: string; fixed?: boolean }
+const { language, alternate, fixed = false } = Astro.props;
+const pl = language === 'pl';
+const en = pl ? '' : '/en';
+const links = [
+  { href: `${en}/work`, label: pl ? 'Prace' : 'Work' },
+  { href: `${en}/o-nuuvie`, label: pl ? 'O Nuuvie' : 'About' },
+  { href: `${en}/strefa-designera`, label: pl ? 'Strefa Designera' : 'Designer Zone' },
+  { href: blogPath(language), label: 'Blog' },
+  { href: `${en}/kontakt`, label: pl ? 'Kontakt' : 'Contact' },
+];
+// The section the visitor is in (a project page counts as Work)
+const here = Astro.url.pathname.replace(/\/$/, '');
+const cur = (href: string) => (here === href || here.startsWith(href + '/') ? 'page' : undefined);
+const other: Locale = pl ? 'en' : 'pl';
+---
+<header class:list={['bar', { 'bar--fixed': fixed }]}><div class="nav wrap">
+  <a class="brand" href={homeHref(language)} aria-label="Nuuvie Studio"><svg viewBox="0 0 121 121" aria-hidden="true"><path d={MARK} /></svg>Nuuvie</a>
+  <nav aria-label="Menu">{links.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}</nav>
+  <div class="nav__end">
+    <a class="nav__lang" href={alternate ?? homeHref(other)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+    <a class="nav__cta" href="#kontakt-razem">{pl ? 'Porozmawiajmy' : "Let's talk"}</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="f-menu" data-open={pl ? 'Menu' : 'Menu'} data-close={pl ? 'Zamknij' : 'Close'}>Menu</button>
+  </div>
+</div>
+<div class="mnav" id="f-menu" hidden>
+  <nav class="wrap" aria-label={pl ? 'Menu na telefonie' : 'Mobile menu'}>
+    <ul>{links.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}</ul>
+    <div class="mnav__end">
+      <a class="btn" href="#kontakt-razem">{pl ? 'Umów bezpłatną rozmowę' : 'Book a free call'}</a>
+      <a class="mnav__lang" href={alternate ?? homeHref(other)} hreflang={other} lang={other}>{pl ? 'English' : 'Polski'}</a>
+    </div>
+  </nav>
+</div></header>
+<script>
+  // Phone menu (below 60rem the links hide): one button opens a sheet under the bar.
+  const btn = document.querySelector<HTMLButtonElement>('.vf .nav__menu');
+  const sheet = document.getElementById('f-menu');
+  if (btn && sheet) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? btn.dataset.close! : btn.dataset.open!;
+      sheet.hidden = !open;
+      document.documentElement.classList.toggle('f-menu-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    sheet.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
+    matchMedia('(min-width: 60rem)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  }
+</script>
