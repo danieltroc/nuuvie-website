@@ -1,0 +1,203 @@
+---
+// Contact (PL "/kontakt", EN "/en/kontakt") in the F look: the headline, the form in the grey box, and
+// beside it the other ways in and what happens next. The form posts to /api/contact (worker/index.ts);
+// scripts/contact.ts runs it and relies on the data-c-* hooks and field ids kept below.
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import { nb } from './mark';
+import { getDict, socials, type Locale } from '../../i18n';
+import './f.css';
+interface Props { language: Locale; alternate?: string; c: Record<string, any>; siteKey: string }
+const { language, alternate, c, siteKey } = Astro.props;
+const pl = language === 'pl';
+const email = getDict(language).contact.email;
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
+---
+<div class="vf vf--ko" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+  <FBar language={language} alternate={alternate} />
+
+  <section class="ko-hero wrap">
+    <h1>{c.title}</h1>
+    <p>{nb(c.text)}</p>
+  </section>
+
+  <section class="ko-main wrap">
+    <div class="ko-card">
+      <form class="ko-form" novalidate data-c-form data-lang={language}>
+        <fieldset class="ko-group">
+          <legend>{c.need}</legend>
+          <div class="ko-chips">
+            {c.services.map((s: string) => <label class="ko-chip"><input type="checkbox" name="services" value={s} /><span>{s}</span></label>)}
+          </div>
+        </fieldset>
+
+        <fieldset class="ko-group">
+          <legend>{c.budget}</legend>
+          <div class="ko-chips">
+            {c.budgets.map((b: string) => <label class="ko-chip"><input type="radio" name="budget" value={b} /><span>{b}</span></label>)}
+          </div>
+        </fieldset>
+
+        <div class="ko-row">
+          <div class="ko-field" data-field="name">
+            <label for="c-name">{c.name}</label>
+            <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" />
+            <p class="ko-error">{c.errors.name}</p>
+          </div>
+          <div class="ko-field" data-field="email">
+            <label for="c-email">{c.email}</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+            <p class="ko-error">{c.errors.email}</p>
+          </div>
+        </div>
+        <div class="ko-field" data-field="company">
+          <label for="c-company">{c.company}</label>
+          <input id="c-company" name="company" type="text" autocomplete="organization" maxlength="120" />
+        </div>
+        <div class="ko-field" data-field="message">
+          <label for="c-message">{c.message}</label>
+          <textarea id="c-message" name="message" required minlength="10" maxlength="4000" rows="5"></textarea>
+          <span class="ko-count" aria-hidden="true"><b data-c-count>0</b> / 4000</span>
+          <p class="ko-error">{c.errors.message}</p>
+        </div>
+
+        <!-- Honeypot: invisible to people, irresistible to bots -->
+        <div class="ko-hp" aria-hidden="true">
+          <label for="c-website">Website</label>
+          <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="ko-field ko-field--check" data-field="consent">
+          <label class="ko-check"><input name="consent" type="checkbox" required /><span>{c.consentA} <a href={c.privacy} target="_blank">{c.consentB}</a>.</span></label>
+          <p class="ko-error">{c.errors.consent}</p>
+        </div>
+        <div class="ko-field ko-field--check">
+          <label class="ko-check"><input name="marketing" type="checkbox" /><span>{c.marketing} <em>({c.optional})</em></span></label>
+        </div>
+
+        <div class="cf-turnstile ko-turnstile" data-sitekey={siteKey} data-appearance="interaction-only" data-theme="light" data-size="flexible" data-language={language}></div>
+
+        <div class="ko-submit acts">
+          <button class="btn" type="submit" data-c-send>{c.send}</button>
+          <span class="ko-hint">{c.hint}</span>
+        </div>
+        <p class="ko-status" role="status" aria-live="polite" data-c-status
+          data-sending={c.sending} data-fail={c.fail} data-rate={c.rate} data-email={email}></p>
+      </form>
+
+      <div class="ko-done" data-c-done hidden tabindex="-1">
+        <h2>{c.done}</h2>
+        <p>{nb(c.doneText)}</p>
+        <div class="acts">
+          <a class="btn" href="#kontakt-razem">{c.book}</a>
+          <button class="link ko-again" type="button" data-c-again>{c.again}</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="ko-side">
+      <div class="ko-block">
+        <h2>{c.other}</h2>
+        <ul class="ko-ways">
+          <li><a href="#kontakt-razem"><b>{c.book}</b><span>{c.bookNote}</span></a></li>
+          <li class="cp ko-mail">
+            <b class="cp__addr">{email}</b>
+            <button type="button" class="ko-copy" data-copy={email}>{pl ? 'Skopiuj adres' : 'Copy the address'}</button>
+            <span class="cp__msg" role="status" aria-live="polite"></span>
+          </li>
+          <li class="ko-socials">{socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}</li>
+        </ul>
+      </div>
+      <div class="ko-block">
+        <h2>{c.next}</h2>
+        <ol class="ko-steps">{c.steps.map((s: string, i: number) => <li><span>{n2(i)}</span>{nb(s)}</li>)}</ol>
+      </div>
+    </aside>
+  </section>
+
+  <FStopka language={language} />
+</div>
+
+<style is:global>
+  .vf--ko .ko-hero { margin-top: 0; padding-top: clamp(48px, 7vw, 112px); display: grid; gap: 24px clamp(40px, 6vw, 96px); align-items: end; }
+  .vf--ko .ko-hero h1 { font-size: clamp(3rem, 1rem + 6vw, 8rem); line-height: 0.98; letter-spacing: -0.04em; }
+  .vf--ko .ko-hero p { color: var(--f-muted); font-size: 1.125rem; max-width: 28rem; padding-bottom: 0.6em; }
+  @media (min-width: 60rem) { .vf--ko .ko-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+  .vf--ko .ko-main { margin-top: clamp(40px, 5vw, 80px); display: grid; gap: clamp(48px, 5vw, 64px) clamp(40px, 6vw, 96px); align-items: start; }
+  @media (min-width: 60rem) { .vf--ko .ko-main { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+  /* The form in the grey box: labels above white fields, choices as outlined pills */
+  .vf--ko .ko-card { padding: clamp(24px, 3.4vw, 56px); background: var(--f-box); border-radius: var(--f-r); min-width: 0; }
+  .vf--ko .ko-form { display: grid; gap: 24px; }
+  .vf--ko .ko-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .vf--ko .ko-group legend, .vf--ko .ko-field > label:not(.ko-check) { display: block; margin-bottom: 10px; font-size: 0.9375rem; font-weight: 500; }
+  .vf--ko .ko-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vf--ko .ko-chip { position: relative; cursor: pointer; }
+  .vf--ko .ko-chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .vf--ko .ko-chip span { display: inline-block; padding: 9px 16px; border-radius: 999px; background: var(--f-paper); box-shadow: inset 0 0 0 1px var(--f-line); font-size: 0.9375rem; transition: background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out; }
+  .vf--ko .ko-chip:hover span { box-shadow: inset 0 0 0 1px var(--f-ink); }
+  .vf--ko .ko-chip input:checked + span { background: var(--f-ink); color: var(--f-paper); box-shadow: none; }
+  .vf--ko .ko-chip input:focus-visible + span { outline: 2px solid var(--f-accent); outline-offset: 2px; }
+  .vf--ko .ko-row { display: grid; gap: 24px 16px; }
+  @media (min-width: 40rem) { .vf--ko .ko-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .vf--ko .ko-field { position: relative; min-width: 0; }
+  .vf--ko .ko-field :is(input[type='text'], input[type='email'], textarea) { width: 100%; padding: 13px 14px; border: 1px solid var(--f-line); border-radius: var(--f-r); background: var(--f-paper); font: inherit; font-size: 1rem; color: var(--f-ink); transition: border-color 150ms ease-out; }
+  .vf--ko .ko-field textarea { min-height: 9rem; resize: vertical; line-height: 1.5; }
+  .vf--ko .ko-field :is(input, textarea):hover { border-color: color-mix(in srgb, var(--f-ink) 30%, var(--f-line)); }
+  .vf--ko .ko-field :is(input, textarea):focus-visible { outline: none; border-color: var(--f-ink); box-shadow: 0 0 0 1px var(--f-ink); }
+  .vf--ko .ko-count { position: absolute; right: 12px; bottom: 10px; font-size: 0.75rem; color: var(--f-muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .vf--ko .ko-field:has(.ko-error) .ko-count { bottom: 10px; }
+  .vf--ko .ko-count.is-near { color: #b42318; }
+  .vf--ko .ko-error { display: none; margin-top: 8px; font-size: 0.875rem; color: #b42318; }
+  .vf--ko .ko-field.is-invalid .ko-error { display: block; }
+  .vf--ko .ko-field.is-invalid :is(input, textarea) { border-color: #b42318; }
+  .vf--ko .ko-field.is-invalid .ko-count { bottom: 38px; }
+  .vf--ko .ko-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .vf--ko .ko-check { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 0.875rem; line-height: 1.5; color: var(--f-muted); cursor: pointer; }
+  .vf--ko .ko-check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--f-ink); cursor: pointer; }
+  .vf--ko .ko-check a { color: var(--f-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .vf--ko .ko-check em { font-style: normal; }
+  .vf--ko .ko-field--check.is-invalid .ko-check { color: var(--f-ink); }
+  .vf--ko .ko-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .vf--ko .ko-hint { font-size: 0.875rem; color: var(--f-muted); }
+  @media (pointer: coarse) { .vf--ko .ko-hint { display: none; } }
+  .vf--ko [data-c-send][aria-busy='true'] { opacity: 0.6; pointer-events: none; }
+  .vf--ko .ko-status:empty { display: none; }
+  .vf--ko .ko-status { font-size: 0.9375rem; color: var(--f-muted); }
+  .vf--ko .ko-status.is-error { color: #b42318; }
+  .vf--ko .ko-status a { color: inherit; text-decoration: underline; }
+  .vf--ko .ko-form.is-leaving { opacity: 0; transition: opacity 250ms ease-out; }
+  .vf--ko .ko-done { display: grid; gap: 16px; opacity: 0; transition: opacity 300ms ease-out; }
+  .vf--ko .ko-done.is-in { opacity: 1; }
+  .vf--ko .ko-done p { color: var(--f-muted); font-size: 1.0625rem; max-width: 30rem; }
+  .vf--ko .ko-done .acts { margin-top: 8px; }
+  .vf--ko .ko-again { appearance: none; border: 0; background: none; padding: 0; font: inherit; cursor: pointer; }
+  .vf--ko .ko-done:focus { outline: none; }
+
+  /* Beside the form: other ways in, then what happens next, both on hairlines */
+  .vf--ko .ko-side { display: grid; gap: clamp(40px, 4vw, 56px); }
+  .vf--ko .ko-block h2 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem) !important; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 16px; }
+  .vf--ko .ko-ways, .vf--ko .ko-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--f-line); }
+  .vf--ko .ko-ways > li, .vf--ko .ko-steps li { border-bottom: 1px solid var(--f-line); }
+  .vf--ko .ko-ways a:not(.ko-socials a) { display: grid; gap: 2px; padding: 16px 0; color: inherit; text-decoration: none; }
+  .vf--ko .ko-ways b { font-weight: 500; font-size: 1.125rem; }
+  .vf--ko .ko-ways span { font-size: 0.9375rem; color: var(--f-muted); }
+  .vf--ko .ko-ways > li:first-child a:hover b { color: var(--f-accent); }
+  .vf--ko .ko-mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 16px 0; }
+  .vf--ko .ko-copy { appearance: none; border: 0; background: none; padding: 0 0 2px; font: inherit; font-size: 0.9375rem; color: var(--f-muted); border-bottom: 1px solid var(--f-line); cursor: pointer; transition: color 200ms ease-out, border-color 200ms ease-out; }
+  .vf--ko .ko-copy:hover { color: var(--f-accent); border-color: var(--f-accent); }
+  .vf--ko .ko-mail .cp__msg { font-size: 0.875rem; color: var(--f-accent); }
+  .vf--ko .ko-socials { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; }
+  .vf--ko .ko-socials a { font-size: 1rem; color: var(--f-ink); }
+  .vf--ko .ko-socials a:hover { color: var(--f-accent); }
+  .vf--ko .ko-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: 16px 0; font-size: 1.0625rem; }
+  .vf--ko .ko-steps li span { font-size: 0.875rem; color: var(--f-muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .vf--ko :is(.ko-ways a, .ko-copy, .ko-again):focus-visible { outline: 2px solid var(--f-ink); outline-offset: 3px; border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { .vf--ko * { transition: none !important; } }
+</style>
+
+<script>
+  import './f-client.ts';
+  import '../../scripts/contact';
+</script>

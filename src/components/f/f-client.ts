@@ -79,7 +79,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.add
   const text = b.dataset.copy || '';
   try { await navigator.clipboard.writeText(text); }
   catch { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
-  box?.classList.add('is-copied'); if (msg) msg.textContent = 'Skopiowano';
+  box?.classList.add('is-copied'); if (msg) msg.textContent = document.documentElement.lang === 'en' ? 'Copied' : 'Skopiowano';
   setTimeout(() => { box?.classList.remove('is-copied'); setTimeout(() => { if (msg && !box?.classList.contains('is-copied')) msg.textContent = ''; }, 250); }, 1800);
 }));
 
