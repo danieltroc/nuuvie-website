@@ -34,7 +34,7 @@ export async function loadHome(language: Locale) {
     blog: { link: c.blog.linkLabel, href: blogPath(language) },
     email: t.contact.email,
     // The live client list plus five clients added with the refresh
-    logos: [...clientLogos, 'atteli', 'halowakacje', 'habitatorium', 'sto', 'mateusztadla'],
+    logos: [...clientLogos, 'atteli', /* Halo Wakacje: back once the project is done */ 'algida', 'habitatorium', 'sto', 'mateusztadla'],
   };
 }
 export type HomeF = Awaited<ReturnType<typeof loadHome>>;
