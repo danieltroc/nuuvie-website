@@ -1,29 +1,15 @@
 ---
-import '../../styles/next.css';
-import '../../styles/blog.css';
-import { PortableText } from 'astro-portabletext';
+// Blog post in the F look; the page itself is components/f/FPost.astro. Here: SEO and structured data.
 import Base from '../../layouts/Base.astro';
-import Mark from '../Mark.astro';
-import SiteNav from '../site/SiteNav.astro';
-import SiteFooter from '../site/SiteFooter.astro';
-import PostImage from './PostImage.astro';
-import PostHeading from './PostHeading.astro';
-import BlogCard from './BlogCard.astro';
-import { formatDate, getDict, type Locale } from '../../i18n';
-import { getPosts, postPath, blogPath, type Post } from '../../lib/sanity';
-import { headingsOf, readingMinutes } from '../../lib/text';
+import FPost from '../f/FPost.astro';
+import type { Locale } from '../../i18n';
+import { postPath, type Post } from '../../lib/sanity';
 import { ORG_ID, PERSON_ID } from '../../lib/schema';
 interface Props { post: Post }
 const { post } = Astro.props;
 const language: Locale = post.language;
-const pl = language === 'pl';
-const t = getDict(language);
 const translation = post.translations[0];
-const toc = headingsOf(post.body);
-const minutes = readingMinutes(post.body);
-const more = (await getPosts(language)).filter((p) => p.slug !== post.slug).slice(0, 3);
 const url = new URL(postPath(language, post.slug), Astro.site ?? 'https://www.nuuvie.com').href;
-const components = { type: { image: PostImage }, block: { h2: PostHeading, h3: PostHeading } };
 // The same page in the other language (language switch + hreflang)
 const alternate = translation ? postPath(translation.language, translation.slug) : undefined;
 // Structured data: the post, written by Daniel, published by the studio
@@ -42,77 +28,5 @@ const schema = post.sample ? [] : [{
 }];
 ---
 <Base locale={language} alternate={alternate} schema={schema} title={`${post.seoTitle ?? post.title} – Nuuvie`} description={post.seoDescription ?? post.excerpt}>
-  <div class="b-progress" aria-hidden="true"><i data-b-progress></i></div>
-  <SiteNav language={language} alternate={alternate} />
-  <main id="top" class="x b">
-    <article data-b-article>
-      <header class="x-wrap b-head">
-        <a class="b-back" href={blogPath(language)} data-x-in>← Blog</a>
-        <h1 data-x-title>{post.title}</h1>
-        {post.excerpt && <p class="b-lead" data-x-in>{post.excerpt}</p>}
-        <p class="b-meta" data-x-in>
-          <span class="b-author"><Mark id="mark-b-author" />Daniel Troć</span>
-          <time datetime={post.publishedAt}>{formatDate(post.publishedAt, language)}</time>
-          <span>{minutes} min {pl ? 'czytania' : 'read'}</span>
-        </p>
-      </header>
-
-      {post.image && (
-        <div class="x-wrap x-stage b-stage" data-x-stage><div class="x-win b-cover" data-x-win><img src={post.image} alt={post.imageAlt ?? ''} width="1600" height="1067" /></div></div>
-      )}
-
-      <div class="x-wrap b-layout">
-        <aside class="b-aside">
-          <div class="b-aside__in">
-            {toc.length > 1 && (
-              <nav class="b-toc" aria-label={pl ? 'Spis treści' : 'Contents'}>
-                <p>{pl ? 'Spis treści' : 'Contents'}</p>
-                <ol>{toc.map((h) => <li><a href={`#${h.id}`} data-b-toc={h.id}>{h.text}</a></li>)}</ol>
-              </nav>
-            )}
-            <div class="b-share">
-              <p>{pl ? 'Udostępnij' : 'Share'}</p>
-              <button type="button" class="x-btn x-btn--ghost x-btn--sm" data-b-copy={url}><span data-b-copy-label>{pl ? 'Kopiuj link' : 'Copy link'}</span></button>
-              <a class="x-btn x-btn--ghost x-btn--sm" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener"><span class="x-btn__label"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
-            </div>
-          </div>
-        </aside>
-
-        <div class="b-body">
-          {toc.length > 1 && (
-            <details class="x-card b-toc-m">
-              <summary>{pl ? 'Spis treści' : 'Contents'}<i aria-hidden="true"></i></summary>
-              <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
-            </details>
-          )}
-          {post.sample && <p class="b-note">{pl ? 'Przykładowa treść. Prawdziwy wpis pojawi się po przeniesieniu bloga do Sanity.' : 'Sample content. The real post will appear once the blog is moved to Sanity.'}</p>}
-          {post.body?.length ? <PortableText value={post.body as never} components={components} /> : null}
-
-          <div class="x-card b-authorbox" data-fade>
-            <span class="b-authorbox__mark"><Mark id="mark-b-box" /></span>
-            <div>
-              <p><b>Daniel Troć</b>{pl ? ' · założyciel Nuuvie' : ' · founder of Nuuvie'}</p>
-              <p>{pl ? 'Od 15 lat projektuję marki i produkty cyfrowe. Jeśli chcesz porozmawiać o swoim projekcie, umów krótką rozmowę.' : 'I have designed brands and digital products for 15 years. If you want to talk about your project, book a short call.'}</p>
-              <a class="x-btn x-btn--sm" href={t.contact.bookHref}><span class="x-btn__label"><span>{pl ? 'Umów rozmowę' : 'Book a call'}</span><span aria-hidden="true">{pl ? 'Umów rozmowę' : 'Book a call'}</span></span><span class="x-btn__icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5" /></svg><svg viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5" /></svg></span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    {more.length > 0 && (
-      <section class="x-wrap x-sec b-more">
-        <header class="x-head x-head--row">
-          <h2 data-split="lines">{pl ? 'Czytaj dalej' : 'Keep reading'}</h2>
-          <a class="x-link" href={blogPath(language)}>{pl ? 'Wszystkie wpisy →' : 'All posts →'}</a>
-        </header>
-        <div class="b-grid">{more.map((p) => <BlogCard post={p} language={language} />)}</div>
-      </section>
-    )}
-  </main>
-  <SiteFooter language={language} />
-  <script>
-    import '../../scripts/next';
-    import '../../scripts/blog';
-  </script>
+  <main id="top"><FPost post={post} alternate={alternate} url={url} /></main>
 </Base>

@@ -1,0 +1,169 @@
+---
+// Blog post (PL "/blog-posts/…", EN "/en/blog-posts/…") in the F look: title, lead and meta, the cover,
+// then the contents list beside the text, the author box and three more posts.
+// scripts/blog.ts highlights the section being read and runs the copy-link button.
+import { PortableText } from 'astro-portabletext';
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import FPostCells from './FPostCells.astro';
+import PostImage from '../blog/PostImage.astro';
+import PostHeading from '../blog/PostHeading.astro';
+import { nb, MARK } from './mark';
+import { getPosts, postPath, blogPath, type Post } from '../../lib/sanity';
+import { formatDate, type Locale } from '../../i18n';
+import { headingsOf, readingMinutes } from '../../lib/text';
+import './f.css';
+interface Props { post: Post; alternate?: string; url: string }
+const { post, alternate, url } = Astro.props;
+const language: Locale = post.language;
+const pl = language === 'pl';
+const toc = headingsOf(post.body);
+const more = (await getPosts(language)).filter((p) => p.slug !== post.slug).slice(0, 3);
+const components = { type: { image: PostImage }, block: { h2: PostHeading, h3: PostHeading } };
+const T = pl
+  ? { toc: 'Spis treści', share: 'Udostępnij', copy: 'Kopiuj link', read: `${readingMinutes(post.body)} min czytania`, more: 'Czytaj dalej', all: 'Wszystkie wpisy',
+      role: 'założyciel Nuuvie', bio: 'Od 15 lat projektuję marki i produkty cyfrowe. Jeśli chcesz porozmawiać o swoim projekcie, umów krótką rozmowę.', cta: 'Umów rozmowę',
+      sample: 'Przykładowa treść. Prawdziwy wpis pojawi się po przeniesieniu bloga do Sanity.' }
+  : { toc: 'Contents', share: 'Share', copy: 'Copy link', read: `${readingMinutes(post.body)} min read`, more: 'Keep reading', all: 'All posts',
+      role: 'founder of Nuuvie', bio: 'I have designed brands and digital products for 15 years. If you want to talk about your project, book a short call.', cta: 'Book a call',
+      sample: 'Sample content. The real post will appear once the blog is moved to Sanity.' };
+---
+<div class="vf vf--po" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+  <FBar language={language} alternate={alternate} />
+
+  <article data-b-article>
+    <header class="po-head wrap">
+      <a class="po-back" href={blogPath(language)}>Blog</a>
+      <h1>{nb(post.title)}</h1>
+      {post.excerpt && <p class="po-lead">{nb(post.excerpt)}</p>}
+      <p class="po-meta">
+        <span class="po-author"><svg viewBox="0 0 121 121" aria-hidden="true"><path d={MARK} /></svg>Daniel Troć</span>
+        <time datetime={post.publishedAt}>{formatDate(post.publishedAt, language)}</time>
+        <span>{T.read}</span>
+      </p>
+    </header>
+
+    {post.image && <figure class="po-cover wrap"><img src={post.image} alt={post.imageAlt ?? ''} width="1600" height="1067" /></figure>}
+
+    <div class="po-layout wrap">
+      <aside class="po-aside">
+        <div class="po-aside__in">
+          {toc.length > 1 && (
+            <nav class="po-toc" aria-label={T.toc}>
+              <p>{T.toc}</p>
+              <ol>{toc.map((h) => <li><a href={`#${h.id}`} data-b-toc={h.id}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <div class="po-share">
+            <p>{T.share}</p>
+            <button type="button" data-b-copy={url}><span data-b-copy-label>{T.copy}</span></button>
+            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="po-body">
+        {toc.length > 1 && (
+          <details class="po-toc-m">
+            <summary>{T.toc}</summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+        {post.sample && <p class="po-note">{T.sample}</p>}
+        {post.body?.length ? <PortableText value={post.body as never} components={components} /> : null}
+
+        <div class="po-authorbox">
+          <svg viewBox="0 0 121 121" aria-hidden="true"><path d={MARK} /></svg>
+          <p><b>Daniel Troć</b>, {T.role}</p>
+          <p>{nb(T.bio)}</p>
+          <div class="acts"><a class="btn" href="#kontakt-razem">{T.cta}</a></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="po-more" aria-labelledby="po-more-h">
+      <div class="blog__head wrap"><h2 id="po-more-h">{T.more}</h2><a class="link" href={blogPath(language)}>{T.all}</a></div>
+      <FPostCells posts={more} language={language} />
+    </section>
+  )}
+
+  <FStopka language={language} />
+</div>
+
+<style is:global>
+  .vf--po .po-head { margin-top: 0; padding-top: clamp(40px, 5vw, 80px); display: grid; gap: clamp(20px, 2.4vw, 32px); }
+  .vf--po .po-back { justify-self: start; font-size: 0.9375rem; color: var(--f-muted); transition: color 200ms ease-out; }
+  .vf--po .po-back:hover { color: var(--f-ink); }
+  .vf--po .po-head h1 { font-size: clamp(2.25rem, 1rem + 3.8vw, 5.25rem); line-height: 1.04; letter-spacing: -0.03em; max-width: 20ch; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  .vf--po .po-lead { color: var(--f-muted); font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.45; max-width: 40rem; }
+  .vf--po .po-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-top: 20px; border-top: 1px solid var(--f-line); font-size: 0.9375rem; color: var(--f-muted); }
+  .vf--po .po-author { display: inline-flex; align-items: center; gap: 8px; color: var(--f-ink); font-weight: 500; }
+  .vf--po .po-author svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .vf--po .po-cover { margin-top: clamp(32px, 4vw, 56px); }
+  .vf--po .po-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--f-r); background: var(--f-box); display: block; }
+
+  /* Text column with the contents list beside it on wide screens */
+  .vf--po .po-layout { display: grid; gap: 40px clamp(40px, 6vw, 96px); padding-top: clamp(48px, 6vw, 96px); }
+  .vf--po .po-aside { display: none; }
+  @media (min-width: 64rem) {
+    .vf--po .po-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+    .vf--po .po-aside { display: block; }
+    .vf--po .po-aside__in { position: sticky; top: 96px; display: grid; gap: 40px; }
+    .vf--po .po-toc-m { display: none; }
+  }
+  .vf--po :is(.po-toc, .po-share) p { font-size: 0.875rem; color: var(--f-muted); margin-bottom: 12px; }
+  .vf--po .po-toc ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--f-line); }
+  .vf--po .po-toc li { border-bottom: 1px solid var(--f-line); }
+  .vf--po .po-toc a { display: block; padding: 10px 0; font-size: 0.9375rem; line-height: 1.35; color: var(--f-muted); transition: color 200ms ease-out; }
+  .vf--po .po-toc a:hover, .vf--po .po-toc a.is-on { color: var(--f-ink); }
+  .vf--po .po-toc a.is-on { font-weight: 500; }
+  .vf--po .po-share { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+  .vf--po .po-share p { flex-basis: 100%; margin: 0; }
+  .vf--po .po-share :is(button, a) { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: 0.9375rem; color: var(--f-ink); cursor: pointer; border-bottom: 1px solid var(--f-line); padding-bottom: 2px; transition: border-color 200ms ease-out, color 200ms ease-out; }
+  .vf--po .po-share :is(button, a):hover { color: var(--f-accent); border-color: var(--f-accent); }
+  .vf--po :is(.po-toc a, .po-share button, .po-share a, .po-back, .po-toc-m summary):focus-visible { outline: 2px solid var(--f-ink); outline-offset: 3px; border-radius: 3px; }
+
+  .vf--po .po-toc-m { border-top: 1px solid var(--f-line); border-bottom: 1px solid var(--f-line); margin-bottom: 2em; }
+  .vf--po .po-toc-m summary { list-style: none; display: flex; justify-content: space-between; padding: 14px 0; cursor: pointer; font-weight: 500; }
+  .vf--po .po-toc-m summary::-webkit-details-marker { display: none; }
+  .vf--po .po-toc-m summary::after { content: '+'; color: var(--f-muted); transition: transform 200ms ease-out; }
+  .vf--po .po-toc-m[open] summary::after { transform: rotate(45deg); }
+  .vf--po .po-toc-m ol { margin: 0 0 16px; padding-left: 1.2em; display: grid; gap: 8px; color: var(--f-muted); }
+
+  /* The text itself */
+  .vf--po .po-body { min-width: 0; max-width: 44rem; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.7; }
+  .vf--po .po-body > * + * { margin-top: 1.25em; }
+  .vf--po .po-body h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 500; margin-top: 2.25em; scroll-margin-top: 96px; text-wrap: balance; }
+  .vf--po .po-body h3 { font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.5rem); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; margin-top: 1.75em; scroll-margin-top: 96px; }
+  .vf--po .po-body :is(h2, h3) + * { margin-top: 0.75em; }
+  .vf--po .po-body a:not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .vf--po .po-body a:not(.btn):hover { color: var(--f-accent); }
+  .vf--po .po-body strong { font-weight: 600; }
+  .vf--po .po-body :is(ul, ol) { padding-left: 1.25em; }
+  .vf--po .po-body ul { list-style: disc; }
+  .vf--po .po-body ol { list-style: decimal; }
+  .vf--po .po-body li + li { margin-top: 0.4em; }
+  .vf--po .po-body blockquote { margin-inline: 0; margin-block: 2em; padding-left: clamp(16px, 2vw, 24px); border-left: 2px solid var(--f-accent); font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.4; letter-spacing: -0.01em; }
+  .vf--po .po-body .b-figure { margin-block: 2.5em; }
+  .vf--po .po-body .b-figure__img { overflow: hidden; border-radius: var(--f-r); background: var(--f-box); }
+  .vf--po .po-body .b-figure img { display: block; width: 100%; height: auto; }
+  .vf--po .po-body .b-figure figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--f-muted); }
+  .vf--po .po-note { padding: 16px 20px; background: var(--f-box); border-radius: var(--f-r); font-size: 0.9375rem; color: var(--f-muted); }
+
+  .vf--po .po-authorbox { display: grid; gap: 12px; margin-top: clamp(48px, 6vw, 80px); padding: clamp(24px, 3vw, 40px); background: var(--f-box); border-radius: var(--f-r); font-size: 1rem; line-height: 1.55; }
+  .vf--po .po-authorbox svg { width: 28px; height: 28px; fill: var(--f-ink); }
+  .vf--po .po-authorbox p:nth-of-type(2) { color: var(--f-muted); max-width: 34rem; }
+  .vf--po .po-authorbox .acts { margin-top: 8px; }
+
+  .vf--po .po-more .blog__head { margin-bottom: 0; }
+  .vf--po .po-more .fb-cells { margin-top: clamp(24px, 3vw, 40px); }
+  @media (prefers-reduced-motion: reduce) { .vf--po .po-toc a, .vf--po .po-share :is(button, a), .vf--po .po-toc-m summary::after { transition: none; } }
+</style>
+
+<script>
+  import './f-client.ts';
+  import '../../scripts/blog';
+</script>

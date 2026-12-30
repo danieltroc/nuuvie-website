@@ -1,17 +1,12 @@
 ---
-import '../../styles/next.css';
-import '../../styles/blog.css';
+// Blog index (PL "/blog", EN "/en/blog") in the F look; the page itself is components/f/FBlog.astro.
 import Base from '../../layouts/Base.astro';
-import SiteNav from '../site/SiteNav.astro';
-import SiteFooter from '../site/SiteFooter.astro';
-import BlogCard from './BlogCard.astro';
-import { getDict, type Locale } from '../../i18n';
-import { getPosts, blogPath } from '../../lib/sanity';
+import FBlog from '../f/FBlog.astro';
+import { blogPath } from '../../lib/sanity';
+import type { Locale } from '../../i18n';
 interface Props { language: Locale }
 const { language } = Astro.props;
 const pl = language === 'pl';
-const t = getDict(language);
-const [featured, ...rest] = await getPosts(language);
 const description = pl
   ? 'Piszę o designie: branding, UX/UI, strony internetowe i to, jak marka buduje zaufanie.'
   : 'Writing about design: branding, UX/UI, websites and how a brand builds trust.';
@@ -19,27 +14,5 @@ const description = pl
 const alternate = blogPath(pl ? 'en' : 'pl');
 ---
 <Base locale={language} alternate={alternate} title="Blog – Nuuvie Studio" description={description}>
-  <SiteNav language={language} alternate={alternate} />
-  <main id="top" class="x b">
-    <section class="x-wrap b-index">
-      <header class="x-head x-head--split">
-        <h1 data-x-title>Blog</h1>
-        <div data-x-in><p>{description}</p></div>
-      </header>
-
-      {featured && <BlogCard post={featured} language={language} featured />}
-
-      {rest.length > 0 && (
-        <div class="b-grid">
-          {rest.map((post) => <BlogCard post={post} language={language} />)}
-        </div>
-      )}
-    </section>
-
-    {/* The closing call to talk lives in the footer now (SiteFooter, #kontakt-razem) */}
-  </main>
-  <SiteFooter language={language} />
-  <script>
-    import '../../scripts/next';
-  </script>
+  <main id="top"><FBlog language={language} alternate={alternate} text={description} /></main>
 </Base>

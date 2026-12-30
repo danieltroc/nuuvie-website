@@ -1,0 +1,73 @@
+---
+// Blog index (PL "/blog", EN "/en/blog") in the F look: the headline, the newest post as one large row,
+// then every other post in hairline cells (the same cells as the blog strip on the home page).
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import FPostCells from './FPostCells.astro';
+import { nb } from './mark';
+import { getPosts, postPath } from '../../lib/sanity';
+import { formatDate, type Locale } from '../../i18n';
+import { readingMinutes } from '../../lib/text';
+import './f.css';
+interface Props { language: Locale; alternate?: string; text: string }
+const { language, alternate, text } = Astro.props;
+const pl = language === 'pl';
+const [featured, ...rest] = await getPosts(language);
+const read = (n: number) => (pl ? `${n} min czytania` : `${n} min read`);
+---
+<div class="vf vf--bl" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+  <FBar language={language} alternate={alternate} />
+
+  <section class="pr-hero wrap">
+    <h1>Blog</h1>
+    <div class="pr-hero__side"><p>{nb(text)}</p></div>
+  </section>
+
+  {featured && (
+    <div class="fb-top wrap">
+      <a class="fb-feat" href={postPath(language, featured.slug)}>
+        <span class="fb-feat__pic">{featured.image && <img src={featured.image} alt="" width="1344" height="896" />}</span>
+        <span class="fb-feat__text">
+          <span class="fb-meta"><time datetime={featured.publishedAt}>{formatDate(featured.publishedAt, language)}</time><span>{read(readingMinutes(featured.body))}</span></span>
+          <span class="fb-feat__title">{nb(featured.title)}</span>
+          {featured.excerpt && <span class="fb-feat__ex">{nb(featured.excerpt)}</span>}
+          <span class="fb-go">{pl ? 'Czytaj' : 'Read'}</span>
+        </span>
+      </a>
+    </div>
+  )}
+
+  {rest.length > 0 && <FPostCells posts={rest} language={language} />}
+
+  <FStopka language={language} />
+</div>
+
+<style is:global>
+  /* Headline: the same as the Work page */
+  .vf--bl .pr-hero { margin-top: 0; padding-top: clamp(48px, 7vw, 112px); display: grid; gap: 24px clamp(40px, 6vw, 96px); align-items: end; }
+  .vf--bl .pr-hero h1 { font-size: clamp(3rem, 1rem + 7vw, 9rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .vf--bl .pr-hero__side { padding-bottom: 0.6em; }
+  .vf--bl .pr-hero__side p { color: var(--f-muted); font-size: 1.125rem; max-width: 28rem; }
+  @media (min-width: 60rem) { .vf--bl .pr-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+  /* The newest post: picture and words side by side, on hairlines */
+  .vf--bl .fb-top { margin-top: clamp(48px, 6vw, 96px); }
+  .vf--bl .fb-feat { display: grid; gap: 24px clamp(32px, 4vw, 72px); padding: clamp(20px, 2.4vw, 40px) 0; border-top: 1px solid var(--f-line); border-bottom: 1px solid var(--f-line); color: inherit; text-decoration: none; }
+  .vf--bl .fb-feat__pic { display: block; aspect-ratio: 3 / 2; border-radius: var(--f-r); overflow: hidden; background: var(--f-box); }
+  .vf--bl .fb-feat__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .vf--bl .fb-feat__text { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .vf--bl .fb-feat__title { margin-top: clamp(4px, 1.5vw, 24px); font-size: clamp(2rem, 1.2rem + 2.4vw, 3.75rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; overflow-wrap: break-word; }
+  .vf--bl .fb-feat__ex { color: var(--f-muted); font-size: 1.125rem; max-width: 30rem; }
+  .vf--bl .fb-go { justify-self: start; margin-top: 8px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color 200ms ease-out, border-color 200ms ease-out; }
+  .vf--bl .fb-feat:focus-visible { outline: 2px solid var(--f-ink); outline-offset: 4px; border-radius: 4px; }
+  @media (hover: hover) and (pointer: fine) {
+    .vf--bl .fb-feat:hover img { transform: scale(1.03); }
+    .vf--bl .fb-feat:hover .fb-go { color: var(--f-accent); border-color: var(--f-accent); }
+  }
+  @media (min-width: 60rem) { .vf--bl .fb-feat { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  @media (prefers-reduced-motion: reduce) { .vf--bl .fb-feat img, .vf--bl .fb-go { transition: none; } }
+</style>
+
+<script>
+  import './f-client.ts';
+</script>

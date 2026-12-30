@@ -29,7 +29,7 @@ const T = pl
 
   <section class="cs-hero wrap">
     <a class="cs-back" href={`${en}/work`}>{T.back}</a>
-    <h1>{nb((project.headline ?? project.title).replace(/ - /g, ' – ')) /* a spaced hyphen in the CMS headline is meant as a dash */}</h1>
+    <h1>{nb(project.headline ?? project.title)}</h1>
     <dl class="cs-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{nb(String(v))}</dd></div>)}</dl>
   </section>
 
