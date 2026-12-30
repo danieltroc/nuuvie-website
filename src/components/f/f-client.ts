@@ -92,3 +92,5 @@ tick(); setInterval(tick, 30000);
 
 // Buttons "Wygładza" add their layers once the buttons above are built
 import('./wygladza');
+// Pixel hovers on boxes and cards (under review)
+import('./pixel-hover');
