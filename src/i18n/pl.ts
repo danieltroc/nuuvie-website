@@ -8,7 +8,7 @@ export const pl = {
       'Projektuję produkty cyfrowe i marki, które budują zaufanie od pierwszego kontaktu. 15 lat doświadczenia w UX/UI i brandingu.',
   },
   nav: {
-    work: 'Prace',
+    work: 'Projekty',
     services: 'Usługi',
     about: 'O Nuuvie',
     blog: 'Blog',

@@ -10,7 +10,7 @@ export const en: Dict = {
       'I design digital products and brands that build trust from the very first contact. 15 years of experience in UX/UI and branding.',
   },
   nav: {
-    work: 'Work',
+    work: 'Projects',
     services: 'Services',
     about: 'About',
     blog: 'Blog',

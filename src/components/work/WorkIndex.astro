@@ -9,8 +9,8 @@ const { language } = Astro.props;
 const pl = language === 'pl';
 const alternate = pl ? '/en/work' : '/work';
 const c = pl
-  ? { title: 'Prace', text: 'Marki i produkty, które zaprojektowałem od podstaw: od identyfikacji po aplikacje.', seo: 'Prace – Nuuvie Studio' }
-  : { title: 'Work', text: 'Brands and products I designed from the ground up: from identity to apps.', seo: 'Work – Nuuvie Studio' };
+  ? { title: 'Projekty', text: 'Marki i produkty, które zaprojektowałem od podstaw: od identyfikacji po aplikacje.', seo: 'Projekty – Nuuvie Studio' }
+  : { title: 'Projects', text: 'Brands and products I designed from the ground up: from identity to apps.', seo: 'Projects – Nuuvie Studio' };
 ---
 <Base locale={language} alternate={alternate} title={c.seo} description={c.text}>
   <main id="top"><FPrace language={language} alternate={alternate} title={c.title} text={c.text} /></main>

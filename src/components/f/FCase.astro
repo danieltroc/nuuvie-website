@@ -21,8 +21,8 @@ const facts = [
   project.year && [pl ? 'Rok' : 'Year', project.year],
 ].filter(Boolean) as [string, string][];
 const T = pl
-  ? { back: 'Wszystkie prace', next: 'Następny projekt', see: 'Zobacz projekt' }
-  : { back: 'All work', next: 'Next project', see: 'See the project' };
+  ? { back: 'Wszystkie projekty', next: 'Następny projekt', see: 'Zobacz projekt' }
+  : { back: 'All projects', next: 'Next project', see: 'See the project' };
 ---
 <div class="vf vf--cs" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
   <FBar language={language} alternate={alternate} />

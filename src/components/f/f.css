@@ -519,3 +519,35 @@ html.f-menu-open { overflow: hidden; }
 html.f-menu-open .vf .bar { background: var(--f-paper); }
 @media (max-width: 59.99rem) { .vf .nav__end .nav__lang { display: none; } }
 @media (min-width: 60rem) { .vf .nav__menu, .vf .mnav { display: none !important; } }
+
+/* ───── "Dla designera" submenu in the bar: two cards with a picture. Phones: the items sit in the sheet. ───── */
+.vf .sub { position: relative; }
+.vf .sub__btn { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color 200ms ease-out; }
+.vf .sub__btn:hover, .vf .sub__btn[aria-expanded='true'], .vf .sub__btn[data-on] { color: var(--f-ink); }
+.vf .sub__btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vf .sub__btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+.vf .sub__btn:focus-visible, .vf .sub__list a:focus-visible { outline: 2px solid var(--f-accent); outline-offset: 3px; border-radius: 4px; }
+.vf .sub__panel { position: absolute; z-index: 60; top: calc(100% + 18px); left: -20px; color: var(--f-ink); }
+.vf .sub__panel[hidden] { display: none; }
+.vf .sub__panel::before { content: ''; position: absolute; inset: -20px 0 100% 0; } /* bridge, so the pointer can cross the gap */
+@media (prefers-reduced-motion: no-preference) { .vf .sub__panel:not([hidden]) { animation: f-sub 200ms cubic-bezier(0.22, 1, 0.36, 1); } }
+@keyframes f-sub { from { opacity: 0; transform: translateY(-6px); } }
+.vf .sub__in { width: 560px; margin: 0; padding: 8px; background: var(--f-paper); border-radius: var(--f-r); box-shadow: 0 0 0 1px var(--f-line), 0 24px 48px -24px rgb(20 20 20 / 0.28); }
+.vf .sub__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
+.vf .sub__list a { display: grid; gap: 4px; padding: 8px 8px 14px; border-radius: 4px; color: var(--f-ink); transition: background-color 150ms ease-out; }
+.vf .sub__list a:hover, .vf .sub__list a[aria-current='page'] { background: var(--f-box); }
+.vf .sub__pic { display: block; margin-bottom: 8px; overflow: hidden; border-radius: 4px; }
+.vf .sub__pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--f-box); transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vf .sub__list a:hover .sub__pic img { transform: scale(1.04); }
+.vf .sub__t { font-weight: 500; display: flex; align-items: baseline; gap: 8px; }
+.vf .sub__t small, .vf .mnav small { font-size: 0.75rem; font-weight: 400; color: var(--f-muted); padding: 1px 7px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--f-line); }
+.vf .sub__d { font-size: 0.875rem; color: var(--f-muted); line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .vf .sub__list a:hover .sub__pic img { transform: none; } }
+
+/* Phones: the two items under their group name in the sheet */
+.vf .mnav__grp > p { padding: 16px 0 4px; font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: var(--f-muted); }
+.vf .mnav__grp ul { padding: 0 0 12px 16px; }
+.vf .mnav__grp li { border: 0; }
+.vf .mnav .mnav__grp a { display: grid; gap: 2px; padding: 10px 0; font-size: 1.25rem; letter-spacing: -0.015em; }
+.vf .mnav__grp a > span:first-child { display: flex; align-items: baseline; gap: 8px; }
+.vf .mnav__d { font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; color: var(--f-muted); }

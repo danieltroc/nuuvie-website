@@ -10,20 +10,47 @@ const { language, alternate, fixed = false } = Astro.props;
 const pl = language === 'pl';
 const en = pl ? '' : '/en';
 const links = [
-  { href: `${en}/work`, label: pl ? 'Prace' : 'Work' },
+  { href: `${en}/work`, label: pl ? 'Projekty' : 'Projects' },
   { href: `${en}/o-nuuvie`, label: pl ? 'O Nuuvie' : 'About' },
-  { href: `${en}/strefa-designera`, label: pl ? 'Strefa Designera' : 'Designer Zone' },
+];
+const links2 = [
   { href: blogPath(language), label: 'Blog' },
   { href: `${en}/kontakt`, label: pl ? 'Kontakt' : 'Contact' },
+];
+// "Dla designera": what Daniel offers other designers. Typo Toolkit exists in Polish only.
+const group = pl ? 'Dla designera' : 'For designers';
+const sub = [
+  { href: `${en}/strefa-designera`, label: pl ? 'Spotkanie 1:1' : '1:1 session', d: pl ? 'Konsultacja UX/UI albo mentoring dla designera.' : 'A UX/UI review or mentoring for designers.', img: '/img/menu/spotkanie.webp' },
+  { href: '/sklep/typo-toolkit', label: 'Typo Toolkit 2027', tag: pl ? undefined : 'PL version', d: pl ? '250 par fontów z polskimi znakami. 79 zł.' : '250 font pairs for Polish text. 79 PLN.', img: '/img/menu/typo-toolkit.webp' },
 ];
 // The section the visitor is in (a project page counts as Work)
 const here = Astro.url.pathname.replace(/\/$/, '');
 const cur = (href: string) => (here === href || here.startsWith(href + '/') ? 'page' : undefined);
+const inGroup = sub.some((x) => cur(x.href));
 const other: Locale = pl ? 'en' : 'pl';
 ---
 <header class:list={['bar', { 'bar--fixed': fixed }]}><div class="nav wrap">
   <a class="brand" href={homeHref(language)} aria-label="Nuuvie Studio"><svg viewBox="0 0 121 121" aria-hidden="true"><path d={MARK} /></svg>Nuuvie</a>
-  <nav aria-label="Menu">{links.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}</nav>
+  <nav aria-label="Menu">
+    {links.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+    <div class="sub">
+      <button class="sub__btn" type="button" aria-expanded="false" aria-controls="f-sub" data-on={inGroup ? '' : undefined}>{group}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></button>
+      <div class="sub__panel" id="f-sub" hidden>
+        <div class="sub__in wrap">
+          <ul class="sub__list">
+            {sub.map((x, i) => (
+              <li><a href={x.href} aria-current={cur(x.href)} data-i={i}>
+                <span class="sub__pic"><img src={x.img} alt="" width="640" height="400" loading="lazy" decoding="async" /></span>
+                <span class="sub__t">{x.label}{x.tag && <small>{x.tag}</small>}</span>
+                <span class="sub__d">{x.d}</span>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {links2.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+  </nav>
   <div class="nav__end">
     <a class="nav__lang" href={alternate ?? homeHref(other)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
     <a class="nav__cta" href="#kontakt-razem">{pl ? 'Porozmawiajmy' : "Let's talk"}</a>
@@ -32,13 +59,20 @@ const other: Locale = pl ? 'en' : 'pl';
 </div>
 <div class="mnav" id="f-menu" hidden>
   <nav class="wrap" aria-label={pl ? 'Menu na telefonie' : 'Mobile menu'}>
-    <ul>{links.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}</ul>
+    <ul>
+      {links.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}
+      <li class="mnav__grp"><p>{group}</p>
+        <ul>{sub.map((x) => <li><a href={x.href} aria-current={cur(x.href)}><span>{x.label}{x.tag && <small>{x.tag}</small>}</span><span class="mnav__d">{x.d}</span></a></li>)}</ul>
+      </li>
+      {links2.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}
+    </ul>
     <div class="mnav__end">
       <a class="btn" href="#kontakt-razem">{pl ? 'Umów bezpłatną rozmowę' : 'Book a free call'}</a>
       <a class="mnav__lang" href={alternate ?? homeHref(other)} hreflang={other} lang={other}>{pl ? 'English' : 'Polski'}</a>
     </div>
   </nav>
-</div></header>
+</div>
+</header>
 <script>
   // Phone menu (below 60rem the links hide): one button opens a sheet under the bar.
   const btn = document.querySelector<HTMLButtonElement>('.vf .nav__menu');
@@ -54,5 +88,31 @@ const other: Locale = pl ? 'en' : 'pl';
     sheet.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
     matchMedia('(min-width: 60rem)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  }
+
+  // "Dla designera": opens on click, and on hover with a mouse; Escape or a click outside closes it.
+  const sb = document.querySelector<HTMLButtonElement>('.vf .sub__btn');
+  const panel = document.getElementById('f-sub');
+  const header = document.querySelector<HTMLElement>('.vf .bar');
+  if (sb && panel && header) {
+    const wrap = sb.parentElement!;
+    let t = 0;
+    const open = (on: boolean) => {
+      clearTimeout(t);
+      sb.setAttribute('aria-expanded', String(on));
+      panel.hidden = !on;
+      header.classList.toggle('is-sub', on);
+    };
+    const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // With a mouse the hover has already opened it, so a click there keeps it open; keys and touch toggle
+    sb.addEventListener('click', (e) => { if (hover && e.detail > 0 && !panel.hidden) return; open(panel.hidden); });
+    if (hover) {
+      wrap.addEventListener('pointerenter', () => { clearTimeout(t); t = window.setTimeout(() => open(true), 80); });
+      header.addEventListener('pointerleave', () => { clearTimeout(t); t = window.setTimeout(() => open(false), 200); });
+      wrap.addEventListener('pointerleave', (e) => { if (!panel.contains(e.relatedTarget as Node)) { clearTimeout(t); t = window.setTimeout(() => open(false), 200); } });
+      panel.addEventListener('pointerenter', () => clearTimeout(t));
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); sb.focus(); } });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target as Node)) open(false); });
   }
 </script>
