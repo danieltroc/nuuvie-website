@@ -1,0 +1,135 @@
+---
+// Case study (PL "/work/…", EN "/en/work/…") in the F look: the headline and the facts, the cover,
+// then the text and image blocks from Sanity, and the next project as one large row.
+import { PortableText } from 'astro-portabletext';
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import { nb } from './mark';
+import { getProjects, projectPath, type Project } from '../../lib/sanity';
+import './f.css';
+interface Props { project: Project; alternate?: string }
+const { project, alternate } = Astro.props;
+const language = project.language;
+const pl = language === 'pl';
+const en = pl ? '' : '/en';
+const all = await getProjects(language);
+const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
+const facts = [
+  [pl ? 'Klient' : 'Client', project.title],
+  project.kicker && [pl ? 'Branża' : 'Industry', project.kicker],
+  project.tags.length > 0 && [pl ? 'Zakres' : 'Scope', project.tags.join(', ')],
+  project.year && [pl ? 'Rok' : 'Year', project.year],
+].filter(Boolean) as [string, string][];
+const T = pl
+  ? { back: 'Wszystkie prace', next: 'Następny projekt', see: 'Zobacz projekt' }
+  : { back: 'All work', next: 'Next project', see: 'See the project' };
+---
+<div class="vf vf--cs" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+  <FBar language={language} alternate={alternate} />
+
+  <section class="cs-hero wrap">
+    <a class="cs-back" href={`${en}/work`}>{T.back}</a>
+    <h1>{nb((project.headline ?? project.title).replace(/ - /g, ' – ')) /* a spaced hyphen in the CMS headline is meant as a dash */}</h1>
+    <dl class="cs-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{nb(String(v))}</dd></div>)}</dl>
+  </section>
+
+  {project.image && (
+    <figure class="cs-cover wrap"><img src={project.image} alt={project.imageAlt ?? ''} width="2000" height="1125" /></figure>
+  )}
+
+  <div class="cs-body wrap">
+    {project.content.map((block) =>
+      block._type === 'projectText' ? (
+        <section class="cs-text">
+          <div class="cs-text__head">
+            {block.label && <p class="cs-label">{block.label}</p>}
+            {block.heading && <h2>{nb(block.heading)}</h2>}
+          </div>
+          <div class="cs-text__body">{block.body && <PortableText value={block.body as never} />}</div>
+        </section>
+      ) : (
+        <div class:list={['cs-imgs', `cs-imgs--${block.layout}`, block.images.length % 2 === 1 && 'is-odd']}>
+          {block.images.map((img) => (
+            <figure><img src={img.url} alt={img.alt} width={img.width} height={img.height} loading="lazy" /></figure>
+          ))}
+        </div>
+      ),
+    )}
+  </div>
+
+  {next && next.slug !== project.slug && (
+    <section class="cs-next wrap" aria-labelledby="cs-next-h">
+      <p class="cs-label" id="cs-next-h">{T.next}</p>
+      <a class="cs-next__item" href={projectPath(language, next.slug)}>
+        <span class="cs-next__pic">{next.image && <img src={next.image} alt="" width="1600" height="1000" loading="lazy" />}</span>
+        <span class="cs-next__text">
+          <span class="cs-next__name">{next.title}</span>
+          {next.excerpt && <span class="cs-next__ex">{nb(next.excerpt)}</span>}
+          <span class="cs-next__go">{T.see}</span>
+        </span>
+      </a>
+    </section>
+  )}
+
+  <FStopka language={language} />
+</div>
+
+<style is:global>
+  .vf--cs .cs-hero { margin-top: 0; padding-top: clamp(40px, 5vw, 80px); display: grid; gap: clamp(24px, 3vw, 40px); }
+  .vf--cs .cs-back { justify-self: start; font-size: 0.9375rem; color: var(--f-muted); transition: color 200ms ease-out; }
+  .vf--cs .cs-back:hover { color: var(--f-ink); }
+  .vf--cs .cs-back:focus-visible, .vf--cs .cs-next__item:focus-visible { outline: 2px solid var(--f-ink); outline-offset: 4px; border-radius: 4px; }
+  .vf--cs .cs-hero h1 { font-size: clamp(2.5rem, 1rem + 4.6vw, 6.5rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 16ch; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  .vf--cs .cs-facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding-top: 20px; border-top: 1px solid var(--f-line); }
+  .vf--cs .cs-facts dt { font-size: 0.875rem; color: var(--f-muted); }
+  .vf--cs .cs-facts dd { margin: 4px 0 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; max-width: 22rem; }
+  @media (min-width: 60rem) { .vf--cs .cs-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .vf--cs .cs-cover { margin-top: clamp(32px, 4vw, 56px); }
+  .vf--cs .cs-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--f-r); background: var(--f-box); display: block; }
+
+  /* Text blocks: the heading stays beside its text while a long text scrolls past */
+  .vf--cs .cs-body { display: grid; gap: 16px; }
+  .vf--cs .cs-text { display: grid; gap: 20px clamp(40px, 6vw, 96px); padding-block: clamp(56px, 8vw, 128px); }
+  .vf--cs .cs-label { font-size: 0.875rem; color: var(--f-muted); margin-bottom: 12px; }
+  .vf--cs .cs-text h2 { max-width: 16ch; }
+  .vf--cs .cs-text__body { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem); line-height: 1.6; max-width: 40rem; text-wrap: pretty; }
+  .vf--cs .cs-text__body > * + * { margin-top: 1em; }
+  .vf--cs .cs-text__body :is(ul, ol) { padding-left: 1.2em; }
+  .vf--cs .cs-text__body a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .vf--cs .cs-text__body a:hover { color: var(--f-accent); }
+  @media (min-width: 60rem) {
+    .vf--cs .cs-text { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    .vf--cs .cs-text__head { position: sticky; top: 96px; }
+    .vf--cs .cs-text__body { padding-top: 6px; }
+  }
+
+  .vf--cs .cs-imgs { display: grid; gap: 16px; }
+  .vf--cs .cs-imgs figure { margin: 0; border-radius: var(--f-r); overflow: hidden; background: var(--f-box); }
+  .vf--cs .cs-imgs img { width: 100%; height: auto; display: block; }
+  @media (min-width: 44rem) {
+    .vf--cs .cs-imgs--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vf--cs .cs-imgs--grid.is-odd figure:first-child { grid-column: 1 / -1; }
+  }
+
+  /* Next project: the same large row as on the Work page */
+  .vf--cs .cs-next { display: grid; }
+  .vf--cs .cs-next .cs-label { margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--f-line); }
+  .vf--cs .cs-next__item { display: grid; gap: 24px clamp(32px, 4vw, 72px); padding: clamp(20px, 2.4vw, 40px) 0; border-bottom: 1px solid var(--f-line); color: inherit; text-decoration: none; }
+  .vf--cs .cs-next__pic { display: block; aspect-ratio: 16 / 10; border-radius: var(--f-r); overflow: hidden; background: var(--f-box); }
+  .vf--cs .cs-next__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .vf--cs .cs-next__text { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .vf--cs .cs-next__name { font-size: clamp(2.25rem, 1.2rem + 3vw, 4.5rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1; overflow-wrap: break-word; }
+  .vf--cs .cs-next__ex { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.35; max-width: 26rem; }
+  .vf--cs .cs-next__go { justify-self: start; margin-top: 12px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color 200ms ease-out, border-color 200ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .vf--cs .cs-next__item:hover img { transform: scale(1.03); }
+    .vf--cs .cs-next__item:hover .cs-next__go { color: var(--f-accent); border-color: var(--f-accent); }
+  }
+  @media (min-width: 60rem) { .vf--cs .cs-next__item { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  @media (prefers-reduced-motion: reduce) { .vf--cs .cs-next__pic img, .vf--cs .cs-next__go { transition: none; } }
+</style>
+
+<script>
+  import './f-client.ts';
+</script>
