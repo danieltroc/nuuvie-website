@@ -15,7 +15,7 @@ const n2 = (i: number) => String(i + 1).padStart(2, '0');
 const count = (n: number) => (pl ? `${n} ${n === 1 ? 'projekt' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'projekty' : 'projektów'}` : `${n} ${n === 1 ? 'project' : 'projects'}`);
 const T = pl ? { see: 'Zobacz projekt', scope: 'Zakres' } : { see: 'See the project', scope: 'Scope' };
 ---
-<div class="vf vf--pr" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+<div class="vf vf--pr" lang={language} data-btn="wygl" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
   <FBar language={language} alternate={alternate} />
 
   <section class="pr-hero wrap">

@@ -15,7 +15,7 @@ const pl = language === 'pl';
 const [featured, ...rest] = await getPosts(language);
 const read = (n: number) => (pl ? `${n} min czytania` : `${n} min read`);
 ---
-<div class="vf vf--bl" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+<div class="vf vf--bl" lang={language} data-btn="wygl" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
   <FBar language={language} alternate={alternate} />
 
   <section class="pr-hero wrap">

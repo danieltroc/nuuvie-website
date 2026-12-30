@@ -89,3 +89,6 @@ const tick = () => document.querySelectorAll<HTMLElement>('[data-clock]').forEac
   el.textContent = new Intl.DateTimeFormat('pl-PL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' }).format(new Date());
 });
 tick(); setInterval(tick, 30000);
+
+// Buttons "Wygładza" add their layers once the buttons above are built
+import('./wygladza');

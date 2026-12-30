@@ -11,7 +11,7 @@ interface Props { language: Locale; copy: Record<string, string> }
 const { language, copy } = Astro.props;
 const en = language === 'en' ? '/en' : '';
 ---
-<div class="vf vf--nf" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+<div class="vf vf--nf" lang={language} data-btn="wygl" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
   <FBar language={language} />
 
   <section class="nf-hero wrap" data-nf-toy data-done-heading={copy.doneHeading} data-done-lead={copy.doneLead}>
