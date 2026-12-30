@@ -7,8 +7,9 @@
 import '../../components/f/f.css';
 import '../../components/f/typo.css';
 import Base from '../../layouts/Base.astro';
+import FBar from '../../components/f/FBar.astro';
 import FStopka from '../../components/f/FStopka.astro';
-import { MARK, nb } from '../../components/f/mark';
+import { nb } from '../../components/f/mark';
 import Offer from '../../components/typo-toolkit/Offer.astro';
 import { SITE, ORG_ID, PERSON_ID } from '../../lib/schema';
 import { Image, getImage } from 'astro:assets';
@@ -218,11 +219,6 @@ const schema = [
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
-const nav = [
-  { href: '#srodek', label: 'Co w środku?' },
-  { href: '#cena', label: 'Cena' },
-  { href: '#faq', label: 'FAQ' },
-];
 ---
 <Base locale="pl" schema={schema} image={og.src} imageSize={{ width: Number(og.attributes.width), height: Number(og.attributes.height) }} title="Typo Toolkit 2027: 250 par fontów i plik Figma | Nuuvie" description="250 par fontów dla projektantów, każda na polskim tekście w gotowym układzie. Do tego poradnik i plik Figma. Skill do Claude opcjonalnie za 29 zł.">
   <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -232,11 +228,7 @@ const nav = [
   <main id="top">
   <div class="vf vf--tt" lang="pl" data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem" data-tt data-phases={JSON.stringify(PHASES)} data-phase={phase.id}>
     <!-- Bar: the product's own sections and the buy button (Typo Toolkit stays out of the site menu) -->
-    <header class="bar"><div class="nav wrap">
-      <a class="brand" href="/" aria-label="Nuuvie Studio"><svg viewBox="0 0 121 121" aria-hidden="true"><path d={MARK} /></svg>Nuuvie</a>
-      <nav aria-label="Typo Toolkit">{nav.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
-      <div class="nav__end"><a class="nav__cta" href={buyHref} data-tt-buy data-umami-event="Kup" data-umami-event-miejsce="menu">Kup Typo Toolkit</a></div>
-    </div></header>
+    <FBar language="pl" cta={{ label: 'Kup Typo Toolkit', href: buyHref, attrs: { 'data-tt-buy': '', 'data-umami-event': 'Kup', 'data-umami-event-miejsce': 'menu' }, mobileAttrs: { 'data-tt-buy': '', 'data-umami-event': 'Kup', 'data-umami-event-miejsce': 'menu-telefon' } }} />
 
     <!-- Hero: name and claim, the lead and the buy box beside it, then the album slides -->
     <section class="tt-hero wrap" data-tt-hero>

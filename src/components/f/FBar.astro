@@ -5,8 +5,10 @@ import { getDict, type Locale } from '../../i18n';
 import { blogPath } from '../../lib/sanity';
 import { homeHref } from '../../lib/pages';
 import { MARK } from './mark';
-interface Props { language: Locale; alternate?: string; fixed?: boolean }
-const { language, alternate, fixed = false } = Astro.props;
+// cta: a page's own action in place of "Porozmawiajmy" (Typo Toolkit sells from the bar); attrs go on both buttons.
+interface Cta { label: string; mobile?: string; href: string; attrs?: Record<string, string>; mobileAttrs?: Record<string, string> }
+interface Props { language: Locale; alternate?: string; fixed?: boolean; cta?: Cta }
+const { language, alternate, fixed = false, cta } = Astro.props;
 const pl = language === 'pl';
 const en = pl ? '' : '/en';
 const links = [
@@ -53,7 +55,7 @@ const other: Locale = pl ? 'en' : 'pl';
   </nav>
   <div class="nav__end">
     <a class="nav__lang" href={alternate ?? homeHref(other)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
-    <a class="nav__cta" href="#kontakt-razem">{pl ? 'Porozmawiajmy' : "Let's talk"}</a>
+    {cta ? <a class="nav__cta" href={cta.href} {...cta.attrs}>{cta.label}</a> : <a class="nav__cta" href="#kontakt-razem">{pl ? 'Porozmawiajmy' : "Let's talk"}</a>}
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="f-menu" data-open={pl ? 'Menu' : 'Menu'} data-close={pl ? 'Zamknij' : 'Close'}>Menu</button>
   </div>
 </div>
@@ -67,7 +69,7 @@ const other: Locale = pl ? 'en' : 'pl';
       {links2.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}
     </ul>
     <div class="mnav__end">
-      <a class="btn" href="#kontakt-razem">{pl ? 'Umów bezpłatną rozmowę' : 'Book a free call'}</a>
+      {cta ? <a class="btn" href={cta.href} {...(cta.mobileAttrs ?? cta.attrs)}>{cta.mobile ?? cta.label}</a> : <a class="btn" href="#kontakt-razem">{pl ? 'Umów bezpłatną rozmowę' : 'Book a free call'}</a>}
       <a class="mnav__lang" href={alternate ?? homeHref(other)} hreflang={other} lang={other}>{pl ? 'English' : 'Polski'}</a>
     </div>
   </nav>
