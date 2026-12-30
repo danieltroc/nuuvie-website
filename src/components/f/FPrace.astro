@@ -1,0 +1,81 @@
+---
+// Work index (PL "/work", EN "/en/work") in the F look: the headline, then one large row per project,
+// its cover beside the name, the line about it and the scope. Projects come from Sanity.
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import { nb } from './mark';
+import { getProjects, projectPath } from '../../lib/sanity';
+import type { Locale } from '../../i18n';
+import './f.css';
+interface Props { language: Locale; alternate?: string; title: string; text: string }
+const { language, alternate, title, text } = Astro.props;
+const pl = language === 'pl';
+const projects = await getProjects(language);
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
+const count = (n: number) => (pl ? `${n} ${n === 1 ? 'projekt' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'projekty' : 'projektów'}` : `${n} ${n === 1 ? 'project' : 'projects'}`);
+const T = pl ? { see: 'Zobacz projekt', scope: 'Zakres' } : { see: 'See the project', scope: 'Scope' };
+---
+<div class="vf vf--pr" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+  <FBar language={language} alternate={alternate} />
+
+  <section class="pr-hero wrap">
+    <h1>{title}</h1>
+    <div class="pr-hero__side">
+      <p>{nb(text)}</p>
+      <p class="pr-count">{count(projects.length)}</p>
+    </div>
+  </section>
+
+  <ol class="pr-list wrap">
+    {projects.map((p, i) => (
+      <li>
+        <a class="pr-item" href={projectPath(language, p.slug)}>
+          <span class="pr-item__pic">{p.image && <img src={p.image} alt="" width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} />}</span>
+          <span class="pr-item__text">
+            <span class="pr-item__n">{n2(i)}{p.year && <span>{p.year}</span>}</span>
+            <span class="pr-item__name">{p.title}</span>
+            {p.excerpt && <span class="pr-item__ex">{nb(p.excerpt)}</span>}
+            {p.tags.length > 0 && <span class="pr-item__scope"><span class="pr-sr">{T.scope}: </span>{p.tags.join(', ')}</span>}
+            <span class="pr-item__go">{T.see}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+
+  <FStopka language={language} />
+</div>
+
+<style is:global>
+  .vf--pr .pr-hero { margin-top: 0; padding-top: clamp(48px, 7vw, 112px); display: grid; gap: 24px clamp(40px, 6vw, 96px); align-items: end; }
+  .vf--pr .pr-hero h1 { font-size: clamp(3rem, 1rem + 7vw, 9rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .vf--pr .pr-hero__side { display: grid; gap: 10px; padding-bottom: 0.6em; }
+  .vf--pr .pr-hero__side p:first-child { color: var(--f-muted); font-size: 1.125rem; max-width: 28rem; }
+  .vf--pr .pr-count { font-size: 0.875rem; color: var(--f-muted); }
+  @media (min-width: 60rem) { .vf--pr .pr-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+  /* One project a row: the cover large, the words beside it, hairlines between the rows */
+  .vf--pr .pr-list { margin-top: clamp(48px, 6vw, 96px); padding-top: 0; padding-bottom: 0; list-style: none; border-top: 1px solid var(--f-line); }
+  .vf--pr .pr-list > li { border-bottom: 1px solid var(--f-line); }
+  .vf--pr .pr-item { display: grid; gap: 24px clamp(32px, 4vw, 72px); padding: clamp(20px, 2.4vw, 40px) 0; color: inherit; text-decoration: none; }
+  .vf--pr .pr-item__pic { display: block; aspect-ratio: 16 / 10; border-radius: var(--f-r); overflow: hidden; background: var(--f-box); }
+  .vf--pr .pr-item__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .vf--pr .pr-item__text { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .vf--pr .pr-item__n { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--f-muted); font-variant-numeric: tabular-nums; }
+  .vf--pr .pr-item__name { margin-top: clamp(8px, 2vw, 40px); font-size: clamp(2.25rem, 1.2rem + 3vw, 4.5rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1; overflow-wrap: break-word; }
+  .vf--pr .pr-item__ex { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.35; letter-spacing: -0.01em; max-width: 26rem; text-wrap: pretty; }
+  .vf--pr .pr-item__scope { color: var(--f-muted); font-size: 1rem; max-width: 26rem; }
+  .vf--pr .pr-item__go { justify-self: start; margin-top: 12px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color 200ms ease-out, border-color 200ms ease-out; }
+  .vf--pr .pr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vf--pr .pr-item:focus-visible { outline: 2px solid var(--f-ink); outline-offset: 4px; border-radius: var(--f-r); }
+  @media (hover: hover) and (pointer: fine) {
+    .vf--pr .pr-item:hover .pr-item__pic img { transform: scale(1.03); }
+    .vf--pr .pr-item:hover .pr-item__go { color: var(--f-accent); border-color: var(--f-accent); }
+  }
+  @media (min-width: 60rem) { .vf--pr .pr-item { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  @media (prefers-reduced-motion: reduce) { .vf--pr .pr-item__pic img, .vf--pr .pr-item__go { transition: none; } }
+</style>
+
+<script>
+  import './f-client.ts';
+</script>
