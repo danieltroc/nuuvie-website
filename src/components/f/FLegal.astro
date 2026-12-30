@@ -1,0 +1,78 @@
+---
+// Legal page (/legal/…, /en/legal/…) in the F look: the blog post's reading layout (styles in post.css),
+// the contents list beside the text, and a short "questions about your data" box at the end.
+import { PortableText } from 'astro-portabletext';
+import FBar from './FBar.astro';
+import FStopka from './FStopka.astro';
+import PostHeading from '../blog/PostHeading.astro';
+import { nb } from './mark';
+import { formatDate, getDict } from '../../i18n';
+import type { LegalPage } from '../../lib/sanity';
+import { headingsOf } from '../../lib/text';
+import './f.css';
+import './post.css';
+interface Props { page: LegalPage; alternate?: string }
+const { page, alternate } = Astro.props;
+const language = page.language;
+const pl = language === 'pl';
+const toc = headingsOf(page.body);
+const email = getDict(language).contact.email;
+const T = pl
+  ? { toc: 'Spis treści', updated: 'Ostatnia aktualizacja', q: 'Masz pytania o swoje dane?', a: 'Napisz, odpowiem w ciągu kilku dni roboczych:' }
+  : { toc: 'Contents', updated: 'Last updated', q: 'Questions about your data?', a: 'Write to me and I will reply within a few working days:' };
+---
+<div class="vf vf--po vf--lg" lang={language} data-btn="magnes" data-ikona="twarz" data-drugi="obrys" data-mejl="srodek" data-h2="duze" data-stopka="razem">
+  <FBar language={language} alternate={alternate} />
+
+  <article data-b-article>
+    <header class="po-head wrap">
+      <h1>{nb(page.title)}</h1>
+      <p class="po-meta"><span>{T.updated}: <time datetime={page.updatedAt}>{formatDate(page.updatedAt, language)}</time></span></p>
+    </header>
+
+    <div class="po-layout wrap">
+      <aside class="po-aside">
+        <div class="po-aside__in">
+          {toc.length > 1 && (
+            <nav class="po-toc" aria-label={T.toc}>
+              <p>{T.toc}</p>
+              <ol>{toc.map((h) => <li><a href={`#${h.id}`} data-b-toc={h.id}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+        </div>
+      </aside>
+
+      <div class="po-body">
+        {toc.length > 1 && (
+          <details class="po-toc-m">
+            <summary>{T.toc}</summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+        <PortableText value={page.body as never} components={{ block: { h2: PostHeading, h3: PostHeading } }} />
+        <div class="po-authorbox lg-box">
+          <p><b>{T.q}</b></p>
+          <p>{T.a} <a href={`mailto:${email}`}>{email}</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <FStopka language={language} />
+</div>
+
+<style is:global>
+  /* Legal text is long and dense: a step smaller than a blog post */
+  .vf--lg .po-head h1 { font-size: clamp(2.25rem, 1rem + 3.4vw, 4.5rem); }
+  .vf--lg .po-body { font-size: 1.0625rem; line-height: 1.65; }
+  .vf--lg .po-body h2 { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem); margin-top: 2em; }
+  .vf--lg .po-body h3 { font-size: 1.1875rem; }
+  .vf--lg .lg-box p:nth-of-type(2) { color: var(--f-muted); }
+  .vf--lg .lg-box a { color: var(--f-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .vf--lg .lg-box a:hover { color: var(--f-accent); }
+</style>
+
+<script>
+  import './f-client.ts';
+  import '../../scripts/blog';
+</script>
