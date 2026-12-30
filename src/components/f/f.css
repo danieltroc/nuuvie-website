@@ -366,8 +366,12 @@
 .vf .b__i .ic--mark { width: 16px; height: 16px; fill: currentColor; stroke: none; transition: transform 600ms var(--e); }
 .vf[data-btn="magnes"] .btn:hover .ic--mark { transform: rotate(90deg); }
 /* Face: your photo fills the disc; on hover it shrinks a touch while the white swallows the button */
-.vf .b__i .ic--face { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.05); transition: transform 600ms var(--e), filter 400ms ease-out; }
-.vf[data-btn="magnes"] .btn:hover .ic--face { transform: scale(0.86); filter: grayscale(0); }
+.vf .b__i .ic--face { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; transition: transform 700ms var(--e); }
+.vf .b__i .ic--face img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; }
+.vf .b__i .ic--face .ic--face2 { opacity: 0; transition: opacity 250ms ease-out 150ms; }
+/* Hover: the face spins one full turn and swaps to the dotted photo halfway through */
+.vf[data-btn="magnes"] .btn:is(:hover, :focus-visible) .ic--face { transform: rotate(360deg) scale(0.86); }
+.vf[data-btn="magnes"] .btn:is(:hover, :focus-visible) .ic--face .ic--face2 { opacity: 1; }
 .vf[data-btn="magnes"][data-ikona="twarz"] .b__i::before { box-shadow: 0 0 0 2px #fff; }
 /* Date: today's day, like a tiny calendar page, a nod to "book a call" */
 .vf .b__i .ic--day { place-items: center; width: 100%; height: 100%; border-radius: 50%; position: relative; font: 600 0.9375rem/1 var(--f-font); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }

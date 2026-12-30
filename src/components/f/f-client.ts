@@ -67,7 +67,8 @@ document.querySelectorAll<HTMLAnchorElement>('.vf .btn').forEach((b) => {
   const i = document.createElement('span'); i.className = 'b__i'; i.setAttribute('aria-hidden', 'true');
   const day = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', timeZone: 'Europe/Warsaw' }).format(new Date());
   i.innerHTML = '<svg class="ic ic--arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
-    + '<img class="ic ic--face" src="/img/about/daniel.jpg" alt="" />'
+    // Daniel's face (112 px WebP, ~2 KB); on hover it spins round and turns into the dotted version
+    + '<span class="ic ic--face"><img src="/img/btn/daniel.webp" alt="" width="40" height="40" decoding="async" /><img class="ic--face2" src="/img/btn/daniel-hover.webp" alt="" width="40" height="40" decoding="async" /></span>'
     + `<svg class="ic ic--mark" viewBox="0 0 121 121"><path d="${MARK_PATH}"/></svg>`
     + `<span class="ic ic--day"><b>${day}</b></span>`;
   b.append(t, i);
